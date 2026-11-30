@@ -10,6 +10,12 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+/-!
+# P2qJumps.Curve3936HeightDuplication
+
+Machine-checked Lean 4 module.
+-/
+
 namespace P2qJumps.Curve3936HeightDuplication
 
 def multHeight (x : ℚ) : ℕ := max x.num.natAbs x.den

@@ -8,6 +8,12 @@ import Mathlib.Data.Rat.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
+/-!
+# P2qJumps.Curve3936Height
+
+Machine-checked Lean 4 module.
+-/
+
 namespace P2qJumps.Curve3936Height
 
 /-- Abstract packaging of the height comparison for this model.

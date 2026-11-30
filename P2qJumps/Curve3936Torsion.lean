@@ -9,6 +9,12 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Curve3936b1.ArithmeticCore
 
+/-!
+# P2qJumps.Curve3936Torsion
+
+Machine-checked Lean 4 module.
+-/
+
 namespace P2qJumps.Curve3936Torsion
 
 def E : WeierstrassCurve ℚ where

@@ -18,7 +18,7 @@ max(|x.num|, x.den) ≤ 204. The argument that every torsion point
 satisfies this bound is not included.
 -/
 
-namespace Curve3936b1.HeightBox
+namespace Curve3936b1
 
 def heightBoxCheck : Bool :=
   (List.range 14).all fun i =>
@@ -31,10 +31,10 @@ def heightBoxCheck : Bool :=
         true
       else
         let rhs : ℤ := a ^ 3 - a ^ 2 * d2 - 12 * d6
-        let s : ℤ := Int.sqrt rhs
+        let s : ℤ := Int.ofNat (Int.sqrt rhs)
         decide (s * s ≠ rhs)
 
 theorem heightBoxCheck_true : heightBoxCheck = true := by
   decide
 
-end Curve3936b1.HeightBox
+end Curve3936b1

@@ -322,3 +322,11 @@ Machine-checked Lean 4 module.
 #print axioms P2qJumps.Curve3936.sq_dvd_delta_iff
 #print axioms P2qJumps.Curve3936.no_point_delta_table
 #print axioms P2qJumps.Curve3936.no_point_y_zero_or_sq_dvd_delta
+#print axioms P2qJumps.Curve3936.doubling_numerator
+#print axioms P2qJumps.Curve3936.dvd_1968_mem
+#print axioms P2qJumps.Curve3936.divisor_table_1968
+#print axioms P2qJumps.Curve3936.integral_point_y_dvd_1968
+#print axioms P2qJumps.Curve3936.doubling_4_6_not_integral
+#print axioms P2qJumps.Curve3936.no_point_integral_doubling
+#print axioms P2qJumps.Curve3936.dup_bezout_n
+#print axioms P2qJumps.Curve3936.dup_bezout_m

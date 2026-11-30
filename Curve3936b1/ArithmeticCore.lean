@@ -8,6 +8,10 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Rat.Defs
+import Mathlib.Data.Int.GCD
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Arithmetic core for y² = x³ - x² - 12
@@ -78,5 +82,100 @@ theorem dup_num_from_deriv (x : ℤ) :
     x ^ 4 + 96 * x - 48 =
       (3 * x ^ 2 - 2 * x) ^ 2 - 4 * (2 * x - 1) * (x ^ 3 - x ^ 2 - 12) := by
   ring
+
+
+/-- `N(p,q) = p^3 - p^2 q - 12 q^3` is congruent to `p^3` modulo `q`. -/
+lemma gcd_cubicN_den (p : ℤ) (q : ℕ) :
+    Int.gcd (p ^ 3 - p ^ 2 * (q : ℤ) - 12 * (q : ℤ) ^ 3) (q : ℤ) =
+      Int.gcd (p ^ 3) (q : ℤ) := by
+  have h : p ^ 3 - p ^ 2 * (q : ℤ) - 12 * (q : ℤ) ^ 3
+      = p ^ 3 + (q : ℤ) * (-p ^ 2 - 12 * (q : ℤ) ^ 2) := by ring
+  rw [h, Int.gcd_comm, Int.gcd_add_mul_left_right, Int.gcd_comm]
+
+/-- The monic cubic \(t^3-t^2-12\) has no rational root. -/
+theorem cubic_no_rat_root (x : ℚ) : x ^ 3 - x ^ 2 - 12 ≠ 0 := by
+  intro h0
+  have hx : x = (x.num : ℚ) / (x.den : ℚ) := (Rat.num_div_den x).symm
+  have hden0 : (x.den : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (ne_of_gt x.den_pos)
+  have hclear : (x.num : ℚ) ^ 3 - (x.num : ℚ) ^ 2 * (x.den : ℚ)
+      - 12 * (x.den : ℚ) ^ 3 = 0 := by
+    have h' : ((x.num : ℚ) / (x.den : ℚ)) ^ 3
+        - ((x.num : ℚ) / (x.den : ℚ)) ^ 2 - 12 = 0 := by
+      rwa [← hx]
+    field_simp [hden0] at h'
+    linear_combination h'
+  have hint : (x.num : ℤ) ^ 3 - x.num ^ 2 * (x.den : ℤ)
+      - 12 * (x.den : ℤ) ^ 3 = 0 := by exact_mod_cast hclear
+  have hdiv : (x.den : ℤ) ∣ x.num ^ 3 :=
+    ⟨x.num ^ 2 + 12 * (x.den : ℤ) ^ 2, by linear_combination hint⟩
+  have hdivN : x.den ∣ x.num.natAbs ^ 3 := by
+    have := Int.natAbs_dvd_natAbs.mpr hdiv
+    simpa [Int.natAbs_pow, Int.natAbs_natCast] using this
+  have hcop : Nat.Coprime (x.num.natAbs ^ 3) x.den := x.reduced.pow_left 3
+  have hden1 : x.den = 1 := hcop.symm.eq_one_of_dvd hdivN
+  have hinterm : x.num ^ 3 - x.num ^ 2 - 12 = 0 := by
+    have : (x.den : ℤ) = 1 := by exact_mod_cast hden1
+    simpa [this] using hint
+  exact cubic_no_int_root x.num hinterm
+
+/-- If `r^2 q^3 = s^2 N` with `N` coprime to `q` and `r` coprime to `s`, then `s^2 = q^3`. -/
+lemma sq_eq_cube_of_cleared {q s : ℕ} {r N : ℤ}
+    (heq : (r : ℤ) ^ 2 * (q : ℤ) ^ 3 = (s : ℤ) ^ 2 * N)
+    (hNq : Nat.Coprime N.natAbs q) (hrs : Nat.Coprime r.natAbs s) :
+    s ^ 2 = q ^ 3 := by
+  have hNq' : Nat.Coprime N.natAbs (q ^ 3) := hNq.pow_right 3
+  have hq3_dvd : (q : ℤ) ^ 3 ∣ (s : ℤ) ^ 2 * N := ⟨r ^ 2, by linear_combination -heq⟩
+  have hq3_dvdN : q ^ 3 ∣ s ^ 2 * N.natAbs := by
+    have h' := Int.natAbs_dvd_natAbs.mpr hq3_dvd
+    simpa [Int.natAbs_pow, Int.natAbs_natCast, Int.natAbs_mul] using h'
+  have hq3s2 : q ^ 3 ∣ s ^ 2 :=
+    Nat.Coprime.dvd_of_dvd_mul_right hNq' (by simpa [mul_comm] using hq3_dvdN)
+  have hs2_dvd : (s : ℤ) ^ 2 ∣ (r : ℤ) ^ 2 * (q : ℤ) ^ 3 := ⟨N, heq.symm⟩
+  have hs2_dvdN : s ^ 2 ∣ r.natAbs ^ 2 * q ^ 3 := by
+    have h' := Int.natAbs_dvd_natAbs.mpr hs2_dvd
+    simpa [Int.natAbs_pow, Int.natAbs_natCast, Int.natAbs_mul] using h'
+  have hrs' : Nat.Coprime (r.natAbs ^ 2) (s ^ 2) := (hrs.pow_left 2).pow_right 2
+  have hs2q3 : s ^ 2 ∣ q ^ 3 := Nat.Coprime.dvd_of_dvd_mul_left hrs' hs2_dvdN
+  exact Nat.dvd_antisymm hs2q3 hq3s2
+
+/-- Every rational point on \(y^2 = x^3 - x^2 - 12\) has \(x\)-denominator a square
+and \(y\)-denominator a cube. -/
+theorem rat_den_square_cube {x y : ℚ} (hcurve : y ^ 2 = x ^ 3 - x ^ 2 - 12) :
+    ∃ d : ℕ, 1 ≤ d ∧ x.den = d ^ 2 ∧ y.den = d ^ 3 := by
+  have hy0 : y ≠ 0 := by
+    intro hy
+    have : (0 : ℚ) = x ^ 3 - x ^ 2 - 12 := by rw [← hcurve, hy]; ring
+    exact cubic_no_rat_root x this.symm
+  have hx : x = (x.num : ℚ) / (x.den : ℚ) := (Rat.num_div_den x).symm
+  have hy : y = (y.num : ℚ) / (y.den : ℚ) := (Rat.num_div_den y).symm
+  have hxd : (x.den : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (ne_of_gt x.den_pos)
+  have hyd : (y.den : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (ne_of_gt y.den_pos)
+  have hclearr : (y.num : ℚ) ^ 2 * (x.den : ℚ) ^ 3
+      = (y.den : ℚ) ^ 2 * ((x.num : ℚ) ^ 3 - (x.num : ℚ) ^ 2 * (x.den : ℚ)
+        - 12 * (x.den : ℚ) ^ 3) := by
+    have h' : ((y.num : ℚ) / (y.den : ℚ)) ^ 2
+        = ((x.num : ℚ) / (x.den : ℚ)) ^ 3
+          - ((x.num : ℚ) / (x.den : ℚ)) ^ 2 - 12 := by
+      rwa [← hx, ← hy]
+    field_simp [hxd, hyd] at h'
+    linear_combination h'
+  have heq : (y.num : ℤ) ^ 2 * (x.den : ℤ) ^ 3
+      = (y.den : ℤ) ^ 2 * (x.num ^ 3 - x.num ^ 2 * (x.den : ℤ)
+        - 12 * (x.den : ℤ) ^ 3) := by exact_mod_cast hclearr
+  set N : ℤ := x.num ^ 3 - x.num ^ 2 * (x.den : ℤ) - 12 * (x.den : ℤ) ^ 3
+  have hNq : Nat.Coprime N.natAbs x.den := by
+    have hg : Int.gcd N (x.den : ℤ) = Int.gcd (x.num ^ 3) (x.den : ℤ) := gcd_cubicN_den _ _
+    have hg1 : Int.gcd (x.num ^ 3) (x.den : ℤ) = 1 := by
+      rw [Int.gcd_eq_natAbs_gcd_natAbs, Int.natAbs_pow, Int.natAbs_natCast]
+      exact (x.reduced.pow_left 3).gcd_eq_one
+    have : Int.gcd N (x.den : ℤ) = 1 := by rw [hg, hg1]
+    rw [Int.gcd_eq_natAbs_gcd_natAbs, Int.natAbs_natCast] at this
+    exact Nat.coprime_iff_gcd_eq_one.mpr this
+  have hss : y.den ^ 2 = x.den ^ 3 :=
+    sq_eq_cube_of_cleared (r := y.num) (N := N) (q := x.den) (s := y.den)
+      (by simpa [N] using heq) hNq y.reduced
+  have hqpos : 1 ≤ x.den := x.den_pos
+  obtain ⟨d, hd1, hqd, hsd⟩ := nat_cube_eq_sq_imp_pow (u := x.den) (v := y.den) hqpos hss.symm
+  exact ⟨d, hd1, hqd, hsd⟩
 
 end Curve3936b1

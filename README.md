@@ -9,6 +9,8 @@ length 12: the form n = p^2 q*** (v1.4 paper: [`paper/p2q-jumps-v1.4.pdf`](paper
 
 Concept DOI: [10.5281/zenodo.22713135](https://doi.org/10.5281/zenodo.22713135)
 
+v1.5 draft paper: [`paper/p2q-jumps-v1.5.pdf`](paper/p2q-jumps-v1.5.pdf), reserved DOI [10.5281/zenodo.24699886](https://doi.org/10.5281/zenodo.24699886) (draft, not yet published; certificate pending, PR #35).
+
 Copyright (c) 2026 **Benjamin Stanley Frohman**. License: [Apache-2.0](LICENSE).
 
 ## What is proved (v1.4)
@@ -51,7 +53,9 @@ Certificate of record: the GitHub Actions artifact `lean-certificate-<commit sha
 + sha256, toolchain, Mathlib rev, elan/lake versions, full build log, full `#print axioms` output).
 Local logs ([`local-dev-logs/`](local-dev-logs/), historical [`certificates/`](certificates/)) are not certificates.
 
-## v1.5 additions (local build only; NOT kernel-certified until the official CI run on the PR commit is green)
+## v1.5 additions (proved in source; NOT kernel-certified until the official CI run on the PR commit is green)
+
+"Constraint" = proved necessary condition; "empty" = proved exclusion; "open" = named hypothesis.
 
 | Item | Lean declaration | File | Status |
 |---|---|---|---|

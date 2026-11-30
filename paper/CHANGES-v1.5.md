@@ -2,6 +2,8 @@
 
 Title: *Further constraints on totient and divisor-sum jumps of length 12, the form n=p²q (v1.5 draft)*.
 
+Reserved DOI: 10.5281/zenodo.24699886 (concept 10.5281/zenodo.22713135). Certificate pending: PR #35.
+
 Status: draft. Nothing below is "kernel-certified" until the official CI run (`certify.yml`) on the
 PR commit is green; the certificate of record is that run's artifact, never a hand-written log.
 
@@ -31,8 +33,16 @@ PR commit is green; the certificate of record is that run's artifact, never a ha
 - Theorem E: the single-repeated-prime branch with `j(N) ∈ {1,2}` is proved; the two-repeated branch has
   proved constraints only and its emptiness stays **open**; `j ≥ 3` (H3) stays **open**.
 - Squarefree `ω(N) ≥ 4`: proved via the `p = 7` descent (H1). The polynomial route `(p−1)² < 3kp` is presented
-  as a derivation, not formalized (no Lean source for its two Finset pairing helpers).
+  as a derivation, not formalized. Its two Finset pairing helpers (`E₁² − 2E₂ = Q₂`, `E₂ ≤ E₁²`) ARE in
+  `Omega4Asymptotic.lean` and proved in source; the `k`-independent `Q₂` bound and the contradiction itself are not.
 - The extension of `E₁² − 2E₂ = Q₂` to the three Theorem E residual shapes is presented as a derivation (not in Lean).
 
 ## Not changed
 - No published record, tag, or prior draft altered. Draft 24180610 untouched.
+
+## Claim status (constraint vs emptiness; none kernel-certified until official CI on PR #35 is green)
+- Empty, proved in source: single-repeated branch `ω(V) ∈ {1,2}` (`theorem_E_single_rep`); squarefree `ω(N) ≥ 4` (`omega4_sqfree_empty` = `H1_holds`).
+- Constraints, proved in source: `cubic_lock_of_r3_dvd`, `r3V_cubic_lock`, `theorem_E_double_rep`, `double_rep_excess_bound`,
+  `r2s2t_det_vanishes`, `r2s2t_reduced_cubic`, `r2s2t_two_adic_lock`, `r3V_core_equations`; generic identities `symE1_sq_sub_two_symE2`, `symE2_le_symE1_sq`.
+- Not formalized: `omega4_sqfree_poly_contradiction` (undefined), `(p−1)² < 3kp`, the `Q₂` transfer to Theorem E shapes / `U₀ + E₁(V)`.
+- Open (named hypotheses): `TheoremETwoRep`, `R3VSqfreeCoreEmpty`.

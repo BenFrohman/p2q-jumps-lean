@@ -5,6 +5,8 @@ Authors: Benjamin Stanley Frohman
 -/
 
 import Mathlib.Data.Rat.Defs
+import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 

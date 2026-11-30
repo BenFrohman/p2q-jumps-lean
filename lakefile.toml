@@ -13,6 +13,7 @@ name = "P2qJumps"
 
 [[lean_lib]]
 name = "Curve3936b1"
+globs = ["Curve3936b1.+"]
 
 [[lean_lib]]
 name = "Curve3936b1Complete"

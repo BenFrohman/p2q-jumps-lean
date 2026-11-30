@@ -45,6 +45,9 @@ import P2qJumps.H2K
 import P2qJumps.Conjecture3Tail
 import P2qJumps.Curve3936
 import P2qJumps.Curve3936Finite
+import P2qJumps.Curve3936Height
+import P2qJumps.Curve3936HeightDuplication
+import P2qJumps.Curve3936Torsion
 
 /-!
 # P2qJumps

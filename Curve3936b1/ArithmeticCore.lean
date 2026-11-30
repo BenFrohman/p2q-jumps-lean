@@ -26,43 +26,48 @@ namespace Curve3936b1
 
 theorem nat_cube_eq_sq_imp_pow {u v : ℕ} (hu : 1 ≤ u) (heq : u ^ 3 = v ^ 2) :
     ∃ d : ℕ, 1 ≤ d ∧ u = d ^ 2 ∧ v = d ^ 3 := by
-  have hu_pos : (0 : ℚ) < u := Nat.cast_pos.mpr (by omega)
-  let q : ℚ := (v : ℚ) / (u : ℚ)
+  have hu0 : (u : ℚ) ≠ 0 := by exact_mod_cast (show u ≠ 0 by omega)
+  set q : ℚ := (v : ℚ) / (u : ℚ) with hqdef
   have hq2 : q ^ 2 = (u : ℚ) := by
-    dsimp [q]
-    field_simp [ne_of_gt hu_pos]
-    exact_mod_cast heq.symm
+    rw [hqdef, div_pow]
+    have : ((v : ℚ)) ^ 2 = (u : ℚ) ^ 3 := by exact_mod_cast heq.symm
+    rw [this]; field_simp
   have hq_den : q.den = 1 := by
     have h1 : (q ^ 2).den = q.den ^ 2 := Rat.den_pow q 2
-    rw [hq2, Rat.natCast_den] at h1
-    exact Nat.eq_one_of_mul_eq_one_right (by simpa [sq] using h1.symm)
-  have hq_nonneg : 0 ≤ q := by positivity
-  obtain ⟨d, hd_eq⟩ : ∃ d : ℕ, q = (d : ℚ) := by
-    refine ⟨q.num.toNat, ?_⟩
-    have hnum_nonneg : 0 ≤ q.num := Rat.num_nonneg.mpr hq_nonneg
-    calc q = (q.num : ℚ) / (q.den : ℚ) := (Rat.num_div_den q).symm
-      _ = (q.num : ℚ) / 1 := by rw [hq_den]; norm_num
-      _ = ((q.num.toNat : ℤ) : ℚ) := by rw [Int.toNat_of_nonneg hnum_nonneg]; ring
+    rw [hq2, Rat.den_natCast] at h1
+    have h2 : q.den ^ 2 = 1 := h1.symm
+    exact (pow_eq_one_iff (by norm_num)).1 h2
+  have hq_nonneg : 0 ≤ q := div_nonneg (Nat.cast_nonneg v) (Nat.cast_nonneg u)
+  have hnum_nonneg : 0 ≤ q.num := Rat.num_nonneg.mpr hq_nonneg
+  have hqd : q = ((q.num.toNat : ℕ) : ℚ) := by
+    have h := Rat.num_div_den q
+    rw [hq_den, Nat.cast_one, div_one] at h
+    rw [← h]
+    have : ((q.num.toNat : ℕ) : ℤ) = q.num := Int.toNat_of_nonneg hnum_nonneg
+    exact_mod_cast this.symm
+  set d := q.num.toNat
   have hu_eq : u = d ^ 2 := by
-    have hq2' : ((d : ℚ) ^ 2) = (u : ℚ) := by rw [← hd_eq]; exact hq2
-    exact_mod_cast hq2'.symm
+    have h : ((d : ℚ)) ^ 2 = (u : ℚ) := by rw [← hqd]; exact hq2
+    exact_mod_cast h.symm
   have hv_eq : v = d ^ 3 := by
-    have hq3 : ((d : ℚ) ^ 3) = (v : ℚ) := by
-      calc ((d : ℚ) ^ 3) = ((d : ℚ) ^ 2) * (d : ℚ) := by ring
-        _ = (u : ℚ) * q := by rw [← hd_eq, hq2]
-        _ = (v : ℚ) := by dsimp [q]; field_simp [ne_of_gt hu_pos]
-    exact_mod_cast hq3.symm
+    have h : ((d : ℚ)) ^ 3 = (v : ℚ) := by
+      rw [← hqd, pow_succ, hq2, hqdef]; field_simp
+    exact_mod_cast h.symm
   refine ⟨d, ?_, hu_eq, hv_eq⟩
-  rcases Nat.eq_zero_or_pos d with rfl | hd_pos
-  · omega
-  · exact hd_pos
+  rcases Nat.eq_zero_or_pos d with h | h
+  · rw [h] at hu_eq; omega
+  · exact h
 
 theorem cubic_no_int_root (a : ℤ) : a ^ 3 - a ^ 2 - 12 ≠ 0 := by
   intro h
   have hbound : -3 ≤ a ∧ a ≤ 3 := by
     constructor
-    · by_contra hlt; have : a ≤ -4 := by omega; nlinarith
-    · by_contra hgt; have : 4 ≤ a := by omega; nlinarith
+    · by_contra hlt
+      have : a ≤ -4 := by omega
+      nlinarith
+    · by_contra hgt
+      have : 4 ≤ a := by omega
+      nlinarith
   have hmem : a ∈ (List.range 7).map (fun n : ℕ => (n : ℤ) - 3) := by
     rw [List.mem_map]
     refine ⟨(a + 3).toNat, List.mem_range.mpr ?_, ?_⟩ <;> omega
@@ -129,13 +134,13 @@ lemma sq_eq_cube_of_cleared {q s : ℕ} {r N : ℤ}
     have h' := Int.natAbs_dvd_natAbs.mpr hq3_dvd
     simpa [Int.natAbs_pow, Int.natAbs_natCast, Int.natAbs_mul] using h'
   have hq3s2 : q ^ 3 ∣ s ^ 2 :=
-    Nat.Coprime.dvd_of_dvd_mul_right hNq' (by simpa [mul_comm] using hq3_dvdN)
-  have hs2_dvd : (s : ℤ) ^ 2 ∣ (r : ℤ) ^ 2 * (q : ℤ) ^ 3 := ⟨N, heq.symm⟩
+    Nat.Coprime.dvd_of_dvd_mul_right hNq'.symm hq3_dvdN
+  have hs2_dvd : (s : ℤ) ^ 2 ∣ (r : ℤ) ^ 2 * (q : ℤ) ^ 3 := ⟨N, heq⟩
   have hs2_dvdN : s ^ 2 ∣ r.natAbs ^ 2 * q ^ 3 := by
     have h' := Int.natAbs_dvd_natAbs.mpr hs2_dvd
     simpa [Int.natAbs_pow, Int.natAbs_natCast, Int.natAbs_mul] using h'
   have hrs' : Nat.Coprime (r.natAbs ^ 2) (s ^ 2) := (hrs.pow_left 2).pow_right 2
-  have hs2q3 : s ^ 2 ∣ q ^ 3 := Nat.Coprime.dvd_of_dvd_mul_left hrs' hs2_dvdN
+  have hs2q3 : s ^ 2 ∣ q ^ 3 := Nat.Coprime.dvd_of_dvd_mul_left hrs'.symm hs2_dvdN
   exact Nat.dvd_antisymm hs2q3 hq3s2
 
 /-- Every rational point on \(y^2 = x^3 - x^2 - 12\) has \(x\)-denominator a square

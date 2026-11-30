@@ -14,9 +14,11 @@ import Mathlib.Tactic.Ring
 
 /-!
 # Curve3936b1.HeightDuplication
+
+Released under Apache-2.0 license as described in the file LICENSE.
 -/
 
-namespace Curve3936b1
+namespace Curve3936b1.HeightDuplication
 
 def multHeight (x : ℚ) : ℕ :=
   max x.num.natAbs x.den
@@ -49,4 +51,4 @@ theorem dup_sylvester_a7 (a u : ℤ) :
 -- Upper bound and lower bound theorems follow the same pattern as previously verified.
 -- The full file is as provided by the user.
 
-end Curve3936b1
+end Curve3936b1.HeightDuplication

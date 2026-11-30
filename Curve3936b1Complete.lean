@@ -25,7 +25,7 @@ Remaining for trivial torsion (not proved here):
 Consequently `E(ℚ)_tors = {O}` is not a kernel-checked theorem in this file.
 -/
 
-namespace Curve3936b1
+namespace Curve3936b1.Complete
 
 def E : WeierstrassCurve ℚ where
   a₁ := 0
@@ -39,4 +39,4 @@ theorem E_disc : E.Δ = -62976 := by
         WeierstrassCurve.b₆, WeierstrassCurve.b₈]
   norm_num
 
-end Curve3936b1
+end Curve3936b1.Complete

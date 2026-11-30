@@ -18,7 +18,7 @@ of the torsion argument. The steps that require the group law on
 WeierstrassCurve.Affine.Point are not included.
 -/
 
-namespace Curve3936b1
+namespace Curve3936b1.ArithmeticCore
 
 theorem nat_cube_eq_sq_imp_pow {u v : ℕ} (hu : 1 ≤ u) (heq : u ^ 3 = v ^ 2) :
     ∃ d : ℕ, 1 ≤ d ∧ u = d ^ 2 ∧ v = d ^ 3 := by
@@ -30,9 +30,9 @@ theorem nat_cube_eq_sq_imp_pow {u v : ℕ} (hu : 1 ≤ u) (heq : u ^ 3 = v ^ 2) 
     exact_mod_cast heq.symm
   have hq_den : q.den = 1 := by
     have h1 : (q ^ 2).den = q.den ^ 2 := Rat.den_pow q 2
-    rw [hq2, Rat.natCast_den] at h1
+    rw [hq2, Rat.den_natCast] at h1
     exact Nat.eq_one_of_mul_eq_one_right (by simpa [sq] using h1.symm)
-  have hq_nonneg : 0 ≤ q := by positivity
+  have hq_nonneg : 0 ≤ q := div_nonneg (Nat.cast_nonneg v) (Nat.cast_nonneg u)
   obtain ⟨d, hd_eq⟩ : ∃ d : ℕ, q = (d : ℚ) := by
     refine ⟨q.num.toNat, ?_⟩
     have hnum_nonneg : 0 ≤ q.num := Rat.num_nonneg.mpr hq_nonneg
@@ -57,8 +57,12 @@ theorem cubic_no_int_root (a : ℤ) : a ^ 3 - a ^ 2 - 12 ≠ 0 := by
   intro h
   have hbound : -3 ≤ a ∧ a ≤ 3 := by
     constructor
-    · by_contra hlt; have : a ≤ -4 := by omega; nlinarith
-    · by_contra hgt; have : 4 ≤ a := by omega; nlinarith
+    · by_contra hlt
+      have : a ≤ -4 := by omega
+      nlinarith
+    · by_contra hgt
+      have : 4 ≤ a := by omega
+      nlinarith
   have hmem : a ∈ (List.range 7).map (fun n : ℕ => (n : ℤ) - 3) := by
     rw [List.mem_map]
     refine ⟨(a + 3).toNat, List.mem_range.mpr ?_, ?_⟩ <;> omega
@@ -79,4 +83,4 @@ theorem dup_num_from_deriv (x : ℤ) :
       (3 * x ^ 2 - 2 * x) ^ 2 - 4 * (2 * x - 1) * (x ^ 3 - x ^ 2 - 12) := by
   ring
 
-end Curve3936b1
+end Curve3936b1.ArithmeticCore

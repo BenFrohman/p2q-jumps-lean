@@ -126,7 +126,7 @@ theorem sq_dvd_delta_iff (y : ℤ) : (y = 0 ∨ y ^ 2 ∣ 62976) ↔ y ∈ delta
 
 /-- Kernel table: no `y ∈ deltaYSet` and `0 ≤ x < 8` give a point of `E`. -/
 theorem no_point_delta_table :
-    ∀ y ∈ deltaYSet, ∀ n < 8, y ^ 2 ≠ (n : ℤ) ^ 3 - (n : ℤ) ^ 2 - 12 := by
+    ∀ y ∈ deltaYSet, ∀ n : ℕ, n < 8 → y ^ 2 ≠ (n : ℤ) ^ 3 - (n : ℤ) ^ 2 - 12 := by
   decide +kernel
 
 /-- No integer point of `E` has `y = 0` or `y^2 ∣ 62976` (the full Nagell–Lutz set for `Δ`). -/

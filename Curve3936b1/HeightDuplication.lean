@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
-Released under Apache-2.0 license as described in the file LICENSE.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 
@@ -12,7 +12,13 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
-namespace Curve3936b1
+/-!
+# Curve3936b1.HeightDuplication
+
+Released under Apache-2.0 license as described in the file LICENSE.
+-/
+
+namespace Curve3936b1.HeightDuplication
 
 def multHeight (x : ℚ) : ℕ :=
   max x.num.natAbs x.den
@@ -45,4 +51,4 @@ theorem dup_sylvester_a7 (a u : ℤ) :
 -- Upper bound and lower bound theorems follow the same pattern as previously verified.
 -- The full file is as provided by the user.
 
-end Curve3936b1
+end Curve3936b1.HeightDuplication

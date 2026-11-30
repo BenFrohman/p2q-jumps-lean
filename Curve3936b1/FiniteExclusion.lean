@@ -17,7 +17,7 @@ is recorded. The group-law argument that would control denominators of non-integ
 points is not included; that step remains open.
 -/
 
-namespace Curve3936b1
+namespace Curve3936b1.FiniteExclusion
 
 theorem resultant_identity (x : ℤ) :
     (3 * x - 164) * (x ^ 3 - x ^ 2 - 12) +
@@ -55,4 +55,4 @@ theorem no_integral_point_in_box (x y : ℤ)
   rw [List.all_eq_true] at hrow
   exact of_decide_eq_true (hrow y hy) hcurve
 
-end Curve3936b1
+end Curve3936b1.FiniteExclusion

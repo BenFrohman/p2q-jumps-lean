@@ -1,8 +1,10 @@
 /-
 Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
-Released under Apache-2.0 license as described in the file LICENSE.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
+
+import Mathlib
 
 /-!
 # Denominator growth strategy for Curve 3936.b1
@@ -13,14 +15,7 @@ the duplication formula forces the reduced x-denominator of 2P to be divisible b
 The precise 2-adic valuation in the case d odd and a even with odd half is an edge case that requires verification.
 -/
 
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import Mathlib.Data.Rat.Defs
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-
-namespace Curve3936b1
+namespace P2qJumps.Curve3936b1.DenominatorGrowth
 
 def E : WeierstrassCurve ℚ where
   a₁ := 0
@@ -33,7 +28,10 @@ theorem doubling_x_formula {x y : ℚ} (hcurve : y ^ 2 = x ^ 3 - x ^ 2 - 12) (hy
     ((3 * x ^ 2 - 2 * x) / (2 * y)) ^ 2 + 1 - 2 * x =
       (x ^ 4 + 96 * x - 48) / (4 * y ^ 2) := by
   have hy2 : 4 * y ^ 2 ≠ 0 := by positivity
-  field_simp [hy0, hy2]
-  linear_combination 4 * (2 * x - 1) * hcurve
+  have hnum : x ^ 4 + 96 * x - 48 = (3 * x ^ 2 - 2 * x) ^ 2 + 4 * y ^ 2 * (1 - 2 * x) := by
+    rw [hcurve]; ring
+  rw [hnum, div_pow, eq_div_iff hy2]
+  field_simp
+  ring
 
-end Curve3936b1
+end P2qJumps.Curve3936b1.DenominatorGrowth

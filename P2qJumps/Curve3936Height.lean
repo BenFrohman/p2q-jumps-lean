@@ -4,9 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 
-import Mathlib.Data.Rat.Defs
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+import Mathlib
+
+/-!
+# P2qJumps.Curve3936Height
+
+Machine-checked Lean 4 module.
+-/
 
 namespace P2qJumps.Curve3936Height
 

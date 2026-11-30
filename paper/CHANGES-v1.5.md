@@ -28,8 +28,10 @@ PR commit is green; the certificate of record is that run's artifact, never a ha
 - `N = r³V`: **reduced to the existing square-free asymptotic analysis** (not closed). Proved: `r`-cancellation,
   cubic lock, and the cases `ω(V) ∈ {1,2}` (`r3s_empty`, `r3st_empty`). Open: `ω(V) ≥ 3` (`R3VSqfreeCoreEmpty`).
   Overlap check: `theoremE_shapes` already lists `r³V` (`ω(V) ≥ 2`) as a residual shape; consistent.
-- The `r₁²r₂²t` elimination is a **cubic** in `S` (earlier notes said quadratic); the coefficients match the
-  author's `C₃`, `C₂`. It is a necessary condition, not an exclusion.
+- The `r₁²r₂²t` elimination is a **cubic** in `S` (earlier notes said quadratic). It is a necessary condition, not an exclusion.
+  C₃ and C₂ agree with the coefficients Ben gave on 30 Nov 2026 (relayed text, quoted: "the exact cubic expansion in S for the r2s2t determinant (coefficients C3=2Rp², C2=R²p²-R²p+p⁴-p³-12p, etc.)").
+  C₁ and C₀ are derived here from `r2s2tEliminant` and have not yet been compared with the author's text; this is not a
+  full match. His text does not define R; `R = r₁r₂` is our reading.
 - Theorem E: the single-repeated-prime branch with `j(N) ∈ {1,2}` is proved; the two-repeated branch has
   proved constraints only and its emptiness stays **open**; `j ≥ 3` (H3) stays **open**.
 - Squarefree `ω(N) ≥ 4`: proved via the `p = 7` descent (H1). The polynomial route `(p−1)² < 3kp` is presented

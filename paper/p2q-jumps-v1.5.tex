@@ -83,8 +83,17 @@ force the cubic
 \[
 C_3S^3+C_2S^2+C_1S+C_0=0,\quad C_3=2Rp^2,\ C_2=R^2p^2-R^2p+p^4-p^3-12p,
 \]
-with \(C_1,C_0\) as in \texttt{r2s2tEliminant} (Lean: \texttt{r2s2t\_det\_vanishes}; earlier notes called this a quadratic,
-it is cubic in \(S\)). The cubic equals \(R\cdot\widetilde C(p,R,S)+p\,L(p)(S^2+S+1)\), so writing \(L(p)=RK\) gives
+where
+\[
+C_1=-2R^3p-R^3-5R^2p^2-R^2p-2Rp^3-Rp^2+12R+p^4-p^3-12p,\qquad
+C_0=(R+p)(R^3+R^2p+R^2+Rp^2+p^3-p^2-12)
+\]
+(Lean: \texttt{r2s2tEliminant}, \texttt{r2s2t\_det\_vanishes}; earlier notes called this a quadratic, it is cubic in \(S\)).
+\emph{Provenance of the coefficients.} \(C_3\) and \(C_2\) agree with the coefficients the author gave on 30~November~2026
+(relayed text, quoted: ``the exact cubic expansion in S for the r2s2t determinant (coefficients C3=2Rp\textsuperscript{2},
+C2=R\textsuperscript{2}p\textsuperscript{2}-R\textsuperscript{2}p+p\textsuperscript{4}-p\textsuperscript{3}-12p, etc.)'').
+\(C_1\) and \(C_0\) are derived here from \texttt{r2s2tEliminant} and have not yet been compared with the author's text.
+This is not a claim of a full match. The author's text does not define \(R\); reading it as \(R=r_1r_2\) (here \(R=rs\)) is our interpretation. The cubic equals \(R\cdot\widetilde C(p,R,S)+p\,L(p)(S^2+S+1)\), so writing \(L(p)=RK\) gives
 \(\widetilde C+pK(S^2+S+1)=0\) (Lean: \texttt{r2s2t\_reduced\_cubic}). Also \(p\equiv q\equiv 3\pmod 4\)
 (Lean: \texttt{r2s2t\_two\_adic\_lock}). These are constraints (necessary conditions), not emptiness; emptiness of \(r^2s^2t\) and \(r^2s^2tu\) is
 \textbf{open} (named hypothesis \texttt{TheoremETwoRep}).

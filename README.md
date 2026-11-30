@@ -51,6 +51,26 @@ Certificate of record: the GitHub Actions artifact `lean-certificate-<commit sha
 + sha256, toolchain, Mathlib rev, elan/lake versions, full build log, full `#print axioms` output).
 Local logs ([`local-dev-logs/`](local-dev-logs/), historical [`certificates/`](certificates/)) are not certificates.
 
+## v1.5 additions (local build only; NOT kernel-certified until the official CI run on the PR commit is green)
+
+| Item | Lean declaration | File | Status |
+|---|---|---|---|
+| Theorem E, single repeated prime: `N ≠ r^a V`, `a ≥ 2`, `V` squarefree, `gcd(r,V)=1`, `ω(V) ∈ {1,2}` | `theorem_E_single_rep`, `theorem_E_single_rep'` | `P2qJumps/TheoremE.lean` | proved (from certified `theoremE_i`, `N_ne_ras`, `N_ne_r2st`, `r3st_empty`) |
+| `r^4 ∣ N` impossible; `r^3 ∣ N ⇒ r^2 ∣ L(p)` | `a_ge_four_impossible`, `cubic_lock_of_r3_dvd` | `P2qJumps/TheoremE.lean` | proved (wrappers of `theoremE_i`, `theoremE_v`) |
+| Two repeated primes: exponents both 2, `r₁r₂ ∣ L(p)`, `q > 5p² − 4p − 3`, excess bounds | `theorem_E_double_rep`, `double_rep_excess_bound` | `P2qJumps/TheoremE.lean` | proved (constraints only, **not** emptiness) |
+| Two-repeated branch emptiness (`r²s²t`, `r²s²tu`) | `TheoremETwoRep` (= `R2S2TEmpty ∧ R2S2TUEmpty`) | `P2qJumps/TheoremE.lean` | **open hypothesis**; `H2_of_theoremETwoRep` is conditional |
+| `N = r²s²t` ⇒ cubic in `S = r+s` vanishes (`C₃ = 2Rp²`, `C₂ = R²p² − R²p + p⁴ − p³ − 12p`, `R = rs`) | `r2s2t_det_vanishes`, `r2s2tEliminant` | `P2qJumps/R2S2TElim.lean` | proved (necessary condition; does not by itself exclude the shape) |
+| `N = r²s²t` ⇒ `rs ∣ L(p)`; `p ≡ q ≡ 3 (mod 4)` | `r2s2t_cubic_lock`, `r2s2t_two_adic_lock` | `P2qJumps/R2S2TElim.lean` | proved |
+| Squarefree `N` with `ω(N) ≥ 4` is empty | `omega4_sqfree_empty` | `P2qJumps/Omega4Asymptotic.lean` | proved (this is `H1_holds`) |
+| Author's polynomial route `(p−1)² < 3kp` (k-independent `Q₂` bound, then the contradiction) | — (`omega4_sqfree_poly_contradiction` not defined) | — | **not formalized** beyond the two pairing helpers above; `SqfreeSymmPolyBounds` only states the inequality, true vacuously |
+| `N = r²s²t`: cubic splits as `R·(reduced cubic) + p L(p)(S²+S+1)`; with `L(p) = R K`, reduced cubic `+ p K (S²+S+1) = 0` | `r2s2tEliminant_split`, `r2s2t_reduced_cubic` | `P2qJumps/R2S2TElim.lean` | proved (necessary condition) |
+| Finset pairing helpers: `E₁² − 2E₂ = Q₂`, and `E₂ ≤ E₁²` for `f ≥ 0` (incl. `f = 1/r`) | `symE1_sq_sub_two_symE2`, `symE2_le_symE1_sq`, `sqfree_symm_pairing` | `P2qJumps/Omega4Asymptotic.lean` | proved |
+| `N = r³V`: `r`-cancellation `r²(r−1)φ(V) = φ(n)+12`, `(r³+r²+r+1)σ(V) = σ(n)+12`; `r² ∣ L(p)` | `r3V_core_equations`, `r3V_cubic_lock` | `P2qJumps/Omega4Asymptotic.lean` | proved |
+| `N = r³V`, `ω(V) ≥ 3` (square-free core) | `R3VSqfreeCoreEmpty` | `P2qJumps/Omega4Asymptotic.lean` | **open hypothesis**; `r3V_empty_of_core` (all `ω(V) ≥ 1`) is conditional on it. Shape is *reduced to the square-free core analysis*, not closed |
+| p-adic ideal `p^s ℤ_(p)` in `ℚ`: closure under `0, −, +, −, ·`; `InPadicIdeal p k n ↔ p^k ∣ n` | `InPadicIdeal.*` | `P2qJumps/InPadicIdeal.lean` | proved (author's source of 2026-11-30, 5:34 PM CT; one proof line adjusted to the pinned Mathlib, statements unchanged) |
+
+All new declarations print axioms `[propext, Classical.choice, Quot.sound]` in a local build (no `sorry`, no `native_decide`, no new axioms).
+
 ## External computations (NOT kernel-checked; not used by any Lean theorem)
 
 - `scripts/r2/r2_rbound.py 1000000`: no prime `5 ≤ r ≤ 10^6` has a prime `5 ≤ p < r` with `r^2 ∣ L(p)` (SymPy); now kernel-checked as `P2qJumps.hensel_r_le_1e6` (certify artifact `lean-certificate-0b82cdddcfb5ee8edf517b3634ad74d68bf75979` on main).

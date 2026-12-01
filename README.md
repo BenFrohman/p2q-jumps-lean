@@ -26,7 +26,7 @@ approved by the author on 2026-11-21, see [TRUTH_GATE.md](TRUTH_GATE.md)):
 | `N ≠ r s t` (Theorem 28) | `theorem28_holds` | **proved** (not a hypothesis) |
 | `N ≠ r^2 s t` (distinct primes ≥ 5) | `r2st_empty` | proved (new in v1.4) |
 | `N = r^3 s` ⇒ `p < r`, `r^2 ∣ p^3 - p^2 - 12`, `p > 10^4` | `r3s_bound` | proved |
-| no solution with `n ≤ 10^4` (any shape) | `Cert.no_jumps_p2q_le_10000` | proved |
+| no solution with `n ≤ 10^4` (any shape; only `p ≤ 7` when `q ≥ 3p²`) | `Cert.no_jumps_p2q_le_10000` | proved |
 
 Beyond the locked Theorem L (kernel-checked, standard axioms; their own locked statement file is **pending**,
 see `paper/CHANGES-v1.4.md`):
@@ -71,6 +71,9 @@ Local logs ([`local-dev-logs/`](local-dev-logs/), historical [`certificates/`](c
 | Finset pairing helpers: `E₁² − 2E₂ = Q₂`, and `E₂ ≤ E₁²` for `f ≥ 0` (incl. `f = 1/r`) | `symE1_sq_sub_two_symE2`, `symE2_le_symE1_sq`, `sqfree_symm_pairing` | `P2qJumps/Omega4Asymptotic.lean` | proved |
 | `N = r³V`: `r`-cancellation `r²(r−1)φ(V) = φ(n)+12`, `(r³+r²+r+1)σ(V) = σ(n)+12`; `r² ∣ L(p)` | `r3V_core_equations`, `r3V_cubic_lock` | `P2qJumps/Omega4Asymptotic.lean` | proved |
 | `N = r³V`, `ω(V) ≥ 3` (square-free core) | `R3VSqfreeCoreEmpty` | `P2qJumps/Omega4Asymptotic.lean` | **open hypothesis**; `r3V_empty_of_core` (all `ω(V) ≥ 1`) is conditional on it. Shape is *reduced to the square-free core analysis*, not closed |
+| narrow Hensel strip: integers `10⁶ < r`, `p < r`, `(r−p)² < 15p` ⇒ `r² ∤ p³ − p² − 12` | `HenselRunge.narrow_hensel_strip_empty` | `P2qJumps/HenselStripRunge.lean` | proved (Runge squeeze; strip hypothesis assumed) |
+| `R3VHenselStripWide → R3VHenselStrip → R3VSqfreeCoreEmpty` | `r3VHenselStrip_of_wide`, `r3VSqfreeCoreEmpty_of_wide` | `P2qJumps/Omega4Asymptotic.lean` | proved; `R3VHenselStripWide` (`15p ≤ (r−p)²`) is an **open hypothesis** |
+| `N = r³V`, `ω(V) ≥ 3`, finite range `p ≤ 10⁴` or `r ≤ 10⁶` | `r3V_finite_range_empty`, `r3V_core_strip_bound` | `P2qJumps/Omega4Asymptotic.lean` | proved (certificates `Cert.strip_le_10000`, `hensel_r_le_1e6`); remainder `R3VHenselStrip` (`r > 10⁶`, `p > 10⁴`) is an **open hypothesis** |
 | p-adic ideal `p^s ℤ_(p)` in `ℚ`: closure under `0, −, +, −, ·`; `InPadicIdeal p k n ↔ p^k ∣ n` | `InPadicIdeal.*` | `P2qJumps/InPadicIdeal.lean` | proved (author's source of 2026-11-30, 5:34 PM CT; one proof line adjusted to the pinned Mathlib, statements unchanged) |
 
 All new declarations print axioms `[propext, Classical.choice, Quot.sound]` in a local build (no `sorry`, no `native_decide`, no new axioms).

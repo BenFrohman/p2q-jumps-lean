@@ -6,6 +6,10 @@ Authors: Benjamin Stanley Frohman
 
 import P2qJumps.H1
 import P2qJumps.TheoremE
+import P2qJumps.Omega4
+import P2qJumps.Hensel
+import P2qJumps.Cert.Strip
+import P2qJumps.HenselStripRunge
 
 /-!
 # P2qJumps.Omega4Asymptotic
@@ -140,5 +144,105 @@ theorem sqfree_symm_pairing (S : Finset ℕ) :
       symE2 (fun r => (r : ℝ)⁻¹) S ≤ symE1 (fun r => (r : ℝ)⁻¹) S ^ 2 :=
   ⟨symE1_sq_sub_two_symE2 _ S,
     symE2_le_symE1_sq _ S fun a _ => inv_nonneg.2 (Nat.cast_nonneg a)⟩
+
+/-! ## v1.5 completions (30 Nov 2026, evening)
+
+1. `finset_sum_pairs_bounds` bundles the two pairing helpers; `sqfreeSymmPolyBounds_holds`
+   records that `SqfreeSymmPolyBounds` is a theorem with no hypothesis (its proof goes through
+   `omega4_sqfree_empty`, i.e. the `p = 7` descent `H1_holds`, not through the `Q₂` polynomial
+   route, which remains unformalized).
+2. `r3V_core_strip_bound`: for `N = r^3 V`, `V` squarefree, `gcd(r, V) = 1`, `ω(V) ≥ 3`, the
+   existing certificates `omega4_constraints`, `Cert.strip_le_10000` and `hensel_r_le_1e6`
+   force `p < r`, `r^2 ∣ L(p)`, `10^4 < p` and `10^6 < r`.
+3. `R3VHenselStrip` is the remaining narrow strip (a statement about `p, r` only, with no `q` or
+   `V`); it is **not** covered by the certificates and stays a named open hypothesis.
+   `r3VSqfreeCoreEmpty_of_strip : R3VHenselStrip → R3VSqfreeCoreEmpty`. -/
+
+/-- The two Finset pairing bounds together, for any `f ≥ 0` on `S`:
+`E₁² − 2E₂ = Q₂` and `E₂ ≤ E₁²`. -/
+theorem finset_sum_pairs_bounds (f : ℕ → ℝ) (S : Finset ℕ) (hf : ∀ a ∈ S, 0 ≤ f a) :
+    symE1 f S ^ 2 - 2 * symE2 f S = symQ2 f S ∧ symE2 f S ≤ symE1 f S ^ 2 :=
+  ⟨symE1_sq_sub_two_symE2 f S, symE2_le_symE1_sq f S hf⟩
+
+/-- `SqfreeSymmPolyBounds` holds unconditionally (via `omega4_sqfree_empty`). -/
+theorem sqfreeSymmPolyBounds_holds : SqfreeSymmPolyBounds := sqfreeSymmPolyBounds_vacuous
+
+/-- **Strip bound for `N = r^3 V`, `ω(V) ≥ 3`.** Under both jumps:
+`p < r`, `r^2 ∣ L(p)`, `10^4 < p` and `10^6 < r`. -/
+theorem r3V_core_strip_bound {p q r V : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (hJ : Jumps (p ^ 2 * q)) (hr : r.Prime) (hrV : Nat.Coprime r V)
+    (h3 : 3 ≤ V.primeFactors.card) (hN : p ^ 2 * q + 12 = r ^ 3 * V) :
+    p < r ∧ (r : ℤ) ^ 2 ∣ Lpoly p ∧ 10000 < p ∧ 10 ^ 6 < r := by
+  obtain ⟨hp5, -, -, -, -⟩ := preamble hp hq hpq hJ
+  obtain ⟨a, b, c, ha, hb, hc, hab, hac, hbc⟩ := Finset.two_lt_card_iff.1 (by omega : 2 < V.primeFactors.card)
+  have hV0 : V ≠ 0 := by rintro rfl; simp at ha
+  have mem : ∀ x ∈ V.primeFactors, x.Prime ∧ x ∣ p ^ 2 * q + 12 ∧ x ≠ r := by
+    intro x hx
+    obtain ⟨hxp, hxV, -⟩ := Nat.mem_primeFactors.1 hx
+    refine ⟨hxp, hN ▸ dvd_mul_of_dvd_right hxV _, ?_⟩
+    rintro rfl
+    exact hxp.one_lt.ne' (Nat.Coprime.eq_one_of_dvd hrV hxV)
+  obtain ⟨pa, da, ra⟩ := mem a ha
+  obtain ⟨pb, db, rb⟩ := mem b hb
+  obtain ⟨pc, dc, rc⟩ := mem c hc
+  have drN : r ∣ p ^ 2 * q + 12 := hN ▸ dvd_mul_of_dvd_left (dvd_pow_self r (by norm_num)) _
+  obtain ⟨-, hall⟩ := omega4_constraints hp hq hpq hJ hr pa pb pc (Ne.symm ra) (Ne.symm rb)
+    (Ne.symm rc) hab hac hbc drN da db dc
+  have hpr : p < r := hall r hr drN
+  have hL : (r : ℤ) ^ 2 ∣ Lpoly p := by
+    simpa [Lpoly] using r3V_cubic_lock hp hq hpq hJ hr hN
+  refine ⟨hpr, hL, ?_, ?_⟩
+  · by_contra hle
+    exact Cert.strip_le_10000 hp hp5 (by omega) r hr hpr hL
+  · by_contra hle
+    exact hensel_r_le_1e6 hp hr hp5 hpr (not_lt.mp hle) hL
+
+/-- **Finite-range emptiness of `N = r^3 V` (`ω(V) ≥ 3`).** If `p ≤ 10^4` or `r ≤ 10^6`, there is
+no solution (certificates `Cert.strip_le_10000`, `hensel_r_le_1e6`, via `r3V_core_strip_bound`). -/
+theorem r3V_finite_range_empty {p q r V : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
+    (hJ : Jumps (p ^ 2 * q)) (hr : r.Prime) (hrV : Nat.Coprime r V)
+    (h3 : 3 ≤ V.primeFactors.card) (hrange : p ≤ 10000 ∨ r ≤ 10 ^ 6) :
+    p ^ 2 * q + 12 ≠ r ^ 3 * V := by
+  intro hN
+  obtain ⟨-, -, hp4, hr6⟩ := r3V_core_strip_bound hp hq hpq hJ hr hrV h3 hN
+  rcases hrange with h | h
+  · exact absurd hp4 (not_lt.mpr h)
+  · exact absurd hr6 (not_lt.mpr h)
+
+/-- **Open hypothesis (not proved; not covered by the certificates).** The Hensel strip:
+no primes `10^4 < p < r` with `10^6 < r` and `r^2 ∣ L(p) = p^3 − p^2 − 12`. -/
+def R3VHenselStrip : Prop :=
+  ∀ p r : ℕ, p.Prime → r.Prime → 10000 < p → p < r → 10 ^ 6 < r → ¬ ((r : ℤ) ^ 2 ∣ Lpoly p)
+
+/-- **Open hypothesis (not proved).** The *wide* part of the Hensel strip: as `R3VHenselStrip`,
+but only for `15 p ≤ (r - p)^2`. The narrow part `(r - p)^2 < 15 p` is proved unconditionally in
+`HenselRunge.narrow_hensel_strip_empty_nat` (Runge squeeze, kernel-checked). -/
+def R3VHenselStripWide : Prop :=
+  ∀ p r : ℕ, p.Prime → r.Prime → 10000 < p → p < r → 10 ^ 6 < r → 15 * p ≤ (r - p) ^ 2 →
+    ¬ ((r : ℤ) ^ 2 ∣ Lpoly p)
+
+/-- **Reduction to the wide strip.** The narrow part of the Hensel strip is closed unconditionally
+(`narrow_hensel_strip_empty_nat`), so `R3VHenselStrip` follows from its wide part alone. -/
+theorem r3VHenselStrip_of_wide (h : R3VHenselStripWide) : R3VHenselStrip := by
+  intro p r hp hr hp4 hpr hr6
+  rcases lt_or_ge ((r - p) ^ 2) (15 * p) with hs | hs
+  · exact HenselRunge.narrow_hensel_strip_empty_nat hr6 hpr hs
+  · exact h p r hp hr hp4 hpr hr6 hs
+
+/-- **Conditional on the wide strip only.** `R3VSqfreeCoreEmpty` follows from `R3VHenselStripWide`. -/
+theorem r3VSqfreeCoreEmpty_of_wide (h : R3VHenselStripWide) : R3VSqfreeCoreEmpty :=
+  r3VSqfreeCoreEmpty_of_strip (r3VHenselStrip_of_wide h)
+
+/-- **Reduction.** The Hensel strip implies the square-free core case of `N = r^3 V`. -/
+theorem r3VSqfreeCoreEmpty_of_strip (h : R3VHenselStrip) : R3VSqfreeCoreEmpty := by
+  intro p q r V hp hq hpq hJ hr _hV hrV h3 hN
+  obtain ⟨hpr, hL, hp4, hr6⟩ := r3V_core_strip_bound hp hq hpq hJ hr hrV h3 hN
+  exact h p r hp hr hp4 hpr hr6 hL
+
+/-- **Conditional on the strip only.** `N ≠ r^3 V` for every squarefree `V ≠ 1` coprime to `r`. -/
+theorem r3V_empty_of_strip (h : R3VHenselStrip) {p q r V : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hpq : p ≠ q) (hJ : Jumps (p ^ 2 * q)) (hr : r.Prime) (hV : Squarefree V)
+    (hrV : Nat.Coprime r V) (h1 : 1 ≤ V.primeFactors.card) : p ^ 2 * q + 12 ≠ r ^ 3 * V :=
+  r3V_empty_of_core (r3VSqfreeCoreEmpty_of_strip h) hp hq hpq hJ hr hV hrV h1
 
 end P2qJumps

@@ -48,3 +48,49 @@ PR commit is green; the certificate of record is that run's artifact, never a ha
   `r2s2t_det_vanishes`, `r2s2t_reduced_cubic`, `r2s2t_two_adic_lock`, `r3V_core_equations`; generic identities `symE1_sq_sub_two_symE2`, `symE2_le_symE1_sq`.
 - Not formalized: `omega4_sqfree_poly_contradiction` (undefined), `(p−1)² < 3kp`, the `Q₂` transfer to Theorem E shapes / `U₀ + E₁(V)`.
 - Open (named hypotheses): `TheoremETwoRep`, `R3VSqfreeCoreEmpty`.
+
+## Status partition (30 Nov 2026, 7 PM CT; matches the paper §"Status partition")
+None of this is kernel-certified until official CI on the PR head is green.
+- **Proved, no hypothesis:** `SqfreeSymmPolyBounds` (`sqfreeSymmPolyBounds_holds`, via `omega4_sqfree_empty` = `H1_holds`, not the Q₂ route);
+  `finset_sum_pairs_bounds`; finite-range emptiness of `N = r³V` (`ω(V) ≥ 3`) when `p ≤ 10⁴` or `r ≤ 10⁶`
+  (`r3V_finite_range_empty`, from `r3V_core_strip_bound`: `omega4_constraints` gives `p < r`; `Cert.strip_le_10000` covers
+  primes `5 ≤ p ≤ 10⁴` with any prime `r > p`; `hensel_r_le_1e6` covers primes `r ≤ 10⁶` with any prime `5 ≤ p < r`);
+  all shapes with `ω(N) ≤ 3` except `r₁²r₂²t` (case list: `N_ne_prime_pow`, `N_ne_rs`, `N_ne_ras`, `N_not_powerful`,
+  `theorem28_holds`, `N_ne_r2st`, `r3st_empty`, `theoremE_i`, `cube_excludes_second_square`; not one packaged theorem).
+- **Named open:** `TheoremETwoRep` (NOT proved; only constraints); `R3VSqfreeCoreEmpty` for `r > 10⁶`, exact remainder
+  `R3VHenselStrip` (primes `10⁴ < p < r`, `r > 10⁶`, `r² ∣ L(p)`), `r3VSqfreeCoreEmpty_of_strip`; remaining Theorem E cores (H3).
+- **Not in Lean:** the Q₂ route `(p−1)² < 3kp`, `U₀ + E₁(V) → Q₂(V) < 3/p³`, any ultra-large-k tail, and the (false)
+  divisibility `r³ ∣ p²σ(N) − (p²+p+1)N` (σ(r³) ≡ 1 mod r); nothing depends on it.
+- **Certificate scope:** `Cert.no_jumps_p2q_le_10000` covers only `n ≤ 10⁴` (so only `p ≤ 7` when `q ≥ 3p²`). Larger
+  finite ranges (e.g. k = 4, p = 11, 13) are external PARI, not Lean. The Lean certificates alone do not close any k-range.
+- `r3_r2_bound_impossible` and `omega4_sqfree_poly_contradiction` do not exist in this repository, so there was no
+  `nlinarith` to fix.
+
+## Narrow Hensel strip, square-free credit, conditional remarks (30 Nov 2026, 8:45 PM CT)
+None of this is kernel-certified until official CI on the PR head is green (local Lean 4.26.0 build of the new file: no `sorry`, no `native_decide`, axioms `propext`, `Classical.choice`, `Quot.sound`).
+- **Proved, no hypothesis (new file `P2qJumps/HenselStripRunge.lean`):** `HenselRunge.narrow_hensel_strip_empty`:
+  for integers `p, r` with `10^6 < r`, `p < r`, `(r - p)^2 < 15 p`, `¬ r^2 ∣ p^3 - p^2 - 12` (no primality needed);
+  `narrow_hensel_strip_empty_nat` (ℕ form); helper `no_sq_between`; `tail_1` … `tail_44` (Runge squeeze, one per `m`).
+  Method: `m r^2 = (3d^2+2d) r - (d^3+d^2+12)` with `d = r - p`; the strip gives `1 ≤ m ≤ 44` and `m·10^6 < 3d^2+2d`;
+  `y = 2mr - (3d^2+2d)` has `y^2 = Δ_m(d)`; `9Δ_m(d)` lies strictly between consecutive squares `a^2, (a+1)^2` with
+  `a = Q_m(d)` or `Q_m(d) - 1`, `Q_m = 9d^2 + (6-2m)d + b_m`, `b_m = ⌊((36-36m)-(6-2m)^2)/18⌋`. No finite search is needed
+  (the range `d ≤ 4492` is excluded by `m·10^6 < 3d^2+2d` for `m ≤ 44`; `m = 45` is excluded by the strip).
+- **Assumed, not proved:** the strip hypothesis `(r-p)^2 < 15p`. New named open hypothesis `R3VHenselStripWide`
+  (primes `10^4 < p < r`, `10^6 < r`, `15p ≤ (r-p)^2`, `r^2 ∣ L(p)`); `r3VHenselStrip_of_wide : R3VHenselStripWide → R3VHenselStrip`,
+  `r3VSqfreeCoreEmpty_of_wide`.
+- **Computational checks (Python/SymPy, exact integers; not Lean):** `disc(P_{4,m}) ≠ 0` for all `m = 1..45`
+  (`P_{4,m} = 9d^4 + (12-4m)d^3 + (4-4m)d^2 - 48m = Δ_m`); the squeeze with Ben's `b_m` (floor or nearest) fails last at
+  `d = 4492` (`m = 45`); per-m cutoffs range from 4 (`m = 1`) to 4492; `9Δ_m - Q_m^2` has no positive integer zero;
+  all integer solutions with `1 ≤ m ≤ 45`, `1 ≤ d ≤ 4492` have `r ≤ 49`, and the only ones with `p > 0` are
+  `(d,m,r,p) = (2,2,6,4)` and `(8,4,49,41)` (both composite `r`). Rank/torsion of the 45 curves was not computed (not needed).
+- **Square-free `ω(N) ≥ 4` (already on main):** empty for every `p, q` by `theoremD_four` (k = 4), `corollaryF1`
+  (p = 7, 7 ≤ k ≤ 9) and `p7_squarefree_empty` (k = 7..9), i.e. `H1_holds`; certificate of record GitHub Actions run
+  45343550919 (commit `cf4087c`). The six "finite boxes" (7,6),(7,7),(7,8),(7,9),(71,6),(71,7) are empty by theorem and are
+  not open. `k4Det`, `kDet`, `k=5` tables and a generator are not needed and were not added.
+- **Conditional remarks (paper §"Conditional remarks", paper only):** the square-free prefix linear system (corrected
+  example values for (7;23,29,31,37): q = 103151496878503/7174685, r5·r6 = 943809469/1024955,
+  r5+r6 = 1526277632/107620275; the values 23465677/1908137 and 762250/1908137 do not satisfy the three equations);
+  Schinzel H / Hardy–Littlewood statements are worded "is predicted to" / "would follow"; the 2-adic `m`-ranges quoted for
+  `𝓕_E` are not verified. abc / Granville does not close the Hensel strip.
+- **Open list after this commit:** `TheoremETwoRep` (`r₁²r₂²t`, `r₁²r₂²tu`); `R3VHenselStripWide`; the remaining
+  Theorem E cores (H3).

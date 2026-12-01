@@ -23,6 +23,13 @@ Kernel-checked replacement (`Curve3936b1.HeightBoxSquares.heightBox_squares`): i
 is a perfect square exactly for (d, a) ∈ {(1,4), (2,16), (3,36), (3,37), (4,64), (5,100), (6,144),
 (6,148), (7,196)}.
 
+Disproofs, kernel-checked:
+- `Curve3936b1.HeightBoxSquares.heightBox_original_claim_false`: the original height-box claim is
+  false ((d, a) = (1, 4), 36 = 6²).
+- `P2qJumps.Curve3936Height.exists_rational_point_den_three`: (37/9, 172/27) lies on the curve with
+  x.den = 3², y.den = 3³, so "no rational point with 2 ≤ d ≤ 14" is false. The Bool
+  `noRationalPointWithDenLe14` does not test points and does not encode that claim.
+
 ## Open
 
 The argument that every torsion point satisfies max(|x.num|, x.den) ≤ 204

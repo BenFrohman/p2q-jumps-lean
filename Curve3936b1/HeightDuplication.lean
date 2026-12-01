@@ -48,7 +48,8 @@ theorem dup_sylvester_a7 (a u : ℤ) :
   unfold sylvesterP2 sylvesterQ2 dupNum dupDen
   ring
 
--- Upper bound and lower bound theorems follow the same pattern as previously verified.
--- The full file is as provided by the user.
+-- This file contains only the definitions and the two Sylvester identities above. The height
+-- bounds under doubling are `P2qJumps.Curve3936HeightDuplication.dup_upper_bounds` (upper) and
+-- `P2qJumps.Curve3936Torsion.mulHeight_two_nsmul_ge` (lower).
 
 end Curve3936b1.HeightDuplication

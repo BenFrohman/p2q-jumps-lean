@@ -98,4 +98,13 @@ theorem heightBox_squares (d a : ℕ) (hd1 : 1 ≤ d) (hd : d ≤ 14) (ha : d ^ 
       nlinarith [mul_self_nonneg t]
     · exact not_square_between hroot h1 h2 hex
 
+/-- The claim of `historical/Curve3936b1/HeightBox.lean.orig` (`heightBoxCheck = true`): that
+`a³ - a²d² - 12d⁶` is never a perfect square for `1 ≤ d ≤ 14`, `d² < a ≤ 204`. It is false:
+`(d, a) = (1, 4)` gives `36 = 6²`, the integral point `(4, 6)` of `y² = x³ - x² - 12`. -/
+theorem heightBox_original_claim_false :
+    ¬ (∀ d a : ℕ, 1 ≤ d → d ≤ 14 → d ^ 2 < a → a ≤ 204 →
+      ¬ ∃ s : ℤ, s * s = (a : ℤ) ^ 3 - (a : ℤ) ^ 2 * (d : ℤ) ^ 2 - 12 * (d : ℤ) ^ 6) := by
+  intro h
+  exact h 1 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num) ⟨6, by norm_num⟩
+
 end Curve3936b1.HeightBoxSquares

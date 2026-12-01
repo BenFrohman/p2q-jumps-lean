@@ -15,6 +15,7 @@ print("#print formal_claim2")
 print("#check @theorem_L2")
 print("#print axioms theorem_L2")
 print("#print axioms intended_correspondence2")
+print("import P2qJumps.SemanticsPartA")
 print("open P2qJumps.SemanticsPartA")
 for c in json.load(open("truth-gate-partA.lock.json"))["claims"]:
     print("#check @%s" % c["correspondence"])

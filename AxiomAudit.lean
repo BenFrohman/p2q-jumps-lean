@@ -13,6 +13,7 @@ import P2qJumps.ClosedShapes
 import P2qJumps.Q_neg_positivity
 import P2qJumps.Semantics
 import P2qJumps.Semantics2
+import P2qJumps.SemanticsPartA
 
 /-!
 # AxiomAudit

@@ -1,10 +1,13 @@
 /-
 Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
-Released under Apache-2.0 license as described in the file LICENSE.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 
 /-!
+# Curve3936b1.DenominatorGrowth
+
+Released under Apache-2.0 license as described in the file LICENSE.
 # Denominator growth strategy for Curve 3936.b1
 
 Records the classical observation that for a point with denominator parameter d ≥ 2,

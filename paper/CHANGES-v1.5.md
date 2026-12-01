@@ -15,7 +15,7 @@ PR commit is green; the certificate of record is that run's artifact, never a ha
   explicit `linear_combination` certificate), `r2s2t_cubic_lock`, `r2s2t_two_adic_lock` (`p ≡ q ≡ 3 mod 4`).
 - `P2qJumps/Omega4Asymptotic.lean`: `omega4_sqfree_empty` (= `H1_holds`); `SqfreeSymmPolyBounds` (statement only).
 - `P2qJumps/InPadicIdeal.lean`: author's p-adic ideal file (original kept at
-  `ben-source/InPadicIdeal.ben-20261130-1734.lean`, sha256 `8a6c9fe3…1826`); only the last proof line changed
+  `ben-source/InPadicIdeal.ben-20261130-1734.lean.txt` (byte-identical copy, `.txt` so CI does not build it), sha256 `8a6c9fe3…1826`); only the last proof line changed
   (`padicValInt_dvd_iff k n` and `simp [hn]`, matching the pinned Mathlib signature `(n : ℕ) (a : ℤ)`).
 
 - Added (5:36–5:37 PM CT guidance): `r2s2tEliminant_split`, `r2s2tReduced`, `r2s2t_reduced_cubic` (cubic divided by

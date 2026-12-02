@@ -10,8 +10,28 @@ Kernel-checked (lake build, axioms propext / Classical.choice / Quot.sound only)
 - Denominator form: every rational point has x.den = d² and y.den = d³
   (`Curve3936b1.rat_den_square_cube`).
 - Absence of rational roots of the cubic, so no 2-torsion (`cubic_no_rat_root`).
+- Doubling formula for x on the curve (`Curve3936b1.DenominatorGrowth.doubling_x_formula`): for
+  y ≠ 0 and y² = x³ - x² - 12 over ℚ, ((3x² - 2x)/(2y))² + 1 - 2x = (x⁴ + 96x - 48)/(4y²). It
+  needs the curve hypothesis: the cleared-denominator identity
+  240 - 480x - 40xy² + 20x² - 60x³ + 40x⁴ + 20y² = 0 is true only modulo y² = x³ - x² - 12 (it is
+  not a polynomial identity in x, y), so it is proved by `linear_combination (16 - 32 * x) * hcurve`.
+  The earlier attempt that closed this goal with plain `ring` could not succeed and is not claimed.
+- Integer identity x⁴ + 96x - 48 = (3x² - 2x)² - 4(2x - 1)(x³ - x² - 12)
+  (`Curve3936b1.dup_num_from_deriv`) and the Jacobian-ring dimension counts
+  (`SexticJacobian.sextic_fourfold_hodge_numbers`).
 - Doubling height inequality max(|x.num|, x.den)⁴ ≤ H(x(2P)) · 2³⁸ · 1968²
   (`P2qJumps.Curve3936Torsion.mulHeight_two_nsmul_ge`).
+
+## Module status (single-module builds, current Mathlib `v4.26.0`)
+
+| Module | Status |
+|---|---|
+| `Curve3936b1/ArithmeticCore.lean` | builds; uses `Rat.den_natCast` (the old name `Rat.natCast_den` does not exist) |
+| `Curve3936b1/DenominatorForm.lean` | builds |
+| `Curve3936b1/DenominatorGrowth.lean` | builds; statement requires the curve equation as a hypothesis |
+| `Curve3936b1/SexticJacobian.lean` | builds; `#print axioms` shows only propext, Classical.choice, Quot.sound |
+
+None of these modules proves E(ℚ)_tors = {O}. Nagell–Lutz is not in Mathlib and is not formalized here.
 
 ## Height box: the original statement was false; corrected version proved
 

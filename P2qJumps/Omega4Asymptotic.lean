@@ -229,15 +229,15 @@ theorem r3VHenselStrip_of_wide (h : R3VHenselStripWide) : R3VHenselStrip := by
   · exact HenselRunge.narrow_hensel_strip_empty_nat hr6 hpr hs
   · exact h p r hp hr hp4 hpr hr6 hs
 
-/-- **Conditional on the wide strip only.** `R3VSqfreeCoreEmpty` follows from `R3VHenselStripWide`. -/
-theorem r3VSqfreeCoreEmpty_of_wide (h : R3VHenselStripWide) : R3VSqfreeCoreEmpty :=
-  r3VSqfreeCoreEmpty_of_strip (r3VHenselStrip_of_wide h)
-
 /-- **Reduction.** The Hensel strip implies the square-free core case of `N = r^3 V`. -/
 theorem r3VSqfreeCoreEmpty_of_strip (h : R3VHenselStrip) : R3VSqfreeCoreEmpty := by
   intro p q r V hp hq hpq hJ hr _hV hrV h3 hN
   obtain ⟨hpr, hL, hp4, hr6⟩ := r3V_core_strip_bound hp hq hpq hJ hr hrV h3 hN
   exact h p r hp hr hp4 hpr hr6 hL
+
+/-- **Conditional on the wide strip only.** `R3VSqfreeCoreEmpty` follows from `R3VHenselStripWide`. -/
+theorem r3VSqfreeCoreEmpty_of_wide (h : R3VHenselStripWide) : R3VSqfreeCoreEmpty :=
+  r3VSqfreeCoreEmpty_of_strip (r3VHenselStrip_of_wide h)
 
 /-- **Conditional on the strip only.** `N ≠ r^3 V` for every squarefree `V ≠ 1` coprime to `r`. -/
 theorem r3V_empty_of_strip (h : R3VHenselStrip) {p q r V : ℕ} (hp : p.Prime) (hq : q.Prime)

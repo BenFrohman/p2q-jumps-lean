@@ -96,6 +96,16 @@ All new declarations print axioms `[propext, Classical.choice, Quot.sound]` in a
 - Uniform analytic bounds: David's theorem across all twist fibres of `y^2 = x^3 - x^2 - 12`
   (LMFDB 3936.b1, **rank 1**, trivial torsion) and effective genus-one bounds.
 
+## Residual status (1 Dec 2026, America/Chicago)
+
+This note records the status of the Regime 2 narrow Hensel-strip formalization. It does not close Regime 2 or the residual.
+
+The Lean theorems are `P2qJumps.HenselRunge.narrow_hensel_strip_empty` and `narrow_hensel_strip_empty_nat` in [`P2qJumps/HenselStripRunge.lean`](P2qJumps/HenselStripRunge.lean). There is no declaration named `regime2_narrow_hensel_strip_empty`; that informal name refers to those theorems.
+
+Both theorems **assume** the strip bound `(r - p)^2 < 15 p` as the hypothesis `hstrip`. The bound is not derived from the jump equations (those force `r^2 ∣ L(p)` and `r > p`, but not the strip). The complementary wide strip `(r - p)^2 ≥ 15 p` (`R3VHenselStripWide`) is an open hypothesis. Because of that, Regime 2 and the full residual stay open.
+
+The following Python/PARI sweeps are evidence only and are not used by any Lean theorem: the Runge squeeze cutoff `d ≤ 4492`; a brute-force search over primes `p ≤ 2·10^6`; and the author's sweeps for `p = 7` with `k = 6`, `k = 7` and `k = 8` (zero hits reported).
+
 ## Build
 
 ```

@@ -5,6 +5,13 @@ Authors: Benjamin Stanley Frohman
 -/
 
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
+
+/-!
+# P2qJumps.InPadicIdeal
+
+Machine-checked Lean 4 module.
+-/
+
 namespace P2qJumps
 /-- `InPadicIdeal p s q` holds iff `q` lies in `p^s * ℤ_(p)` (handling `padicValRat p 0 = 0`). -/
 def InPadicIdeal (p : ℕ) (s : ℤ) (q : ℚ) : Prop := q = 0 ∨ s ≤ padicValRat p q

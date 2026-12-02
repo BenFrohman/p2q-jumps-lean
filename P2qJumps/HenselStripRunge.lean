@@ -26,6 +26,14 @@ range `d ≤ 4492` where Ben's squeeze could fail is excluded by `m * 10^6 < 3d^
 
 The hypothesis `(r - p)^2 < 15 p` is **assumed**, not proved; the wide part of the strip
 (`(r-p)^2 ≥ 15 p`) is untouched by this file.
+
+Residual status (1 Dec 2026). The informal name `regime2_narrow_hensel_strip_empty` is not a
+Lean declaration; the theorems below are `narrow_hensel_strip_empty` and
+`narrow_hensel_strip_empty_nat`. Both take the strip bound as a hypothesis `hstrip`; the bound
+is not derived from the jump equations. The wide strip, Regime 2, and the full residual stay
+open. Python/PARI sweeps (Runge cutoff `d ≤ 4492`, brute force over primes `p ≤ 2 * 10^6`, and
+the author's `p = 7`, `k = 6, 7, 8` zero-hit runs) are evidence only and are not used by any
+theorem in this file.
 -/
 
 namespace P2qJumps.HenselRunge
@@ -732,8 +740,11 @@ theorem tail_44 (d y : ℤ) (hd0 : 0 < d) (hd : 44 * 10 ^ 6 < 3 * d ^ 2 + 2 * d)
     · rw [h9]; nlinarith [mul_nonneg hl hl]
     · rw [h9]; nlinarith [mul_nonneg hl hl]
 
-/-- **Narrow Hensel strip, unconditional.** No integers `p, r` with `10^6 < r`, `p < r`,
-`(r - p)^2 < 15 p` and `r^2 ∣ p^3 - p^2 - 12`. -/
+/-- **Narrow Hensel strip.** No integers `p, r` with `10^6 < r`, `p < r`,
+`(r - p)^2 < 15 p` and `r^2 ∣ p^3 - p^2 - 12`.
+The bound `(r - p)^2 < 15 p` is the hypothesis `hstrip`; it is assumed, not derived.
+This is the theorem referred to informally as `regime2_narrow_hensel_strip_empty`
+(that name is not a declaration). The wide strip and Regime 2 remain open. -/
 theorem narrow_hensel_strip_empty (p r : ℤ) (hr : 10 ^ 6 < r) (hpr : p < r)
     (hstrip : (r - p) ^ 2 < 15 * p) (hdiv : r ^ 2 ∣ Lpoly p) : False := by
   obtain ⟨d, rfl⟩ : ∃ d, p = r - d := ⟨r - p, by ring⟩
@@ -819,7 +830,8 @@ theorem narrow_hensel_strip_empty (p r : ℤ) (hr : 10 ^ 6 < r) (hpr : p < r)
   · exact tail_43 d _ hd0 hbig hy
   · exact tail_44 d _ hd0 hbig hy
 
-/-- The narrow strip in the natural-number form used by `R3VHenselStrip`. -/
+/-- The narrow strip in the natural-number form used by `R3VHenselStrip`.
+As in `narrow_hensel_strip_empty`, `hstrip` assumes `(r - p)^2 < 15 p`; the bound is not derived. -/
 theorem narrow_hensel_strip_empty_nat {p r : ℕ} (hr : 10 ^ 6 < r) (hpr : p < r)
     (hstrip : (r - p) ^ 2 < 15 * p) : ¬ ((r : ℤ) ^ 2 ∣ Lpoly p) := by
   intro h

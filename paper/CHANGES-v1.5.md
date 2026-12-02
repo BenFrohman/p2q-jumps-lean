@@ -94,3 +94,21 @@ None of this is kernel-certified until official CI on the PR head is green (loca
   `𝓕_E` are not verified. abc / Granville does not close the Hensel strip.
 - **Open list after this commit:** `TheoremETwoRep` (`r₁²r₂²t`, `r₁²r₂²tu`); `R3VHenselStripWide`; the remaining
   Theorem E cores (H3).
+
+## Residual status (1 Dec 2026, America/Chicago)
+
+The informal name `regime2_narrow_hensel_strip_empty` is not a Lean declaration. The theorems are
+`HenselRunge.narrow_hensel_strip_empty` and `narrow_hensel_strip_empty_nat` in
+`P2qJumps/HenselStripRunge.lean`.
+
+Both theorems **assume** the strip bound `(r - p)^2 < 15 p` as the hypothesis `hstrip`. The bound
+is not derived inside the theorem and is not forced by the jump equations alone. The wide strip
+(`R3VHenselStripWide`, `(r - p)^2 ≥ 15 p`) is open, so Regime 2 and the full residual stay open.
+
+Python/PARI sweeps remain evidence only, not Lean: Runge cutoff `d ≤ 4492`; brute force over primes
+`p ≤ 2·10^6`; author's `p = 7`, `k = 6, 7, 8` zero-hit runs.
+
+Declaration order only (no statement change): `r3VSqfreeCoreEmpty_of_strip` is placed before
+`r3VSqfreeCoreEmpty_of_wide` in `P2qJumps/Omega4Asymptotic.lean` so the latter can refer to the
+former. `P2qJumps/InPadicIdeal.lean` received the standard module header after its imports;
+theorems are unchanged.

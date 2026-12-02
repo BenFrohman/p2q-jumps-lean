@@ -84,3 +84,93 @@ error: Curve3936b1/HeightBox.lean:38:2: Tactic `decide` failed for proposition
 
 The finite box check is therefore not machine-verified. The argument that every
 torsion point satisfies the bound was already marked as not included in that file.
+
+## 8. `Curve3936b1/SexticJacobian.lean`, does not compile
+
+Moved whole to `NOTES/unverified-SexticJacobian.lean.txt`, as on the
+`feat/curve-3936b1-nagell-lutz` branch. With Lean v4.26.0 and Mathlib,
+`jacPoincare` depends on `Polynomial.semiring`, which has no executable
+code, and `decide` cannot evaluate `Polynomial.coeff`, so the claimed
+values `hTotal 4 = 1`, `hTotal 3 = 426`, `hPrim 2 = 1751`,
+`hTotal 2 = 1752` are NOT machine-verified. A provable version would
+need a computable coefficient function (for example list convolution)
+together with a proof that it agrees with `Polynomial.coeff`. This file
+is unrelated to curve 3936.b1.
+
+## 9. `Curve3936b1/ArithmeticCore.lean`, does not compile
+
+Moved whole to `NOTES/unverified-ArithmeticCore.lean.txt`. A single-module
+`lake build P2qJumps.Curve3936b1.ArithmeticCore` failed with:
+
+```
+error: P2qJumps/Curve3936b1/ArithmeticCore.lean:33:17: Unknown constant `Rat.natCast_den`
+error: P2qJumps/Curve3936b1/ArithmeticCore.lean:35:31: failed to prove positivity/nonnegativity/nonzeroness
+error: P2qJumps/Curve3936b1/ArithmeticCore.lean:60:48: No goals to be solved
+error: P2qJumps/Curve3936b1/ArithmeticCore.lean:60:4: unsolved goals
+case left
+a : ℤ
+h : a ^ 3 - a ^ 2 - 12 = 0
+hlt : ¬-3 ≤ a
+this : a ≤ -4
+⊢ False
+error: P2qJumps/Curve3936b1/ArithmeticCore.lean:61:47: No goals to be solved
+error: P2qJumps/Curve3936b1/ArithmeticCore.lean:61:4: unsolved goals
+case right
+a : ℤ
+h : a ^ 3 - a ^ 2 - 12 = 0
+hgt : ¬a ≤ 3
+this : 4 ≤ a
+⊢ False
+```
+
+The statements were not rewritten.
+
+## 10. `Curve3936b1/DenominatorForm.lean`, does not compile
+
+Moved whole to `NOTES/unverified-DenominatorForm.lean.txt`. A single-module
+`lake build P2qJumps.Curve3936b1.DenominatorForm` failed with:
+
+```
+error: P2qJumps/Curve3936b1/DenominatorForm.lean:35:17: Unknown constant `Rat.natCast_den`
+error: P2qJumps/Curve3936b1/DenominatorForm.lean:37:31: failed to prove positivity/nonnegativity/nonzeroness
+```
+
+The statements were not rewritten.
+
+## 11. `Curve3936b1/DenominatorGrowth.lean`, does not compile
+
+Moved whole to `NOTES/unverified-DenominatorGrowth.lean.txt`. A single-module
+`lake build P2qJumps.Curve3936b1.DenominatorGrowth` failed with:
+
+```
+error: P2qJumps/Curve3936b1/DenominatorGrowth.lean:42:2: ring failed, ring expressions not equal
+x y : ℚ
+hcurve : y ^ 2 = x ^ 3 - x ^ 2 - 12
+hy0 : y ≠ 0
+hy2 : 4 * y ^ 2 ≠ 0
+⊢ 240 + (-(x * 480) - x * y ^ 2 * 40) + (x ^ 2 * 20 - x ^ 3 * 60) + x ^ 4 * 40 + y ^ 2 * 20 = 0
+```
+
+The statement of `doubling_x_formula` was not rewritten.
+
+## 12. Claimed in a commit message but not present in any file
+
+Commit 3aafe89 says "fourth-power lower bound (multHeight x)^4 ≤ 700608 * multHeight x₂".
+No such theorem is in `P2qJumps/Curve3936b1/HeightDuplication.lean`; the file ends with
+the comment "Upper bound and lower bound theorems follow the same pattern as previously
+verified. The full file is as provided by the user." Only the two Sylvester identities
+there are proved.
+
+## Other changes (no statement weakened)
+
+The remaining Lean content of the uncovered root `Curve3936b1*` files that compiled
+under a single-module check was moved under `P2qJumps/` with distinct namespaces so
+the modules can be imported together without clashing on `Curve3936b1.E` and the
+shared resultant identities:
+
+- `P2qJumps.Curve3936b1`
+- `P2qJumps.Curve3936b1Complete`
+- `P2qJumps.Curve3936b1.FiniteExclusion`
+- `P2qJumps.Curve3936b1.HeightDuplication`
+
+Headers follow the repo rule (copyright first, module docstring after the imports).

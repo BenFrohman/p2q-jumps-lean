@@ -4,6 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+import Mathlib.Data.Rat.Defs
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+
 /-!
 # Curve3936b1Complete
 
@@ -18,14 +25,7 @@ Unfinished statements (not proved), including `cubic_no_rat_root`, are recorded 
 `NOTES/curve3936b1-unfinished.md`.
 -/
 
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import Mathlib.Data.Rat.Defs
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-
-namespace Curve3936b1
+namespace P2qJumps.Curve3936b1Complete
 
 def E : WeierstrassCurve ℚ where
   a₁ := 0
@@ -47,4 +47,4 @@ theorem dup_num_from_deriv (x : ℤ) :
     x ^ 4 + 96 * x - 48 = (3 * x ^ 2 - 2 * x) ^ 2 - 4 * (2 * x - 1) * (x ^ 3 - x ^ 2 - 12) := by
   ring
 
-end Curve3936b1
+end P2qJumps.Curve3936b1Complete

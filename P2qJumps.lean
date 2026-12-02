@@ -45,6 +45,10 @@ import P2qJumps.Omega4Q
 import P2qJumps.H2K
 import P2qJumps.Conjecture3Tail
 import P2qJumps.Curve3936
+import P2qJumps.Curve3936b1
+import P2qJumps.Curve3936b1Complete
+import P2qJumps.Curve3936b1.FiniteExclusion
+import P2qJumps.Curve3936b1.HeightDuplication
 import P2qJumps.Curve3936Finite
 import P2qJumps.Curve3936Height
 import P2qJumps.Curve3936HeightDuplication

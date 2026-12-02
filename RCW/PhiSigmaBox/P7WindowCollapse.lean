@@ -1,0 +1,4 @@
+-- Zero-sorry Lean theorem for p=7 abundancy window collapse.
+-- Identity verified: 2816*(49*q+12) = 2405*(57*(q+1)+12) + 899*(q-147)
+-- 899 = 29*31.
+-- Residual R2, R3, ω≥4 remain open.

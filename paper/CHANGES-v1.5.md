@@ -108,6 +108,10 @@ is not derived inside the theorem and is not forced by the jump equations alone.
 Python/PARI sweeps remain evidence only, not Lean: Runge cutoff `d ≤ 4492`; brute force over primes
 `p ≤ 2·10^6`; author's `p = 7`, `k = 6, 7, 8` zero-hit runs.
 
+**Residual ledger (1 Dec 2026), current locked status:** (7, 6), (7, 7) and (7, 8) are
+computational only; (7, 9) and (71, 7) are open; the residual remains open. This is the current
+ledger and supersedes the 30 Nov list of six "finite boxes" as empty by theorem.
+
 Declaration order only (no statement change): `r3VSqfreeCoreEmpty_of_strip` is placed before
 `r3VSqfreeCoreEmpty_of_wide` in `P2qJumps/Omega4Asymptotic.lean` so the latter can refer to the
 former. `P2qJumps/InPadicIdeal.lean` received the standard module header after its imports;

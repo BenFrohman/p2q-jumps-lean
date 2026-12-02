@@ -106,6 +106,8 @@ Both theorems **assume** the strip bound `(r - p)^2 < 15 p` as the hypothesis `h
 
 The following Python/PARI sweeps are evidence only and are not used by any Lean theorem: the Runge squeeze cutoff `d ≤ 4492`; a brute-force search over primes `p ≤ 2·10^6`; and the author's sweeps for `p = 7` with `k = 6`, `k = 7` and `k = 8` (zero hits reported).
 
+**Residual ledger (1 Dec 2026):** (7, 6), (7, 7) and (7, 8) are computational only; (7, 9) and (71, 7) are open; the residual remains open.
+
 ## Build
 
 ```

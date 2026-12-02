@@ -13,6 +13,7 @@ import P2qJumps.ClosedShapes
 import P2qJumps.Q_neg_positivity
 import P2qJumps.Semantics
 import P2qJumps.Semantics2
+import P2qJumps.SemanticsH2K
 
 /-!
 # AxiomAudit
@@ -400,3 +401,6 @@ Machine-checked Lean 4 module.
 #print axioms P2qJumps.Curve3936.sq_dvd_delta_iff
 #print axioms P2qJumps.Curve3936.no_point_delta_table
 #print axioms P2qJumps.Curve3936.no_point_y_zero_or_sq_dvd_delta
+#print axioms P2qJumps.SemanticsH2K.formal_claim_h2k_holds
+#print axioms P2qJumps.SemanticsH2K.intended_correspondence_h2k
+#print axioms P2qJumps.SemanticsH2K.theorem_h2k

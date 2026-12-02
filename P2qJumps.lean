@@ -49,6 +49,7 @@ import P2qJumps.Curve3936Finite
 import P2qJumps.Curve3936Height
 import P2qJumps.Curve3936HeightDuplication
 import P2qJumps.Curve3936Torsion
+import P2qJumps.SemanticsPartA
 import P2qJumps.TheoremE
 import P2qJumps.R2S2TElim
 import P2qJumps.Omega4Asymptotic

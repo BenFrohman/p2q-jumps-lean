@@ -42,11 +42,26 @@ theorem torsion_naive_height_bounded {Pt : Type*}
   rw [abs_of_nonneg hnonneg] at habs
   exact ⟨2 * C, by linarith, by linarith⟩
 
-/-- For this model the classical bound gives d ≤ 14 for any torsion point.
-    The finite check for 2 ≤ d ≤ 14 is recorded as a Bool for later decide. -/
+/-- For this model the classical bound gives d ≤ 14 for any torsion point (not formalized here).
+    This Bool does not test any point of the curve: it only checks `2 ≤ d ≤ 14` for
+    `d = 2, …, 14`. The property its name describes, that no rational point has denominator
+    parameter `2 ≤ d ≤ 14`, is false: see `exists_rational_point_den_three`. -/
 def noRationalPointWithDenLe14 : Bool :=
   (List.range 13).all fun idx =>
     let d : ℤ := (idx : ℤ) + 2
     decide (2 ≤ d ∧ d ≤ 14)
+
+/-- `x = 37/9 = x(2·(4, 6))`, `y = 172/27` is a rational point of `y² = x³ - x² - 12` with
+denominator parameter `d = 3` (`x.den = 3²`, `y.den = 3³`). So "no rational point with
+`2 ≤ d ≤ 14`" is false. -/
+theorem exists_rational_point_den_three :
+    ∃ x y : ℚ, y ^ 2 = x ^ 3 - x ^ 2 - 12 ∧ x.den = 3 ^ 2 ∧ y.den = 3 ^ 3 := by
+  refine ⟨37 / 9, 172 / 27, by norm_num, ?_, ?_⟩
+  · have h := Rat.den_div_eq_of_coprime (a := 37) (b := 9) (by norm_num) (by decide)
+    push_cast at h
+    exact_mod_cast h
+  · have h := Rat.den_div_eq_of_coprime (a := 172) (b := 27) (by norm_num) (by decide)
+    push_cast at h
+    exact_mod_cast h
 
 end P2qJumps.Curve3936Height

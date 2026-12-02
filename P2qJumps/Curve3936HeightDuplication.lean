@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 
+import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Data.Rat.Defs
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -34,7 +36,14 @@ theorem dup_upper_bounds (a u : ℤ) :
   · unfold dupNum
     calc |a ^ 4 + 96 * a * u ^ 3 - 48 * u ^ 4|
         ≤ |a ^ 4 + 96 * a * u ^ 3| + |48 * u ^ 4| := abs_sub _ _
-      _ ≤ |a| ^ 4 + 96 * (|a| * |u| ^ 3) + 48 * |u| ^ 4 := by simp [abs_pow, abs_mul]; ring
+      _ ≤ |a| ^ 4 + 96 * (|a| * |u| ^ 3) + 48 * |u| ^ 4 := by
+          have h1 := abs_add_le (a ^ 4) (96 * a * u ^ 3)
+          have e1 : |a ^ 4| = |a| ^ 4 := abs_pow a 4
+          have e2 : |96 * a * u ^ 3| = 96 * (|a| * |u| ^ 3) := by
+            rw [abs_mul, abs_mul, abs_pow, abs_of_pos (by norm_num : (0 : ℤ) < 96)]; ring
+          have e3 : |48 * u ^ 4| = 48 * |u| ^ 4 := by
+            rw [abs_mul, abs_pow, abs_of_pos (by norm_num : (0 : ℤ) < 48)]
+          linarith
       _ ≤ M ^ 4 + 96 * M ^ 4 + 48 * M ^ 4 := by
           have ha4 : |a| ^ 4 ≤ M ^ 4 := pow_le_pow_left₀ (abs_nonneg a) ha 4
           have hu4 : |u| ^ 4 ≤ M ^ 4 := pow_le_pow_left₀ (abs_nonneg u) hu 4
@@ -47,8 +56,13 @@ theorem dup_upper_bounds (a u : ℤ) :
     have hcub : |a ^ 3 - a ^ 2 * u - 12 * u ^ 3| ≤ 14 * M ^ 3 := by
       calc |a ^ 3 - a ^ 2 * u - 12 * u ^ 3|
           ≤ |a| ^ 3 + |a| ^ 2 * |u| + 12 * |u| ^ 3 := by
-            simp [abs_pow, abs_mul, abs_sub]
-            ring
+            have h1 := abs_sub (a ^ 3 - a ^ 2 * u) (12 * u ^ 3)
+            have h2 := abs_sub (a ^ 3) (a ^ 2 * u)
+            have e1 : |a ^ 3| = |a| ^ 3 := abs_pow a 3
+            have e2 : |a ^ 2 * u| = |a| ^ 2 * |u| := by rw [abs_mul, abs_pow]
+            have e3 : |12 * u ^ 3| = 12 * |u| ^ 3 := by
+              rw [abs_mul, abs_pow, abs_of_pos (by norm_num : (0 : ℤ) < 12)]
+            linarith
         _ ≤ M ^ 3 + M ^ 3 + 12 * M ^ 3 := by
             have ha3 : |a| ^ 3 ≤ M ^ 3 := pow_le_pow_left₀ (abs_nonneg a) ha 3
             have hu3 : |u| ^ 3 ≤ M ^ 3 := pow_le_pow_left₀ (abs_nonneg u) hu 3

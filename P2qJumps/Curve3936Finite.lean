@@ -124,10 +124,19 @@ theorem sq_dvd_delta_iff (y : ℤ) : (y = 0 ∨ y ^ 2 ∣ 62976) ↔ y ∈ delta
     simp only [deltaYSet, Finset.mem_insert, Finset.mem_singleton] at h
     rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
 
-/-- Kernel table: no `y ∈ deltaYSet` and `0 ≤ x < 8` give a point of `E`. -/
+/-- Finite table: no `y ∈ deltaYSet` and `n < 8` give a point of `E`.
+The previous `decide +kernel` failed to synthesize `Decidable` for this
+quantifier combination; the proof is an explicit case split (11 values of
+`y` and 8 values of `n`), closed by `norm_num`. -/
 theorem no_point_delta_table :
     ∀ y ∈ deltaYSet, ∀ n : ℕ, n < 8 → y ^ 2 ≠ (n : ℤ) ^ 3 - (n : ℤ) ^ 2 - 12 := by
-  decide +kernel
+  intro y hy n hn
+  have hy' : y = 0 ∨ y = 1 ∨ y = -1 ∨ y = 2 ∨ y = -2 ∨ y = 4 ∨ y = -4 ∨
+      y = 8 ∨ y = -8 ∨ y = 16 ∨ y = -16 := by
+    simpa [deltaYSet, Finset.mem_insert, Finset.mem_singleton] using hy
+  have hn' : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 ∨ n = 6 ∨ n = 7 := by omega
+  rcases hy' with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    rcases hn' with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
 
 /-- No integer point of `E` has `y = 0` or `y^2 ∣ 62976` (the full Nagell–Lutz set for `Δ`). -/
 theorem no_point_y_zero_or_sq_dvd_delta (x y : ℤ) (h : y ^ 2 = x ^ 3 - x ^ 2 - 12) :

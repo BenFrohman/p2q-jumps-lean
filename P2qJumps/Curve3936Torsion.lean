@@ -5,13 +5,14 @@ Authors: Benjamin Stanley Frohman
 -/
 
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Mathlib.Data.Rat.Defs
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.RingTheory.Coprime.Lemmas
+import Curve3936b1.ArithmeticCore
 
 /-!
 # P2qJumps.Curve3936Torsion
@@ -36,6 +37,10 @@ theorem E_disc : E.Δ = -62976 := by
 theorem resultant_identity (x : ℤ) :
     (3 * x - 164) * (x ^ 3 - x ^ 2 - 12) + (-x ^ 2 + 55 * x - 18) * (3 * x ^ 2 - 2 * x) = 1968 := by
   ring
+
+/-- No rational roots of the cubic, so no rational 2-torsion. -/
+theorem cubic_no_rat_root (x : ℚ) : x ^ 3 - x ^ 2 - 12 ≠ 0 :=
+  Curve3936b1.cubic_no_rat_root x
 
 /-- Monomial bound: `|a ^ i * u ^ j| ≤ M ^ (i + j)` when `|a|, |u| ≤ M`. -/
 theorem abs_monomial_le {a u M : ℤ} (ha : |a| ≤ M) (hu : |u| ≤ M) (i j : ℕ) :
@@ -150,39 +155,6 @@ theorem dup_height_core {a u N D : ℤ} (hu : 0 < u) (hab : IsCoprime a u) (hD :
     have h4 := le_of_mul_le_mul_left h7' hM3
     linarith
 
-/-- No rational roots of the cubic, so no 2-torsion. -/
-theorem cubic_no_rat_root (x : ℚ) : x ^ 3 - x ^ 2 - 12 ≠ 0 := by
-  intro h0
-  have hb : (0 : ℤ) < (x.den : ℤ) := Int.natCast_pos.mpr x.den_pos
-  have hab : IsCoprime x.num (x.den : ℤ) := by
-    rw [Int.isCoprime_iff_gcd_eq_one]
-    simpa [Int.gcd] using x.reduced
-  have hx : x = ((x.num : ℚ)) / (((x.den : ℤ)) : ℚ) := by
-    simpa using (Rat.num_div_den x).symm
-  generalize x.num = a at hx hab
-  generalize (x.den : ℤ) = b at hx hab hb
-  subst hx
-  have hbq : (b : ℚ) ≠ 0 := by exact_mod_cast hb.ne'
-  have hq : ((a ^ 3 - a ^ 2 * b - 12 * b ^ 3 : ℤ) : ℚ)
-      = (((a : ℚ) / b) ^ 3 - ((a : ℚ) / b) ^ 2 - 12) * (b : ℚ) ^ 3 := by
-    push_cast
-    field_simp
-  rw [h0, zero_mul] at hq
-  have hz : a ^ 3 - a ^ 2 * b - 12 * b ^ 3 = 0 := by exact_mod_cast hq
-  have hdvd : b ∣ a ^ 3 := ⟨a ^ 2 + 12 * b ^ 2, by linear_combination hz⟩
-  have hunit : IsUnit b := (hab.symm.pow_right (n := 3)).isUnit_of_dvd' (dvd_refl b) hdvd
-  have hb1 : b = 1 := by
-    rcases Int.isUnit_iff.1 hunit with h | h
-    · exact h
-    · omega
-  rw [hb1] at hz
-  have hlo : 3 ≤ a ∨ a ≤ 2 := by omega
-  rcases hlo with h | h
-  · nlinarith [mul_nonneg (sq_nonneg a) (show (0 : ℤ) ≤ a - 3 by linarith)]
-  · rcases (show a ≤ 1 ∨ a = 2 by omega) with h' | h'
-    · nlinarith [mul_nonneg (sq_nonneg a) (show (0 : ℤ) ≤ 1 - a by linarith)]
-    · subst h'; norm_num at hz
-
 /-- Rational form of the doubling height bound, with `x = a/u` in lowest terms. -/
 theorem dup_height_of_num_den {x y : ℚ} {a u : ℤ} (hu : 0 < u) (hab : IsCoprime a u)
     (hx : x = (a : ℚ) / (u : ℚ)) (hcurve : y ^ 2 = x ^ 3 - x ^ 2 - 12)
@@ -238,8 +210,10 @@ theorem mulHeight_two_nsmul_ge {x y : ℚ} (hns : E.toAffine.Nonsingular x y) :
   zify
   simpa [Nat.cast_max, Int.natCast_natAbs] using h
 
-/-- The totient collapse and finite verification remain to be completed against the Point API. -/
-theorem torsion_trivial : True := by
-  trivial -- placeholder; the full argument is the composition of the above lemmas
+/-
+Open, not proved in this repository: trivial torsion `E(ℚ)_tors = {O}`. It would need, beyond
+`mulHeight_two_nsmul_ge`, a totient bound on odd-order torsion and a finite search. It is not
+recorded as a theorem, and in particular is not proved by `True`.
+-/
 
 end P2qJumps.Curve3936Torsion

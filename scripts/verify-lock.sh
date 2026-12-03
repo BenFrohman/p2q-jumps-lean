@@ -53,6 +53,9 @@ python3 scripts/verify-lock-L2.py || exit 1
 stage "static checks for the Part A locks (truth-gate-partA.lock.json)"
 python3 scripts/verify-lock-partA.py || exit 1
 
+stage "static checks for the H2K lock (truth-gate-H2K.lock.json)"
+python3 scripts/verify-lock-H2K.py || exit 1
+
 stage "scan: sorry / admit / native_decide / axiom declarations"
 python3 scripts/check_no_sorry.py || reject forbidden-token
 
@@ -80,8 +83,11 @@ PY
   grep -E "theorem_L|intended_correspondence" /tmp/p2q_observe.out | grep -q "depends on axioms" || reject observation-axioms
   grep -E "theorem_L2|intended_correspondence2" /tmp/p2q_observe.out | grep -q "depends on axioms" || reject observation-axioms-L2
   python3 scripts/check-observe-partA.py || reject observation-axioms-partA
+  grep -E "theorem_h2k" /tmp/p2q_observe.out | grep -q "depends on axioms" || reject observation-axioms-H2K
+  grep -E "intended_correspondence_h2k" /tmp/p2q_observe.out | grep -q "depends on axioms" || reject observation-axioms-H2K
 
 approver=$(python3 -c 'import json;print(json.load(open("truth-gate.lock.json"))["approval"]["approvedBy"])')
 approver2=$(python3 -c 'import json;print(json.load(open("truth-gate-L2.lock.json"))["approval"]["approvedBy"])')
 approverA=$(python3 -c 'import json;print(json.load(open("truth-gate-partA.lock.json"))["approval"]["approvedBy"])')
-echo "TRUTH GATE: PASS (lock L recorded by $approver, lock L2 recorded by $approver2, lock Part A recorded by $approverA); the formal certificate inhabits the locked paper_claim, paper_claim2 and paper_claim_* , nothing more"
+approverH=$(python3 -c 'import json;print(json.load(open("truth-gate-H2K.lock.json"))["approval"]["approvedBy"])')
+echo "TRUTH GATE: PASS (lock L recorded by $approver, lock L2 recorded by $approver2, lock Part A recorded by $approverA, lock H2K recorded by $approverH); the formal certificate inhabits the locked paper_claim, paper_claim2, paper_claim_* and paper_claim_h2k, nothing more"

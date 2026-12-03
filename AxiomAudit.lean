@@ -13,6 +13,7 @@ import P2qJumps.ClosedShapes
 import P2qJumps.Q_neg_positivity
 import P2qJumps.Semantics
 import P2qJumps.Semantics2
+import P2qJumps.SemanticsH2K
 
 /-!
 # AxiomAudit
@@ -400,3 +401,101 @@ Machine-checked Lean 4 module.
 #print axioms P2qJumps.Curve3936.sq_dvd_delta_iff
 #print axioms P2qJumps.Curve3936.no_point_delta_table
 #print axioms P2qJumps.Curve3936.no_point_y_zero_or_sq_dvd_delta
+
+-- v1.5: Theorem E file, r^2 s^2 t elimination, squarefree omega >= 4, r^3 V reduction, p-adic ideal
+#print axioms P2qJumps.r2s2tEliminant
+#print axioms P2qJumps.r2s2t_equations
+#print axioms P2qJumps.r2s2t_det_vanishes
+#print axioms P2qJumps.r2s2t_cubic_lock
+#print axioms P2qJumps.r2s2t_two_adic_lock
+#print axioms P2qJumps.r2s2tReduced
+#print axioms P2qJumps.r2s2tEliminant_split
+#print axioms P2qJumps.r2s2t_reduced_cubic
+#print axioms P2qJumps.omega4_sqfree_empty
+#print axioms P2qJumps.SqfreeSymmPolyBounds
+#print axioms P2qJumps.sqfreeSymmPolyBounds_vacuous
+#print axioms P2qJumps.r3V_core_equations
+#print axioms P2qJumps.r3V_cubic_lock
+#print axioms P2qJumps.R3VSqfreeCoreEmpty
+#print axioms P2qJumps.r3V_empty_of_core
+#print axioms P2qJumps.symE1
+#print axioms P2qJumps.symE2
+#print axioms P2qJumps.symQ2
+#print axioms P2qJumps.symE1_sq_sub_two_symE2
+#print axioms P2qJumps.symE2_le_symE1_sq
+#print axioms P2qJumps.sqfree_symm_pairing
+#print axioms P2qJumps.finset_sum_pairs_bounds
+#print axioms P2qJumps.sqfreeSymmPolyBounds_holds
+#print axioms P2qJumps.r3V_core_strip_bound
+#print axioms P2qJumps.r3V_finite_range_empty
+#print axioms P2qJumps.R3VHenselStrip
+#print axioms P2qJumps.R3VHenselStripWide
+#print axioms P2qJumps.r3VHenselStrip_of_wide
+#print axioms P2qJumps.r3VSqfreeCoreEmpty_of_wide
+#print axioms P2qJumps.r3VSqfreeCoreEmpty_of_strip
+#print axioms P2qJumps.r3V_empty_of_strip
+#print axioms P2qJumps.HenselRunge.no_sq_between
+#print axioms P2qJumps.HenselRunge.narrow_hensel_strip_empty
+#print axioms P2qJumps.HenselRunge.narrow_hensel_strip_empty_nat
+#print axioms P2qJumps.HenselRunge.tail_1
+#print axioms P2qJumps.HenselRunge.tail_2
+#print axioms P2qJumps.HenselRunge.tail_3
+#print axioms P2qJumps.HenselRunge.tail_4
+#print axioms P2qJumps.HenselRunge.tail_5
+#print axioms P2qJumps.HenselRunge.tail_6
+#print axioms P2qJumps.HenselRunge.tail_7
+#print axioms P2qJumps.HenselRunge.tail_8
+#print axioms P2qJumps.HenselRunge.tail_9
+#print axioms P2qJumps.HenselRunge.tail_10
+#print axioms P2qJumps.HenselRunge.tail_11
+#print axioms P2qJumps.HenselRunge.tail_12
+#print axioms P2qJumps.HenselRunge.tail_13
+#print axioms P2qJumps.HenselRunge.tail_14
+#print axioms P2qJumps.HenselRunge.tail_15
+#print axioms P2qJumps.HenselRunge.tail_16
+#print axioms P2qJumps.HenselRunge.tail_17
+#print axioms P2qJumps.HenselRunge.tail_18
+#print axioms P2qJumps.HenselRunge.tail_19
+#print axioms P2qJumps.HenselRunge.tail_20
+#print axioms P2qJumps.HenselRunge.tail_21
+#print axioms P2qJumps.HenselRunge.tail_22
+#print axioms P2qJumps.HenselRunge.tail_23
+#print axioms P2qJumps.HenselRunge.tail_24
+#print axioms P2qJumps.HenselRunge.tail_25
+#print axioms P2qJumps.HenselRunge.tail_26
+#print axioms P2qJumps.HenselRunge.tail_27
+#print axioms P2qJumps.HenselRunge.tail_28
+#print axioms P2qJumps.HenselRunge.tail_29
+#print axioms P2qJumps.HenselRunge.tail_30
+#print axioms P2qJumps.HenselRunge.tail_31
+#print axioms P2qJumps.HenselRunge.tail_32
+#print axioms P2qJumps.HenselRunge.tail_33
+#print axioms P2qJumps.HenselRunge.tail_34
+#print axioms P2qJumps.HenselRunge.tail_35
+#print axioms P2qJumps.HenselRunge.tail_36
+#print axioms P2qJumps.HenselRunge.tail_37
+#print axioms P2qJumps.HenselRunge.tail_38
+#print axioms P2qJumps.HenselRunge.tail_39
+#print axioms P2qJumps.HenselRunge.tail_40
+#print axioms P2qJumps.HenselRunge.tail_41
+#print axioms P2qJumps.HenselRunge.tail_42
+#print axioms P2qJumps.HenselRunge.tail_43
+#print axioms P2qJumps.HenselRunge.tail_44
+#print axioms P2qJumps.a_ge_four_impossible
+#print axioms P2qJumps.cubic_lock_of_r3_dvd
+#print axioms P2qJumps.theorem_E_single_rep
+#print axioms P2qJumps.theorem_E_single_rep'
+#print axioms P2qJumps.theorem_E_exponent_decomposition
+#print axioms P2qJumps.theorem_E_double_rep
+#print axioms P2qJumps.double_rep_excess_bound
+#print axioms P2qJumps.TheoremETwoRep
+#print axioms P2qJumps.H2_of_theoremETwoRep
+#print axioms P2qJumps.InPadicIdeal.zero
+#print axioms P2qJumps.InPadicIdeal.neg
+#print axioms P2qJumps.InPadicIdeal.add
+#print axioms P2qJumps.InPadicIdeal.sub
+#print axioms P2qJumps.InPadicIdeal.mul
+#print axioms P2qJumps.InPadicIdeal.int_iff_pow_dvd
+#print axioms P2qJumps.SemanticsH2K.formal_claim_h2k_holds
+#print axioms P2qJumps.SemanticsH2K.intended_correspondence_h2k
+#print axioms P2qJumps.SemanticsH2K.theorem_h2k

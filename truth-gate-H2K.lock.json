@@ -6,7 +6,7 @@
     "sourceSha256": "e945e76fb3bff0190ed503d9c15091e0de97570cd087cf3fc33fe1b27ef9668b",
     "provenance": {
       "paper": "paper/zenodo-1.6.0-p2q-jumps-v1.5.tex",
-      "sha256": "13569c54659bcafcabb1fc2124aa53105b543c0f98de8931a41cd57ed5970afb",
+      "sha256": "40212ad85195bbef6e931f07816f76ae3bbd6b90c5e09cf267fda473b5a7c9a6",
       "section": "prop:implies-corrected (H2), prop:C (Proposition C), Status item 'Four or more distinct prime factors'",
       "quote": [
         "For \\(N>1\\) let \\(R(N)\\) be the set of primes \\(r\\) with \\(r^2\\mid N\\) (\\texttt{repPrimes}) and \\(j(N)\\) the number of primes of exponent exactly~\\(1\\) (\\texttt{simpleCount}).",
@@ -43,7 +43,7 @@
     "Quot.sound"
   ],
   "toolchain": "leanprover/lean4:v4.26.0",
-  "leanSourcesCommit": "9908c6708571220a5ea052d27363a2746432fb1f",
+  "leanSourcesCommit": "8145b62aeb5c1d2140c613a173bff5017bebd30b",
   "approval": {
     "approvedBy": "Benjamin Stanley Frohman (chat 2026-12-02 03:12 CT: 'If it's correct then approve it')",
     "approvedAt": "2026-12-02",

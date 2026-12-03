@@ -1,0 +1,122 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\DeclareUnicodeCharacter{211A}{\ensuremath{\mathbb{Q}}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb{Z}}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{{}_0}}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{url}
+\usepackage{fvextra}
+\fvset{fontsize=\footnotesize,breaklines=true,breakanywhere=true}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A Machine-Checked Rational Bound on the $p=7$ Abundancy Window for $q\ge 147$}
+\author{Benjamin Stanley Frohman}
+\address{Independent Researcher, Texas, USA}
+\email{frohmanbenjamin@gmail.com}
+\urladdr{ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}}
+\date{December 2, 2026}
+\thanks{Copyright \copyright\ 2026 Benjamin Stanley Frohman. This paper is licensed under the Creative Commons Attribution 4.0 International License (CC~BY~4.0, \url{https://creativecommons.org/licenses/by/4.0/}). The Lean code is licensed under the Apache License, Version~2.0 (see \texttt{LICENSE} and \texttt{NOTICE} in the repository).}
+
+\begin{document}
+
+\begin{abstract}
+For every rational number $q\ge 147$ we show
+\[
+\frac{57(q+1)+12}{49q+12}\;\le\;\frac{2816}{2405},
+\]
+with equality exactly at $q=147$. The proof rests on the polynomial identity
+$2816(49q+12)=2405\bigl(57(q+1)+12\bigr)+899(q-147)$. Both statements are formalized in Lean~4 with Mathlib (\texttt{RCW.PhiSigmaBox.P7WindowCollapse.p7\_window\_identity} and \texttt{p7\_abundancy\_window\_upper}) and depend only on the axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The result is elementary arithmetic. This note does \emph{not} formalize any link to the abundancy function $\sigma(n)/n$, and it leaves the residual cases R2, R3 and $\omega\ge 4$ open.
+\end{abstract}
+
+\maketitle
+
+\section{Statement}
+
+\begin{theorem}\label{thm:main}
+Let $q$ be a rational number with $q\ge 147$. Then $49q+12>0$ and
+\[
+\frac{57(q+1)+12}{49q+12}\;\le\;\frac{2816}{2405}.
+\]
+Equality holds if and only if $q=147$.
+\end{theorem}
+
+\begin{lemma}[Identity]\label{lem:id}
+For every integer $q$ (indeed in any commutative ring),
+\[
+2816\,(49q+12)\;=\;2405\,\bigl(57(q+1)+12\bigr)\;+\;899\,(q-147).
+\]
+Here $899=29\cdot 31$.
+\end{lemma}
+
+\section{Proof by hand}
+
+\begin{proof}[Proof of Lemma~\ref{lem:id}]
+Expand the left side: $2816\cdot 49\,q+2816\cdot 12=137984\,q+33792$. Expand the first term on the right: $2405\bigl(57q+57+12\bigr)=2405\cdot 57\,q+2405\cdot 69=137085\,q+165945$. Expand the second term: $899q-899\cdot 147=899q-132153$. Adding the two right-hand terms gives $(137085+899)\,q+(165945-132153)=137984\,q+33792$, which equals the left side. Also $29\cdot 31=899$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $q\ge 147$ we have $49q+12\ge 49\cdot 147+12=7215>0$, so the denominator is positive and we may multiply by it and by $2405>0$ without reversing the inequality. Hence the claim is equivalent to
+\[
+2405\,\bigl(57(q+1)+12\bigr)\;\le\;2816\,(49q+12).
+\]
+By Lemma~\ref{lem:id} the difference of the two sides is
+\[
+2816\,(49q+12)-2405\,\bigl(57(q+1)+12\bigr)=899\,(q-147)\;\ge\;0,
+\]
+because $899>0$ and $q-147\ge 0$. This proves the inequality. The difference is $0$ exactly when $q=147$; there both sides equal $2816/2405$, since $57\cdot 148+12=8448=3\cdot 2816$ and $49\cdot 147+12=7215=3\cdot 2405$.
+\end{proof}
+
+\begin{remark}
+The ratio $\dfrac{57(q+1)+12}{49q+12}$ tends to $57/49$ as $q\to\infty$ and is decreasing in $q$. So $2816/2405\approx 1.1709$ is the maximum over $q\ge 147$, attained at $q=147$ only, and the bound is not sharp for large $q$, where the ratio is near $57/49\approx 1.1633$.
+\end{remark}
+
+\section{The Lean statements}
+
+The following is quoted verbatim from \path{RCW/PhiSigmaBox/P7WindowCollapse.lean} in the repository \url{https://github.com/BenFrohman/p2q-jumps-lean}, inside \path{namespace RCW.PhiSigmaBox.P7WindowCollapse}.
+
+\begin{Verbatim}
+/-- `2816 (49 q + 12) = 2405 (57 (q + 1) + 12) + 899 (q - 147)`, for every integer `q`. -/
+theorem p7_window_identity (q : ℤ) :
+    2816 * (49 * q + 12) = 2405 * (57 * (q + 1) + 12) + 899 * (q - 147) := by
+  ring
+
+/-- For rational `q ≥ 147`, the ratio `(57 (q + 1) + 12) / (49 q + 12)` is at most `2816 / 2405`. -/
+theorem p7_abundancy_window_upper (q : ℚ) (hq : 147 ≤ q) :
+    (57 * (q + 1) + 12) / (49 * q + 12) ≤ 2816 / 2405 := by
+  have hpos : 0 < 49 * q + 12 := by linarith
+  rw [div_le_div_iff₀ hpos (by norm_num)]
+  linarith
+\end{Verbatim}
+
+The proof of the first theorem is \texttt{ring}; the second uses \texttt{linarith} for $0<49q+12$, clears the denominators with Mathlib's \texttt{div\_le\_div\_iff₀}, and closes by \texttt{linarith}, which is the content of Lemma~\ref{lem:id}. Theorem~\ref{thm:main} corresponds to \texttt{p7\_abundancy\_window\_upper}; the Lean version states only the inequality, not the equality case.
+
+\subsection*{Axioms}
+\texttt{lake env lean} on the repository's pinned Lean~4.26.0 and Mathlib~v4.26.0 printed:
+\begin{Verbatim}
+'RCW.PhiSigmaBox.P7WindowCollapse.p7_window_identity' depends on axioms: [propext, Quot.sound]
+'RCW.PhiSigmaBox.P7WindowCollapse.p7_abundancy_window_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{Verbatim}
+
+\section{Scope: what is not proved}
+
+\begin{itemize}
+\item The name \texttt{p7\_abundancy\_window\_upper} and the numerators and denominators $57(q+1)+12$ and $49q+12$ come from an abundancy-window computation for the prime $p=7$. \textbf{The link to the abundancy function $\sigma(n)/n$ is not formalized}: Lean proves the rational inequality in Theorem~\ref{thm:main} and nothing about divisors, $\sigma$ or $\varphi$.
+\item The residual cases \textbf{R2, R3 and $\omega\ge 4$ remain open.} This note does not address them.
+\item \textbf{No claim is made about odd perfect numbers}, or about any other open problem.
+\item The inequality is for rational $q\ge 147$. Nothing is stated here for $q<147$.
+\item The local \texttt{lake env lean} check above is not a certificate. The official certificate is the repository's CI kernel-certificate run (official \texttt{lake build} with the repository's own toolchain and manifest, zero \texttt{sorry}, \texttt{\#print axioms} limited to \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); consult that run for the commit that contains this module.
+\end{itemize}
+
+\section*{License}
+Copyright \copyright\ 2026 Benjamin Stanley Frohman. This paper: CC~BY~4.0. Lean code: Apache License~2.0 with \texttt{NOTICE}. Author: Benjamin Stanley Frohman, Independent Researcher, Texas, USA, ORCID 0009-0006-7068-3718, \texttt{frohmanbenjamin@gmail.com}.
+
+\end{document}

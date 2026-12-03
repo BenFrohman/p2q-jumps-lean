@@ -12,6 +12,7 @@ We record Lean 4 formalizations of named algebraic spans for the Hodge conjectur
   - no rational root of x³ - x² - 12, so no rational 2-torsion (`Curve3936b1.cubic_no_rat_root`);
   - no integral point with y = 0 or y² ∣ Δ = -62976 (`Curve3936b1.no_integral_point_of_y_sq_dvd_disc`);
   - every rational point has x.den = d², y.den = d³ for some d ≥ 1 (`Curve3936b1.rat_den_square_cube`);
+  - doubling formula ((3x² - 2x)/(2y))² + 1 - 2x = (x⁴ + 96x - 48)/(4y²) for y ≠ 0 on the curve (`Curve3936b1.DenominatorGrowth.doubling_x_formula`); it uses the curve equation, and without it the cleared identity is false;
   - resultant identity (3x - 164)(x³ - x² - 12) + (-x² + 55x - 18)(3x² - 2x) = 1968 (`resultant_identity`);
   - for x = a/u (u > 0), |a⁴ + 96au³ - 48u⁴| ≤ 145·max(|a|,|u|)⁴ and |4u(a³ - a²u - 12u³)| ≤ 56·max(|a|,|u|)⁴ (`P2qJumps.Curve3936HeightDuplication.dup_upper_bounds`);
   - for a nonsingular point (x, y), max(|x.num|, x.den)⁴ ≤ H(x(2P)) · 2³⁸ · 1968², where H(q) = max(|q.num|, q.den) and x(2P) = (x⁴ + 96x - 48)/(4y²) (`P2qJumps.Curve3936Torsion.mulHeight_two_nsmul_ge`);

@@ -96,6 +96,33 @@ All new declarations print axioms `[propext, Classical.choice, Quot.sound]` in a
 - Uniform analytic bounds: David's theorem across all twist fibres of `y^2 = x^3 - x^2 - 12`
   (LMFDB 3936.b1, **rank 1**, trivial torsion) and effective genus-one bounds.
 
+## P7 window collapse (RCW/PhiSigmaBox/P7WindowCollapse)
+
+Module `RCW.PhiSigmaBox.P7WindowCollapse` (file [`RCW/PhiSigmaBox/P7WindowCollapse.lean`](RCW/PhiSigmaBox/P7WindowCollapse.lean), library `RCW` in `lakefile.toml`):
+
+```lean
+theorem p7_window_identity (q : ℤ) :
+    2816 * (49 * q + 12) = 2405 * (57 * (q + 1) + 12) + 899 * (q - 147)
+
+theorem p7_abundancy_window_upper (q : ℚ) (hq : 147 ≤ q) :
+    (57 * (q + 1) + 12) / (49 * q + 12) ≤ 2816 / 2405
+```
+
+Pure arithmetic; abundancy link not formalized; R2, R3, ω≥4 open. No claim about odd perfect numbers.
+`#print axioms` (local check, not a certificate): `p7_window_identity` → `[propext, Quot.sound]`;
+`p7_abundancy_window_upper` → `[propext, Classical.choice, Quot.sound]`.
+Paper: [`papers/p7-window-collapse/p7_window_collapse.tex`](papers/p7-window-collapse/p7_window_collapse.tex)
+([PDF](papers/p7-window-collapse/p7_window_collapse.pdf)), CC BY 4.0.
+
+## Curve3936b1: y^2 = x^3 - x^2 - 12 (LMFDB 3936.b1)
+
+Status as in [`docs/CURVE3936B1_STATUS.md`](docs/CURVE3936B1_STATUS.md). Modules `Curve3936b1.ArithmeticCore`, `DenominatorForm`,
+`DenominatorGrowth`, `SexticJacobian` (and `FiniteExclusion`, `HeightDuplication`, `HeightBoxSquares`) are built modules.
+Proved: resultant identity `= 1968`, no rational root of the cubic (no 2-torsion), `rat_den_square_cube`,
+`no_integral_point_of_y_sq_dvd_disc`, and `doubling_x_formula` (valid only modulo the curve equation `y^2 = x^3 - x^2 - 12`;
+the cleared identity is not a polynomial identity in `x, y`). Corrected: the original height-box claim was false (counterexample `(d, a) = (1, 4)`).
+**Not proved:** `E(ℚ)_tors = {O}`; Nagell–Lutz is not in Mathlib and not formalized here.
+
 ## Residual status (1 Dec 2026, America/Chicago)
 
 This note records the status of the Regime 2 narrow Hensel-strip formalization. It does not close Regime 2 or the residual.
@@ -137,4 +164,9 @@ Cite the paper as Frohman, *Further constraints on simultaneous totient and divi
 
 ## License and attribution
 
-This work is licensed under the Apache License 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)). Any use, reproduction, or redistribution, in whole or in part, must retain the NOTICE file and credit Benjamin Stanley Frohman as the author. If you use this work in a publication, please cite it (see [CITATION.cff](CITATION.cff) / the Zenodo DOI).
+Copyright (c) 2026 Benjamin Stanley Frohman. Author ORCID: [0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718).
+
+- **Code** (Lean, scripts): Apache License 2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Any use, reproduction, or redistribution, in whole or in part, must retain the NOTICE file and credit Benjamin Stanley Frohman as the author.
+- **Papers and docs** (`paper/`, `papers/`, `docs/`): Creative Commons Attribution 4.0 International (CC BY 4.0), <https://creativecommons.org/licenses/by/4.0/>.
+
+If you use this work in a publication, please cite it (see [CITATION.cff](CITATION.cff) / the Zenodo DOI).

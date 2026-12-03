@@ -1,5 +1,15 @@
 # Curve 3936.b1: unfinished statements (NOT PROVED)
 
+> **Update after merging `main` (3 Dec 2026, America/Chicago).** `main` now builds the library
+> `Curve3936b1` at the repository root (`Curve3936b1/*.lean`, `Curve3936b1.lean`,
+> `Curve3936b1Complete.lean`), including `ArithmeticCore`, `DenominatorForm`, `DenominatorGrowth`
+> and `SexticJacobian`, and `P2qJumps/Curve3936Torsion.lean` proves the former `sorry` statements.
+> This branch adopted that layout and dropped its own moved copies under `P2qJumps/Curve3936b1*`.
+> The items below are therefore kept only as a historical record of what this branch moved out of
+> the sources on 2026-11-30; items 1 to 7 are not unfinished on the merged tree. Item 8 and the
+> doubling-step lemmas of `P2qJumps/Curve3936Finite.lean` are unchanged. E(ℚ)_tors = {O} remains
+> NOT proved (Nagell–Lutz is not in Mathlib).
+
 Status: **UNFINISHED. Nothing in this file is proved or machine-checked.** These are the
 statements that were committed on 2026-11-25 (America/Chicago) on branch
 `feat/curve-3936b1-nagell-lutz` with `sorry`, or as a placeholder, or in a file that does not

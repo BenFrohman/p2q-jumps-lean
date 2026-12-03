@@ -28,6 +28,7 @@ import P2qJumps.Main
 import P2qJumps.ClosedLedger
 import P2qJumps.P7
 import P2qJumps.ThmEShapes
+import P2qJumps.HenselStripRunge
 import P2qJumps.PropC
 import P2qJumps.ImpliesCorrected
 import P2qJumps.ThreeRegimes
@@ -45,13 +46,14 @@ import P2qJumps.H2K
 import P2qJumps.Conjecture3Tail
 import P2qJumps.Curve3936
 import P2qJumps.Curve3936Finite
-import P2qJumps.Curve3936b1
-import P2qJumps.Curve3936b1Complete
-import P2qJumps.Curve3936b1.DenominatorGrowth
-import P2qJumps.Curve3936b1.HeightDuplication
 import P2qJumps.Curve3936Height
 import P2qJumps.Curve3936HeightDuplication
 import P2qJumps.Curve3936Torsion
+import P2qJumps.SemanticsPartA
+import P2qJumps.TheoremE
+import P2qJumps.R2S2TElim
+import P2qJumps.Omega4Asymptotic
+import P2qJumps.InPadicIdeal
 
 /-!
 # P2qJumps

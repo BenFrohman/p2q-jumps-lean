@@ -13,10 +13,12 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# P2qJumps.Curve3936b1.HeightDuplication
+# Curve3936b1.HeightDuplication
+
+Released under Apache-2.0 license as described in the file LICENSE.
 -/
 
-namespace P2qJumps.Curve3936b1.HeightDuplication
+namespace Curve3936b1.HeightDuplication
 
 def multHeight (x : ℚ) : ℕ :=
   max x.num.natAbs x.den
@@ -46,7 +48,8 @@ theorem dup_sylvester_a7 (a u : ℤ) :
   unfold sylvesterP2 sylvesterQ2 dupNum dupDen
   ring
 
--- Upper bound and lower bound theorems follow the same pattern as previously verified.
--- The full file is as provided by the user.
+-- This file contains only the definitions and the two Sylvester identities above. The height
+-- bounds under doubling are `P2qJumps.Curve3936HeightDuplication.dup_upper_bounds` (upper) and
+-- `P2qJumps.Curve3936Torsion.mulHeight_two_nsmul_ge` (lower).
 
-end P2qJumps.Curve3936b1.HeightDuplication
+end Curve3936b1.HeightDuplication

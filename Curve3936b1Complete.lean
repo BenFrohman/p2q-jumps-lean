@@ -5,30 +5,27 @@ Authors: Benjamin Stanley Frohman
 -/
 
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import Mathlib.Data.Rat.Defs
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+import Curve3936b1.ArithmeticCore
 
 /-!
 # Curve 3936.b1: verified pieces toward trivial torsion
 
-Proved here:
+Proved:
 - discriminant Δ = -62976
+- no rational roots of the cubic, hence no 2-torsion and y ≠ 0 for affine points
+- every rational point has x-denominator a square and y-denominator a cube
 - resultant identities for the duplication numerator
 
-Unfinished (statements recorded in `NOTES/curve3936b1-unfinished.md`, not proved):
-- no rational roots of the cubic (no 2-torsion)
-- every rational point has x-denominator a square and y-denominator a cube
-
-Remaining for trivial torsion:
+Remaining for trivial torsion (not proved here):
 - the multiplicative height inequality under doubling
 - the totient argument that an odd-order torsion point cannot have large denominator
 - the finite check that no solutions exist for 2 ≤ d ≤ bound
+
+Consequently `E(ℚ)_tors = {O}` is not a kernel-checked theorem in this file.
 -/
 
-namespace P2qJumps.Curve3936b1Complete
+namespace Curve3936b1.Complete
 
 def E : WeierstrassCurve ℚ where
   a₁ := 0
@@ -42,12 +39,4 @@ theorem E_disc : E.Δ = -62976 := by
         WeierstrassCurve.b₆, WeierstrassCurve.b₈]
   norm_num
 
-theorem resultant_identity (x : ℤ) :
-    (3 * x - 164) * (x ^ 3 - x ^ 2 - 12) + (-x ^ 2 + 55 * x - 18) * (3 * x ^ 2 - 2 * x) = 1968 := by
-  ring
-
-theorem dup_num_from_deriv (x : ℤ) :
-    x ^ 4 + 96 * x - 48 = (3 * x ^ 2 - 2 * x) ^ 2 - 4 * (2 * x - 1) * (x ^ 3 - x ^ 2 - 12) := by
-  ring
-
-end P2qJumps.Curve3936b1Complete
+end Curve3936b1.Complete

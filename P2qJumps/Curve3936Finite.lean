@@ -131,7 +131,8 @@ theorem sq_dvd_delta_iff (y : ℤ) : (y = 0 ∨ y ^ 2 ∣ 62976) ↔ y ∈ delta
     simp only [deltaYSet, Finset.mem_insert, Finset.mem_singleton] at h
     rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
 
-/-- Kernel table: no `y ∈ deltaYSet` and `0 ≤ x < 8` give a point of `E`. -/
+/-- Kernel table: no `y ∈ deltaYSet` and `n < 8` (with `n : ℕ` bound explicitly, so that the
+`Decidable` instance is found) give a point of `E`. -/
 theorem no_point_delta_table :
     ∀ y ∈ deltaYSet, ∀ n : ℕ, n < 8 → y ^ 2 ≠ (n : ℤ) ^ 3 - (n : ℤ) ^ 2 - 12 := by
   decide +kernel

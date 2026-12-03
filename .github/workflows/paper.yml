@@ -1,0 +1,54 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
+# Builds the Zenodo paper copy paper/zenodo-1.6.0-p2q-jumps-v1.5.tex (the file pinned by
+# truth-gate-H2K.lock.json) from source and uploads the PDF as an official CI artifact,
+# so that the PDF deposited on Zenodo is never a hand-built file.
+name: Paper
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the paper copy is the locked one
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, sys
+          lock = json.load(open("truth-gate-H2K.lock.json"))
+          prov = lock["paperClaim"]["provenance"]
+          h = hashlib.sha256(open(prov["paper"], "rb").read()).hexdigest()
+          print(prov["paper"], h)
+          if h != prov["sha256"]:
+              sys.exit("paper sha256 %s != lock %s" % (h, prov["sha256"]))
+          PY
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: zenodo-1.6.0-p2q-jumps-v1.5.tex
+          working_directory: paper
+      - name: Collect artifact
+        run: |
+          set -euo pipefail
+          out=paper-artifact
+          mkdir -p "$out"
+          cp paper/zenodo-1.6.0-p2q-jumps-v1.5.pdf "$out/p2q-jumps-v1.5.pdf"
+          cp paper/zenodo-1.6.0-p2q-jumps-v1.5.tex "$out/p2q-jumps-v1.5.tex"
+          cp paper/theorem-L.tex paper/theorem-L2.tex "$out/"
+          {
+            echo "commit: ${GITHUB_SHA}"
+            echo "run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "source: paper/zenodo-1.6.0-p2q-jumps-v1.5.tex"
+          } > "$out/BUILD-INFO.txt"
+          (cd "$out" && sha256sum * > SHA256SUMS)
+          cat "$out/SHA256SUMS"
+          pages=$(python3 -c "import re;d=open('$out/p2q-jumps-v1.5.pdf','rb').read();print(len(re.findall(rb'/Type\s*/Page[^s]',d)))")
+          echo "pages: $pages"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p2q-jumps-paper-${{ github.sha }}
+          path: paper-artifact/
+          if-no-files-found: error

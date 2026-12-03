@@ -17,7 +17,7 @@ Frohman) in chat on 2026-12-02 at 03:12 CT ("If it's correct then approve it"); 
 in `truth-gate-H2K.lock.json`.
 
 * `paper_claim_h2k` is an independent transcription of three statements of
-  `paper/p2q-jumps-v1.5.tex`. It is written with `φ`, `σ`, `ω`, "a prime `r` with `r ^ 2 ∣ N`"
+  `paper/zenodo-1.6.0-p2q-jumps-v1.5.tex`. It is written with `φ`, `σ`, `ω`, "a prime `r` with `r ^ 2 ∣ N`"
   for `R(N) ≠ ∅`, and "the prime factors `r` of `N` with `¬ r ^ 2 ∣ N`" for `j(N)`. It does not
   mention `Jumps`, `repPrimes`, `simpleCount`, or any declaration used by the formal proofs.
 * `formal_claim_h2k` is the conjunction of `h2_p_lt_1e6`, `propC_p_lt_1e6` and
@@ -70,7 +70,7 @@ lemma omega_eq_card_primeFactors (N : ℕ) : ω N = N.primeFactors.card := by
 
 /-- **Paper claim H2K (approved 2026-12-02, `truth-gate-H2K.lock.json`).**
 
-Source: `paper/p2q-jumps-v1.5.tex`
+Source: `paper/zenodo-1.6.0-p2q-jumps-v1.5.tex`
 (sha256 `13569c54659bcafcabb1fc2124aa53105b543c0f98de8931a41cd57ed5970afb`).
 Verbatim quotes (LaTeX source):
 

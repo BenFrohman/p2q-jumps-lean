@@ -5,7 +5,7 @@
     "name": "P2qJumps.SemanticsH2K.paper_claim_h2k",
     "sourceSha256": "e945e76fb3bff0190ed503d9c15091e0de97570cd087cf3fc33fe1b27ef9668b",
     "provenance": {
-      "paper": "paper/p2q-jumps-v1.5.tex",
+      "paper": "paper/zenodo-1.6.0-p2q-jumps-v1.5.tex",
       "sha256": "13569c54659bcafcabb1fc2124aa53105b543c0f98de8931a41cd57ed5970afb",
       "section": "prop:implies-corrected (H2), prop:C (Proposition C), Status item 'Four or more distinct prime factors'",
       "quote": [
@@ -43,7 +43,7 @@
     "Quot.sound"
   ],
   "toolchain": "leanprover/lean4:v4.26.0",
-  "leanSourcesCommit": "88afeaec0c6f3fcca2ba6568f8d0db9dc014ab77",
+  "leanSourcesCommit": "9908c6708571220a5ea052d27363a2746432fb1f",
   "approval": {
     "approvedBy": "Benjamin Stanley Frohman (chat 2026-12-02 03:12 CT: 'If it's correct then approve it')",
     "approvedAt": "2026-12-02",

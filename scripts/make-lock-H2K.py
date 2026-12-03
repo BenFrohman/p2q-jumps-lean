@@ -2,7 +2,7 @@
 """Write truth-gate-H2K.lock.json from P2qJumps/SemanticsH2K.lean. Refuses to overwrite an approved lock
 unless --reapprove is given together with a new approval record (author only)."""
 import hashlib, json, re, subprocess, sys
-LOCK, SEM, PAPER = "truth-gate-H2K.lock.json", "P2qJumps/SemanticsH2K.lean", "paper/p2q-jumps-v1.5.tex"
+LOCK, SEM, PAPER = "truth-gate-H2K.lock.json", "P2qJumps/SemanticsH2K.lean", "paper/zenodo-1.6.0-p2q-jumps-v1.5.tex"
 sem = open(SEM, encoding="utf-8").read()
 def block(kind, name):
     m = re.search(r"^(%s %s\b.*?)(?=^\S|\Z)" % (kind, re.escape(name)), sem, re.S | re.M)

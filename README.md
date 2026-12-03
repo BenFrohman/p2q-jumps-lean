@@ -9,6 +9,8 @@ length 12: the form n = p^2 q*** (v1.4 paper: [`paper/p2q-jumps-v1.4.pdf`](paper
 
 Concept DOI: [10.5281/zenodo.22713135](https://doi.org/10.5281/zenodo.22713135)
 
+v1.5 draft paper: [`paper/p2q-jumps-v1.5.pdf`](paper/p2q-jumps-v1.5.pdf), reserved DOI [10.5281/zenodo.24699886](https://doi.org/10.5281/zenodo.24699886) (draft, not yet published; certificate pending, PR #35).
+
 Copyright (c) 2026 **Benjamin Stanley Frohman**. License: [Apache-2.0](LICENSE).
 
 ## What is proved (v1.4)
@@ -24,7 +26,7 @@ approved by the author on 2026-11-21, see [TRUTH_GATE.md](TRUTH_GATE.md)):
 | `N ≠ r s t` (Theorem 28) | `theorem28_holds` | **proved** (not a hypothesis) |
 | `N ≠ r^2 s t` (distinct primes ≥ 5) | `r2st_empty` | proved (new in v1.4) |
 | `N = r^3 s` ⇒ `p < r`, `r^2 ∣ p^3 - p^2 - 12`, `p > 10^4` | `r3s_bound` | proved |
-| no solution with `n ≤ 10^4` (any shape) | `Cert.no_jumps_p2q_le_10000` | proved |
+| no solution with `n ≤ 10^4` (any shape; only `p ≤ 7` when `q ≥ 3p²`) | `Cert.no_jumps_p2q_le_10000` | proved |
 
 Beyond the locked Theorem L (kernel-checked, standard axioms; their own locked statement file is **pending**,
 see `paper/CHANGES-v1.4.md`):
@@ -51,6 +53,31 @@ Certificate of record: the GitHub Actions artifact `lean-certificate-<commit sha
 + sha256, toolchain, Mathlib rev, elan/lake versions, full build log, full `#print axioms` output).
 Local logs ([`local-dev-logs/`](local-dev-logs/), historical [`certificates/`](certificates/)) are not certificates.
 
+## v1.5 additions (proved in source; NOT kernel-certified until the official CI run on the PR commit is green)
+
+"Constraint" = proved necessary condition; "empty" = proved exclusion; "open" = named hypothesis.
+
+| Item | Lean declaration | File | Status |
+|---|---|---|---|
+| Theorem E, single repeated prime: `N ≠ r^a V`, `a ≥ 2`, `V` squarefree, `gcd(r,V)=1`, `ω(V) ∈ {1,2}` | `theorem_E_single_rep`, `theorem_E_single_rep'` | `P2qJumps/TheoremE.lean` | proved (from certified `theoremE_i`, `N_ne_ras`, `N_ne_r2st`, `r3st_empty`) |
+| `r^4 ∣ N` impossible; `r^3 ∣ N ⇒ r^2 ∣ L(p)` | `a_ge_four_impossible`, `cubic_lock_of_r3_dvd` | `P2qJumps/TheoremE.lean` | proved (wrappers of `theoremE_i`, `theoremE_v`) |
+| Two repeated primes: exponents both 2, `r₁r₂ ∣ L(p)`, `q > 5p² − 4p − 3`, excess bounds | `theorem_E_double_rep`, `double_rep_excess_bound` | `P2qJumps/TheoremE.lean` | proved (constraints only, **not** emptiness) |
+| Two-repeated branch emptiness (`r²s²t`, `r²s²tu`) | `TheoremETwoRep` (= `R2S2TEmpty ∧ R2S2TUEmpty`) | `P2qJumps/TheoremE.lean` | **open hypothesis**; `H2_of_theoremETwoRep` is conditional |
+| `N = r²s²t` ⇒ cubic in `S = r+s` vanishes (`C₃ = 2Rp²`, `C₂ = R²p² − R²p + p⁴ − p³ − 12p`, `R = rs`). C₃ and C₂ agree with the coefficients Ben gave on 30 Nov 2026 (relayed text, quoted: "the exact cubic expansion in S for the r2s2t determinant (coefficients C3=2Rp², C2=R²p²-R²p+p⁴-p³-12p, etc.)"). C₁ and C₀ are derived here from `r2s2tEliminant` and have not yet been compared with the author's text; not a full match. His text does not define R; `R = r₁r₂` is our reading. | `r2s2t_det_vanishes`, `r2s2tEliminant` | `P2qJumps/R2S2TElim.lean` | proved (necessary condition; does not by itself exclude the shape) |
+| `N = r²s²t` ⇒ `rs ∣ L(p)`; `p ≡ q ≡ 3 (mod 4)` | `r2s2t_cubic_lock`, `r2s2t_two_adic_lock` | `P2qJumps/R2S2TElim.lean` | proved |
+| Squarefree `N` with `ω(N) ≥ 4` is empty | `omega4_sqfree_empty` | `P2qJumps/Omega4Asymptotic.lean` | proved (this is `H1_holds`) |
+| Author's polynomial route `(p−1)² < 3kp` (k-independent `Q₂` bound, then the contradiction) | — (`omega4_sqfree_poly_contradiction` not defined) | — | **not formalized** beyond the two pairing helpers above; `SqfreeSymmPolyBounds` only states the inequality, true vacuously |
+| `N = r²s²t`: cubic splits as `R·(reduced cubic) + p L(p)(S²+S+1)`; with `L(p) = R K`, reduced cubic `+ p K (S²+S+1) = 0` | `r2s2tEliminant_split`, `r2s2t_reduced_cubic` | `P2qJumps/R2S2TElim.lean` | proved (necessary condition) |
+| Finset pairing helpers: `E₁² − 2E₂ = Q₂`, and `E₂ ≤ E₁²` for `f ≥ 0` (incl. `f = 1/r`) | `symE1_sq_sub_two_symE2`, `symE2_le_symE1_sq`, `sqfree_symm_pairing` | `P2qJumps/Omega4Asymptotic.lean` | proved |
+| `N = r³V`: `r`-cancellation `r²(r−1)φ(V) = φ(n)+12`, `(r³+r²+r+1)σ(V) = σ(n)+12`; `r² ∣ L(p)` | `r3V_core_equations`, `r3V_cubic_lock` | `P2qJumps/Omega4Asymptotic.lean` | proved |
+| `N = r³V`, `ω(V) ≥ 3` (square-free core) | `R3VSqfreeCoreEmpty` | `P2qJumps/Omega4Asymptotic.lean` | **open hypothesis**; `r3V_empty_of_core` (all `ω(V) ≥ 1`) is conditional on it. Shape is *reduced to the square-free core analysis*, not closed |
+| narrow Hensel strip: integers `10⁶ < r`, `p < r`, `(r−p)² < 15p` ⇒ `r² ∤ p³ − p² − 12` | `HenselRunge.narrow_hensel_strip_empty` | `P2qJumps/HenselStripRunge.lean` | proved (Runge squeeze; strip hypothesis assumed) |
+| `R3VHenselStripWide → R3VHenselStrip → R3VSqfreeCoreEmpty` | `r3VHenselStrip_of_wide`, `r3VSqfreeCoreEmpty_of_wide` | `P2qJumps/Omega4Asymptotic.lean` | proved; `R3VHenselStripWide` (`15p ≤ (r−p)²`) is an **open hypothesis** |
+| `N = r³V`, `ω(V) ≥ 3`, finite range `p ≤ 10⁴` or `r ≤ 10⁶` | `r3V_finite_range_empty`, `r3V_core_strip_bound` | `P2qJumps/Omega4Asymptotic.lean` | proved (certificates `Cert.strip_le_10000`, `hensel_r_le_1e6`); remainder `R3VHenselStrip` (`r > 10⁶`, `p > 10⁴`) is an **open hypothesis** |
+| p-adic ideal `p^s ℤ_(p)` in `ℚ`: closure under `0, −, +, −, ·`; `InPadicIdeal p k n ↔ p^k ∣ n` | `InPadicIdeal.*` | `P2qJumps/InPadicIdeal.lean` | proved (author's source of 2026-11-30, 5:34 PM CT; one proof line adjusted to the pinned Mathlib, statements unchanged) |
+
+All new declarations print axioms `[propext, Classical.choice, Quot.sound]` in a local build (no `sorry`, no `native_decide`, no new axioms).
+
 ## External computations (NOT kernel-checked; not used by any Lean theorem)
 
 - `scripts/r2/r2_rbound.py 1000000`: no prime `5 ≤ r ≤ 10^6` has a prime `5 ≤ p < r` with `r^2 ∣ L(p)` (SymPy); now kernel-checked as `P2qJumps.hensel_r_le_1e6` (certify artifact `lean-certificate-0b82cdddcfb5ee8edf517b3634ad74d68bf75979` on main).
@@ -68,6 +95,18 @@ Local logs ([`local-dev-logs/`](local-dev-logs/), historical [`certificates/`](c
   powerful `N` (paper Theorem B) and the exponent bounds of Theorem E are not yet in Lean.
 - Uniform analytic bounds: David's theorem across all twist fibres of `y^2 = x^3 - x^2 - 12`
   (LMFDB 3936.b1, **rank 1**, trivial torsion) and effective genus-one bounds.
+
+## Residual status (1 Dec 2026, America/Chicago)
+
+This note records the status of the Regime 2 narrow Hensel-strip formalization. It does not close Regime 2 or the residual.
+
+The Lean theorems are `P2qJumps.HenselRunge.narrow_hensel_strip_empty` and `narrow_hensel_strip_empty_nat` in [`P2qJumps/HenselStripRunge.lean`](P2qJumps/HenselStripRunge.lean). There is no declaration named `regime2_narrow_hensel_strip_empty`; that informal name refers to those theorems.
+
+Both theorems **assume** the strip bound `(r - p)^2 < 15 p` as the hypothesis `hstrip`. The bound is not derived from the jump equations (those force `r^2 ∣ L(p)` and `r > p`, but not the strip). The complementary wide strip `(r - p)^2 ≥ 15 p` (`R3VHenselStripWide`) is an open hypothesis. Because of that, Regime 2 and the full residual stay open.
+
+The following Python/PARI sweeps are evidence only and are not used by any Lean theorem: the Runge squeeze cutoff `d ≤ 4492`; a brute-force search over primes `p ≤ 2·10^6`; and the author's sweeps for `p = 7` with `k = 6`, `k = 7` and `k = 8` (zero hits reported).
+
+**Residual ledger (1 Dec 2026):** (7, 6), (7, 7) and (7, 8) are computational only; (7, 9) and (71, 7) are open; the residual remains open.
 
 ## Build
 

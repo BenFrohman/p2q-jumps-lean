@@ -14,6 +14,9 @@ import P2qJumps.Q_neg_positivity
 import P2qJumps.Semantics
 import P2qJumps.Semantics2
 import P2qJumps.SemanticsH2K
+import Curve3936b1.ArithmeticCore
+import Curve3936b1.FiniteExclusion
+import P2qJumps.Curve3936Torsion
 
 /-!
 # AxiomAudit
@@ -499,3 +502,9 @@ Machine-checked Lean 4 module.
 #print axioms P2qJumps.SemanticsH2K.formal_claim_h2k_holds
 #print axioms P2qJumps.SemanticsH2K.intended_correspondence_h2k
 #print axioms P2qJumps.SemanticsH2K.theorem_h2k
+-- Curve 3936.b1: the five theorems that were `sorry` on b3801c7 (PR #33).
+#print axioms Curve3936b1.no_integral_point_of_y_sq_dvd_disc
+#print axioms Curve3936b1.rat_den_square_cube
+#print axioms Curve3936b1.cubic_no_rat_root
+#print axioms P2qJumps.Curve3936Torsion.cubic_no_rat_root
+#print axioms P2qJumps.Curve3936Torsion.mulHeight_two_nsmul_ge

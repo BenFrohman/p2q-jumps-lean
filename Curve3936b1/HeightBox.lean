@@ -10,12 +10,13 @@ import Mathlib.Tactic.NormNum
 /-!
 # Multiplicative height box check
 
-Proves by decide that for all 1 ≤ d ≤ 14 and all a with d² < a ≤ 204,
-the integer a³ - a² d² - 12 d⁶ is never a square.
+The original intended claim was that for all 1 ≤ d ≤ 14 and all a with d² < a ≤ 204,
+the integer a³ - a² d² - 12 d⁶ is never a square. That claim is FALSE: (d, a) = (1, 4) gives
+4³ - 4²·1 - 12 = 36 = 6². So `heightBoxCheck = true` is not provable, and `decide` on it fails.
 
-This is the finite check corresponding to the claimed height bound
-max(|x.num|, x.den) ≤ 204. The argument that every torsion point
-satisfies this bound is not included.
+This file therefore proves the true statement `heightBoxCheck = false`, together with the explicit
+counterexample. The claimed height bound max(|x.num|, x.den) ≤ 204 is NOT established by this
+finite check, and the argument that every torsion point satisfies it is not included.
 -/
 
 namespace Curve3936b1.HeightBox
@@ -34,7 +35,12 @@ def heightBoxCheck : Bool :=
         let s : ℤ := Int.sqrt rhs
         decide (s * s ≠ rhs)
 
-theorem heightBoxCheck_true : heightBoxCheck = true := by
-  decide
+/-- The explicit counterexample to the original claim: (d, a) = (1, 4) gives 36 = 6². -/
+theorem heightBox_counterexample : (4 : ℤ) ^ 3 - 4 ^ 2 * (1 * 1) - 12 * ((1 * 1) * (1 * 1) * (1 * 1)) = 6 * 6 := by
+  norm_num
+
+/-- The finite check fails (the original claim `heightBoxCheck = true` is false). -/
+theorem heightBoxCheck_false : heightBoxCheck = false := by
+  decide +kernel
 
 end Curve3936b1.HeightBox

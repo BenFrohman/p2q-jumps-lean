@@ -15,10 +15,10 @@ Kernel-checked (lake build, axioms propext / Classical.choice / Quot.sound only)
 
 ## Not proved: the height box statement is false
 
-`Curve3936b1/HeightBox.lean` states `heightBoxCheck = true`, i.e. that a³ - a²d² - 12d⁶ is never a
+`Curve3936b1/HeightBox.lean` originally stated `heightBoxCheck = true`, i.e. that a³ - a²d² - 12d⁶ is never a
 square for 1 ≤ d ≤ 14 and d² < a ≤ 204. This is false: (d, a) = (1, 4) gives 36 = 6² (the integral
 point (4, 6)), and (3, 37) gives 29584 = 172² (the point x = 37/9 = x(2·(4,6))). Further cases:
-(2,16), (3,36), (4,64), (5,100), (6,144), (6,148), (7,196). The theorem does not build and is not
+(2,16), (3,36), (4,64), (5,100), (6,144), (6,148), (7,196). That statement is replaced by the true `heightBoxCheck_false` plus an explicit counterexample; it is not
 claimed.
 
 ## Open

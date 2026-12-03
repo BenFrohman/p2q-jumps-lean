@@ -1,0 +1,52 @@
+{
+  "schema": "p2q-jumps-lean/truth-gate-lock/v1",
+  "semantics": "P2qJumps/SemanticsH2K.lean",
+  "paperClaim": {
+    "name": "P2qJumps.SemanticsH2K.paper_claim_h2k",
+    "sourceSha256": "e945e76fb3bff0190ed503d9c15091e0de97570cd087cf3fc33fe1b27ef9668b",
+    "provenance": {
+      "paper": "paper/zenodo-1.6.0-p2q-jumps-v1.5.tex",
+      "sha256": "40212ad85195bbef6e931f07816f76ae3bbd6b90c5e09cf267fda473b5a7c9a6",
+      "section": "prop:implies-corrected (H2), prop:C (Proposition C), Status item 'Four or more distinct prime factors'",
+      "quote": [
+        "For \\(N>1\\) let \\(R(N)\\) be the set of primes \\(r\\) with \\(r^2\\mid N\\) (\\texttt{repPrimes}) and \\(j(N)\\) the number of primes of exponent exactly~\\(1\\) (\\texttt{simpleCount}).",
+        "Conjecture~\\ref{conj:vanish} holds if and only if H1, H2 and H3 all hold, where these quantify over distinct primes \\(p,q\\) with both jumps~\\eqref{eq:jumps}:",
+        "\\item[\\textbf{H2.}] There is no solution with \\(R\\neq\\emptyset\\), \\(j\\in\\{1,2\\}\\), and \\(N\\) not of the form \\(r^as\\) (\\(a\\ge 2\\)). By Proposition~\\ref{prop:C}, the case \\(p<10^6\\) is empty \\DATAHTWO.",
+        "Fix a prime \\(p\\ge 5\\). Under~\\eqref{eq:jumps} with \\(R\\neq\\emptyset\\) and \\(j\\in\\{1,2\\}\\), every candidate arises from a divisor \\(K\\mid L(p)\\) with \\(K>1\\) and \\(\\gcd(K,6p)=1\\).",
+        "An independently reproduced exact enumeration finds no solution for any prime \\(5\\le p<10^6\\). \\DATAHTWO",
+        "so by Theorem~\\ref{thm:A-omega4} there is no solution with \\(\\omega(N)\\ge 4\\) and \\(q\\le 10^6\\) \\DATAOMEGAFOUR;",
+        "for \\(n=p^2q\\) with distinct primes \\(p,q\\)."
+      ]
+    }
+  },
+  "formalClaim": {
+    "name": "P2qJumps.SemanticsH2K.formal_claim_h2k",
+    "sourceSha256": "f2d89d2c2937a7dd9ed6255cdc2ae6df984ccf61fbdff0621dccdb22d09a2d6c",
+    "proofs": [
+      "P2qJumps.h2_p_lt_1e6",
+      "P2qJumps.propC_p_lt_1e6",
+      "P2qJumps.omega4_q_le_1e6"
+    ]
+  },
+  "correspondence": {
+    "name": "P2qJumps.SemanticsH2K.intended_correspondence_h2k",
+    "direction": "iff",
+    "sourceSha256": "05ff7c2a92baeec2e6601cd97bb6f5ba7045c8be5594aec7e6eb8afb19ec3ffd"
+  },
+  "publicTheorem": {
+    "name": "P2qJumps.SemanticsH2K.theorem_h2k",
+    "sourceSha256": "d19de46a414a2f7892dad2e6a8e99e6f21db3b5e234ec9249ecc62c3fbd5804c"
+  },
+  "axiomsAllowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "toolchain": "leanprover/lean4:v4.26.0",
+  "leanSourcesCommit": "8145b62aeb5c1d2140c613a173bff5017bebd30b",
+  "approval": {
+    "approvedBy": "Benjamin Stanley Frohman (chat 2026-12-02 03:12 CT: 'If it's correct then approve it')",
+    "approvedAt": "2026-12-02",
+    "note": "paper_claim_h2k transcribes, from paper/p2q-jumps-v1.5.tex: H2 restricted to p < 10^6 (prop:implies-corrected), the enumeration conclusion of Proposition C for primes 5 <= p < 10^6 (prop:C), and 'no solution with omega(N) >= 4 and q <= 10^6'. H2 for p >= 10^6, H3 for p = 3 mod 4, omega(N) >= 4 for q > 10^6, R2, R3 and Conjecture 3 remain open."
+  }
+}

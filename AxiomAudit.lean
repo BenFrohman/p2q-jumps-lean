@@ -13,6 +13,7 @@ import P2qJumps.ClosedShapes
 import P2qJumps.Q_neg_positivity
 import P2qJumps.Semantics
 import P2qJumps.Semantics2
+import P2qJumps.SemanticsH2K
 
 /-!
 # AxiomAudit
@@ -495,3 +496,6 @@ Machine-checked Lean 4 module.
 #print axioms P2qJumps.InPadicIdeal.sub
 #print axioms P2qJumps.InPadicIdeal.mul
 #print axioms P2qJumps.InPadicIdeal.int_iff_pow_dvd
+#print axioms P2qJumps.SemanticsH2K.formal_claim_h2k_holds
+#print axioms P2qJumps.SemanticsH2K.intended_correspondence_h2k
+#print axioms P2qJumps.SemanticsH2K.theorem_h2k

@@ -297,6 +297,15 @@ Machine-checked Lean 4 module.
 #print axioms P2qJumps.Omega4Q.chkQ_all
 #print axioms P2qJumps.omega4_q_le_1e6
 
+-- H2 for p < 10^6 (kernel certificates, P2qJumps/H2K)
+#print axioms P2qJumps.H2K.run_sound
+#print axioms P2qJumps.H2K.ref_sound_j1
+#print axioms P2qJumps.H2K.ref_sound_j2
+#print axioms P2qJumps.H2K.scan_sound
+#print axioms P2qJumps.H2K.good_upto
+#print axioms P2qJumps.h2_p_lt_1e6
+#print axioms P2qJumps.propC_p_lt_1e6
+
 -- Conjecture 3 ↔ (H2 for p ≥ 10^6) ∧ (H3 for p ≡ 3 mod 4) (P2qJumps/Conjecture3Tail)
 #print axioms P2qJumps.conjecture3_iff_tail
 
@@ -404,6 +413,14 @@ Machine-checked Lean 4 module.
 #print axioms P2qJumps.Curve3936.sq_dvd_delta_iff
 #print axioms P2qJumps.Curve3936.no_point_delta_table
 #print axioms P2qJumps.Curve3936.no_point_y_zero_or_sq_dvd_delta
+#print axioms P2qJumps.Curve3936.doubling_numerator
+#print axioms P2qJumps.Curve3936.dvd_1968_mem
+#print axioms P2qJumps.Curve3936.divisor_table_1968
+#print axioms P2qJumps.Curve3936.integral_point_y_dvd_1968
+#print axioms P2qJumps.Curve3936.doubling_4_6_not_integral
+#print axioms P2qJumps.Curve3936.no_point_integral_doubling
+#print axioms P2qJumps.Curve3936.dup_bezout_n
+#print axioms P2qJumps.Curve3936.dup_bezout_m
 
 -- v1.5: Theorem E file, r^2 s^2 t elimination, squarefree omega >= 4, r^3 V reduction, p-adic ideal
 #print axioms P2qJumps.r2s2tEliminant

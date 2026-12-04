@@ -27,6 +27,13 @@ by the Nagell–Lutz step. Everything is checked by the Lean kernel (`ring`, `no
 * `deltaYSet`, `sq_dvd_delta_iff`: `y = 0 ∨ y^2 ∣ 62976 ↔ y ∈ {0, ±1, ±2, ±4, ±8, ±16}`.
 * `no_point_delta_table` (`decide +kernel`), `no_point_y_zero_or_sq_dvd_delta`: no integer point
   has `y = 0` or `y^2 ∣ 62976` (the full Nagell–Lutz set for `Δ = -62976`).
+* `doubling_numerator`: `(3x^2 - 2x)^2 - 4 f(x) (2x - 1) = x^4 + 96x - 48` (`ring`).
+* `dvd_1968_mem`, `divisor_table_1968` (`decide +kernel`), `integral_point_y_dvd_1968`: the only
+  integer points with `y ∣ 1968` are `(4, ±6)`.
+* `doubling_4_6_not_integral`, `no_point_integral_doubling`: no integer point `P` of `E` has
+  `x(2P)` an integer (via `y ∣ f'(x)`, `bezout_identity`, and the divisor check).
+* `dup_bezout_n`, `dup_bezout_m`: homogeneous Bezout identities for the duplication map,
+  `F₁ A + G₁ D = 15744 n^7` and `F₂ A + G₂ D = 82 m^7` (`ring`), for the height route.
 
 Not proved here: that a torsion point of `E(ℚ)` is integral and satisfies `y = 0 ∨ y^2 ∣ D`.
 -/
@@ -124,19 +131,11 @@ theorem sq_dvd_delta_iff (y : ℤ) : (y = 0 ∨ y ^ 2 ∣ 62976) ↔ y ∈ delta
     simp only [deltaYSet, Finset.mem_insert, Finset.mem_singleton] at h
     rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
 
-/-- Finite table: no `y ∈ deltaYSet` and `n < 8` give a point of `E`.
-The previous `decide +kernel` failed to synthesize `Decidable` for this
-quantifier combination; the proof is an explicit case split (11 values of
-`y` and 8 values of `n`), closed by `norm_num`. -/
+/-- Kernel table: no `y ∈ deltaYSet` and `n < 8` (with `n : ℕ` bound explicitly, so that the
+`Decidable` instance is found) give a point of `E`. -/
 theorem no_point_delta_table :
     ∀ y ∈ deltaYSet, ∀ n : ℕ, n < 8 → y ^ 2 ≠ (n : ℤ) ^ 3 - (n : ℤ) ^ 2 - 12 := by
-  intro y hy n hn
-  have hy' : y = 0 ∨ y = 1 ∨ y = -1 ∨ y = 2 ∨ y = -2 ∨ y = 4 ∨ y = -4 ∨
-      y = 8 ∨ y = -8 ∨ y = 16 ∨ y = -16 := by
-    simpa [deltaYSet, Finset.mem_insert, Finset.mem_singleton] using hy
-  have hn' : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 ∨ n = 6 ∨ n = 7 := by omega
-  rcases hy' with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-    rcases hn' with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
+  decide +kernel
 
 /-- No integer point of `E` has `y = 0` or `y^2 ∣ 62976` (the full Nagell–Lutz set for `Δ`). -/
 theorem no_point_y_zero_or_sq_dvd_delta (x y : ℤ) (h : y ^ 2 = x ^ 3 - x ^ 2 - 12) :
@@ -158,5 +157,96 @@ theorem no_point_y_zero_or_sq_dvd_delta (x y : ℤ) (h : y ^ 2 = x ^ 3 - x ^ 2 -
   obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le (show (0 : ℤ) ≤ x by omega)
   have hn : n < 8 := by omega
   exact no_point_delta_table y hmem n hn h
+
+/-! ### Doubling step: `P` and `2P` integral forces `y ∣ 1968`, and the finite divisor check -/
+
+/-- Doubling numerator: `(3x^2 - 2x)^2 - 4 f(x) (2x - 1) = x^4 + 96x - 48`. -/
+theorem doubling_numerator (x : ℤ) :
+    (3 * x ^ 2 - 2 * x) ^ 2 - 4 * (x ^ 3 - x ^ 2 - 12) * (2 * x - 1) = x ^ 4 + 96 * x - 48 := by
+  ring
+
+/-- The 20 positive divisors of `1968 = 2^4 * 3 * 41`. -/
+def divisors1968 : List ℕ :=
+  [1, 2, 3, 4, 6, 8, 12, 16, 24, 41, 48, 82, 123, 164, 246, 328, 492, 656, 984, 1968]
+
+/-- Kernel check: every `k < 1969` dividing `1968` is in `divisors1968`. -/
+theorem dvd_1968_mem : ∀ k : ℕ, k < 1969 → k ∣ 1968 → k ∈ divisors1968 := by
+  decide +kernel
+
+/-- Kernel table: for `k ∣ 1968` and `0 ≤ n < 158`, `k^2 = f(n)` only at `(n, k) = (4, 6)`. -/
+theorem divisor_table_1968 :
+    ∀ k ∈ divisors1968, ∀ n : ℕ, n < 158 →
+      (k : ℤ) ^ 2 = (n : ℤ) ^ 3 - (n : ℤ) ^ 2 - 12 → n = 4 ∧ k = 6 := by
+  decide +kernel
+
+/-- The only integer points of `E` with `y ∣ 1968` are `(4, ±6)`. -/
+theorem integral_point_y_dvd_1968 (x y : ℤ) (h : y ^ 2 = x ^ 3 - x ^ 2 - 12) (hd : y ∣ 1968) :
+    x = 4 ∧ (y = 6 ∨ y = -6) := by
+  have hk : y.natAbs ∣ 1968 := by
+    have := Int.natAbs_dvd_natAbs.mpr hd
+    simpa using this
+  have hkle : y.natAbs ≤ 1968 := Nat.le_of_dvd (by norm_num) hk
+  have hmem : y.natAbs ∈ divisors1968 := dvd_1968_mem y.natAbs (by omega) hk
+  have hsq : ((y.natAbs : ℤ)) ^ 2 = x ^ 3 - x ^ 2 - 12 := by
+    rw [Int.natAbs_sq]
+    exact h
+  have hk0 : (0 : ℤ) ≤ (y.natAbs : ℤ) := by positivity
+  have hk1 : (y.natAbs : ℤ) ≤ 1968 := by exact_mod_cast hkle
+  have hy2 : ((y.natAbs : ℤ)) ^ 2 ≤ 1968 ^ 2 := pow_le_pow_left₀ hk0 hk1 2
+  have hlo : 2 ≤ x := by
+    by_contra hx
+    push_neg at hx
+    nlinarith [sq_nonneg ((y.natAbs : ℤ)),
+      mul_nonneg (sq_nonneg x) (show (0 : ℤ) ≤ 1 - x by linarith)]
+  have hhi : x ≤ 157 := by
+    by_contra hx
+    push_neg at hx
+    nlinarith [mul_nonneg (sq_nonneg x) (show (0 : ℤ) ≤ x - 158 by linarith),
+      mul_nonneg (show (0 : ℤ) ≤ x - 158 by linarith) (show (0 : ℤ) ≤ x + 158 by linarith)]
+  obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le (show (0 : ℤ) ≤ x by omega)
+  obtain ⟨hn, hk6⟩ := divisor_table_1968 y.natAbs hmem n (by omega) hsq
+  subst hn
+  refine ⟨rfl, ?_⟩
+  omega
+
+/-- `2 * (4, ±6)` is not integral: `4 * 6^2 * (x₂ + 2*4 - 1) = (3*4^2 - 2*4)^2` has no integer
+solution (`x₂ = 37/9`). -/
+theorem doubling_4_6_not_integral (x₂ : ℤ) :
+    4 * 6 ^ 2 * (x₂ + 2 * 4 - 1) ≠ (3 * 4 ^ 2 - 2 * 4 : ℤ) ^ 2 := by
+  intro h
+  norm_num at h
+  omega
+
+/-- Doubling step of Nagell–Lutz for `E`: there is no integer point `(x, y)` of `E` whose double
+has integer `x`-coordinate `x₂`, where `x₂` is given by the duplication relation
+`4 y^2 (x₂ + 2x - 1) = (3x^2 - 2x)^2` (i.e. `x₂ = λ^2 + 1 - 2x`, `λ = f'(x) / (2y)`). -/
+theorem no_point_integral_doubling (x y x₂ : ℤ) (h : y ^ 2 = x ^ 3 - x ^ 2 - 12)
+    (hd : 4 * y ^ 2 * (x₂ + 2 * x - 1) = (3 * x ^ 2 - 2 * x) ^ 2) : False := by
+  have h2 : (2 * y) ^ 2 ∣ (3 * x ^ 2 - 2 * x) ^ 2 := ⟨x₂ + 2 * x - 1, by rw [← hd]; ring⟩
+  have h3 : 2 * y ∣ 3 * x ^ 2 - 2 * x := (Int.pow_dvd_pow_iff two_ne_zero).1 h2
+  have h4 : y ∣ 3 * x ^ 2 - 2 * x := dvd_trans (dvd_mul_left y 2) h3
+  obtain ⟨rfl, hy⟩ := integral_point_y_dvd_1968 x y h (dvd_1968_of_dvd_deriv x y h h4)
+  rcases hy with rfl | rfl
+  · exact doubling_4_6_not_integral x₂ (by rw [hd])
+  · exact doubling_4_6_not_integral x₂ (by rw [← show (-6 : ℤ) ^ 2 = 6 ^ 2 by norm_num, hd])
+
+/-! ### Homogeneous Bezout identities for the duplication map (height route; `ring` only) -/
+
+/-- With `A = m^4 + 96 m n^3 - 48 n^4` and `D = 4 n (m^3 - m^2 n - 12 n^3)`:
+`F₁ A + G₁ D = 15744 n^7`. -/
+theorem dup_bezout_n (m n : ℤ) :
+    (12 * m ^ 2 * n - 8 * m * n ^ 2 - 4 * n ^ 3) * (m ^ 4 + 96 * m * n ^ 3 - 48 * n ^ 4) +
+      (-3 * m ^ 3 - m ^ 2 * n - 324 * n ^ 3) * (4 * n * (m ^ 3 - m ^ 2 * n - 12 * n ^ 3)) =
+      15744 * n ^ 7 := by
+  ring
+
+/-- `F₂ A + G₂ D = 82 m^7`. -/
+theorem dup_bezout_m (m n : ℤ) :
+    (82 * m ^ 3 - 60 * m ^ 2 * n + 12 * m * n ^ 2 - 864 * n ^ 3) *
+        (m ^ 4 + 96 * m * n ^ 3 - 48 * n ^ 4) +
+      (15 * m ^ 3 + 12 * m ^ 2 * n - 1740 * m * n ^ 2 + 864 * n ^ 3) *
+        (4 * n * (m ^ 3 - m ^ 2 * n - 12 * n ^ 3)) =
+      82 * m ^ 7 := by
+  ring
 
 end P2qJumps.Curve3936

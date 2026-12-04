@@ -71,7 +71,7 @@ lemma omega_eq_card_primeFactors (N : ℕ) : ω N = N.primeFactors.card := by
 /-- **Paper claim H2K (approved 2026-12-02, `truth-gate-H2K.lock.json`).**
 
 Source: `paper/zenodo-1.6.0-p2q-jumps-v1.5.tex`
-(sha256 `1a287b69fc16cdfcd671619a0598134e82c8ffd4c7a10be19839c0d35423133a`).
+(sha256 `b8e4e7f502ea787cd5ee21697b62926ad887519ccc3d2974a774a15aefe18826`).
 Verbatim quotes (LaTeX source):
 
 Setting (Section "Lean-certified reductions (v1.4)"):

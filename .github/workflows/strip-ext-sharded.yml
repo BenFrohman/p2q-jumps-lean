@@ -25,54 +25,42 @@ jobs:
       fail-fast: false
       matrix:
         shard:
-          - P2qJumps/StripExt/Chunk00.lean
-          - P2qJumps/StripExt/Chunk01.lean
-          - P2qJumps/StripExt/Chunk02.lean
-          - P2qJumps/StripExt/Chunk03.lean
-          - P2qJumps/StripExt/Chunk04.lean
-          - P2qJumps/StripExt/Chunk05.lean
-          - P2qJumps/StripExt/Chunk06.lean
-          - P2qJumps/StripExt/Chunk07.lean
-          - P2qJumps/StripExt/Chunk08.lean
-          - P2qJumps/StripExt/Chunk09.lean
-          - P2qJumps/StripExt/Chunk10.lean
-          - P2qJumps/StripExt/Chunk11.lean
-          - P2qJumps/StripExt/Chunk12.lean
-          - P2qJumps/StripExt/Chunk13.lean
-          - P2qJumps/StripExt/Chunk14.lean
-          - P2qJumps/StripExt/Chunk15.lean
-          - P2qJumps/StripExt/Chunk16.lean
-          - P2qJumps/StripExt/Chunk17.lean
-          - P2qJumps/StripExt/Chunk18.lean
-          - P2qJumps/StripExt/Chunk19.lean
-          - P2qJumps/StripExt/Chunk20.lean
-          - P2qJumps/StripExt/Chunk21.lean
-          - P2qJumps/StripExt/Chunk22.lean
-          - P2qJumps/StripExt/Chunk23.lean
-          - P2qJumps/StripExt/Chunk24.lean
-          - P2qJumps/StripExt/Chunk25.lean
-          - P2qJumps/StripExt/Chunk26.lean
-          - P2qJumps/StripExt/Chunk27.lean
-          - P2qJumps/StripExt/Chunk28.lean
-          - P2qJumps/StripExt/Chunk29.lean
-          - P2qJumps/StripExt/Chunk30.lean
-          - P2qJumps/StripExt/Chunk31.lean
-          - P2qJumps/StripExt/Chunk32.lean
-          - P2qJumps/StripExt/Chunk33.lean
-          - P2qJumps/StripExt/Chunk34.lean
-          - P2qJumps/StripExt/Chunk35.lean
-          - P2qJumps/StripExt/Chunk36.lean
-          - P2qJumps/StripExt/Chunk37.lean
-          - P2qJumps/StripExt/Chunk38.lean
-          - P2qJumps/StripExt/Chunk39.lean
-          - P2qJumps/StripExt/Chunk40.lean
-          - P2qJumps/StripExt/Chunk41.lean
-          - P2qJumps/StripExt/Chunk42.lean
-          - P2qJumps/StripExt/Chunk43.lean
-          - P2qJumps/StripExt/Chunk44.lean
-          - P2qJumps/StripExt/Chunk45.lean
-          - P2qJumps/StripExt/Chunk46.lean
-          - P2qJumps/StripExt/Chunk47.lean
+          - "P2qJumps/StripExt/Chunk000.lean P2qJumps/StripExt/Chunk001.lean P2qJumps/StripExt/Chunk002.lean P2qJumps/StripExt/Chunk003.lean"
+          - "P2qJumps/StripExt/Chunk004.lean P2qJumps/StripExt/Chunk005.lean P2qJumps/StripExt/Chunk006.lean P2qJumps/StripExt/Chunk007.lean"
+          - "P2qJumps/StripExt/Chunk008.lean P2qJumps/StripExt/Chunk009.lean P2qJumps/StripExt/Chunk010.lean P2qJumps/StripExt/Chunk011.lean"
+          - "P2qJumps/StripExt/Chunk012.lean P2qJumps/StripExt/Chunk013.lean P2qJumps/StripExt/Chunk014.lean P2qJumps/StripExt/Chunk015.lean"
+          - "P2qJumps/StripExt/Chunk016.lean P2qJumps/StripExt/Chunk017.lean P2qJumps/StripExt/Chunk018.lean P2qJumps/StripExt/Chunk019.lean"
+          - "P2qJumps/StripExt/Chunk020.lean P2qJumps/StripExt/Chunk021.lean P2qJumps/StripExt/Chunk022.lean P2qJumps/StripExt/Chunk023.lean"
+          - "P2qJumps/StripExt/Chunk024.lean P2qJumps/StripExt/Chunk025.lean P2qJumps/StripExt/Chunk026.lean P2qJumps/StripExt/Chunk027.lean"
+          - "P2qJumps/StripExt/Chunk028.lean P2qJumps/StripExt/Chunk029.lean P2qJumps/StripExt/Chunk030.lean P2qJumps/StripExt/Chunk031.lean"
+          - "P2qJumps/StripExt/Chunk032.lean P2qJumps/StripExt/Chunk033.lean P2qJumps/StripExt/Chunk034.lean P2qJumps/StripExt/Chunk035.lean"
+          - "P2qJumps/StripExt/Chunk036.lean P2qJumps/StripExt/Chunk037.lean P2qJumps/StripExt/Chunk038.lean P2qJumps/StripExt/Chunk039.lean"
+          - "P2qJumps/StripExt/Chunk040.lean P2qJumps/StripExt/Chunk041.lean P2qJumps/StripExt/Chunk042.lean P2qJumps/StripExt/Chunk043.lean"
+          - "P2qJumps/StripExt/Chunk044.lean P2qJumps/StripExt/Chunk045.lean P2qJumps/StripExt/Chunk046.lean P2qJumps/StripExt/Chunk047.lean"
+          - "P2qJumps/StripExt/Chunk048.lean P2qJumps/StripExt/Chunk049.lean P2qJumps/StripExt/Chunk050.lean P2qJumps/StripExt/Chunk051.lean"
+          - "P2qJumps/StripExt/Chunk052.lean P2qJumps/StripExt/Chunk053.lean P2qJumps/StripExt/Chunk054.lean P2qJumps/StripExt/Chunk055.lean"
+          - "P2qJumps/StripExt/Chunk056.lean P2qJumps/StripExt/Chunk057.lean P2qJumps/StripExt/Chunk058.lean P2qJumps/StripExt/Chunk059.lean"
+          - "P2qJumps/StripExt/Chunk060.lean P2qJumps/StripExt/Chunk061.lean P2qJumps/StripExt/Chunk062.lean P2qJumps/StripExt/Chunk063.lean"
+          - "P2qJumps/StripExt/Chunk064.lean P2qJumps/StripExt/Chunk065.lean P2qJumps/StripExt/Chunk066.lean P2qJumps/StripExt/Chunk067.lean"
+          - "P2qJumps/StripExt/Chunk068.lean P2qJumps/StripExt/Chunk069.lean P2qJumps/StripExt/Chunk070.lean P2qJumps/StripExt/Chunk071.lean"
+          - "P2qJumps/StripExt/Chunk072.lean P2qJumps/StripExt/Chunk073.lean P2qJumps/StripExt/Chunk074.lean P2qJumps/StripExt/Chunk075.lean"
+          - "P2qJumps/StripExt/Chunk076.lean P2qJumps/StripExt/Chunk077.lean P2qJumps/StripExt/Chunk078.lean P2qJumps/StripExt/Chunk079.lean"
+          - "P2qJumps/StripExt/Chunk080.lean P2qJumps/StripExt/Chunk081.lean P2qJumps/StripExt/Chunk082.lean P2qJumps/StripExt/Chunk083.lean"
+          - "P2qJumps/StripExt/Chunk084.lean P2qJumps/StripExt/Chunk085.lean P2qJumps/StripExt/Chunk086.lean P2qJumps/StripExt/Chunk087.lean"
+          - "P2qJumps/StripExt/Chunk088.lean P2qJumps/StripExt/Chunk089.lean P2qJumps/StripExt/Chunk090.lean P2qJumps/StripExt/Chunk091.lean"
+          - "P2qJumps/StripExt/Chunk092.lean P2qJumps/StripExt/Chunk093.lean P2qJumps/StripExt/Chunk094.lean P2qJumps/StripExt/Chunk095.lean"
+          - "P2qJumps/StripExt/Chunk096.lean P2qJumps/StripExt/Chunk097.lean P2qJumps/StripExt/Chunk098.lean P2qJumps/StripExt/Chunk099.lean"
+          - "P2qJumps/StripExt/Chunk100.lean P2qJumps/StripExt/Chunk101.lean P2qJumps/StripExt/Chunk102.lean P2qJumps/StripExt/Chunk103.lean"
+          - "P2qJumps/StripExt/Chunk104.lean P2qJumps/StripExt/Chunk105.lean P2qJumps/StripExt/Chunk106.lean P2qJumps/StripExt/Chunk107.lean"
+          - "P2qJumps/StripExt/Chunk108.lean P2qJumps/StripExt/Chunk109.lean P2qJumps/StripExt/Chunk110.lean P2qJumps/StripExt/Chunk111.lean"
+          - "P2qJumps/StripExt/Chunk112.lean P2qJumps/StripExt/Chunk113.lean P2qJumps/StripExt/Chunk114.lean P2qJumps/StripExt/Chunk115.lean"
+          - "P2qJumps/StripExt/Chunk116.lean P2qJumps/StripExt/Chunk117.lean P2qJumps/StripExt/Chunk118.lean P2qJumps/StripExt/Chunk119.lean"
+          - "P2qJumps/StripExt/Chunk120.lean P2qJumps/StripExt/Chunk121.lean P2qJumps/StripExt/Chunk122.lean P2qJumps/StripExt/Chunk123.lean"
+          - "P2qJumps/StripExt/Chunk124.lean P2qJumps/StripExt/Chunk125.lean P2qJumps/StripExt/Chunk126.lean P2qJumps/StripExt/Chunk127.lean"
+          - "P2qJumps/StripExt/Chunk128.lean P2qJumps/StripExt/Chunk129.lean P2qJumps/StripExt/Chunk130.lean P2qJumps/StripExt/Chunk131.lean"
+          - "P2qJumps/StripExt/Chunk132.lean P2qJumps/StripExt/Chunk133.lean P2qJumps/StripExt/Chunk134.lean P2qJumps/StripExt/Chunk135.lean"
+          - "P2qJumps/StripExt/Chunk136.lean P2qJumps/StripExt/Chunk137.lean P2qJumps/StripExt/Chunk138.lean P2qJumps/StripExt/Chunk139.lean"
+          - "P2qJumps/StripExt/Chunk140.lean P2qJumps/StripExt/Chunk141.lean P2qJumps/StripExt/Chunk142.lean P2qJumps/StripExt/Chunk143.lean"
     steps:
       - uses: actions/checkout@v4
       - name: Install elan (toolchain from lean-toolchain)
@@ -90,19 +78,20 @@ jobs:
         run: |
           lake exe cache get
           lake build P2qJumps.Cert.Core
-      - name: Kernel-check ${{ matrix.shard }}
+      - name: Kernel-check the chunk files of this shard
         run: |
           set -eo pipefail
           mkdir -p ci-out .lake/build/lib/lean/P2qJumps/StripExt
-          f="${{ matrix.shard }}"
-          m=$(basename "$f" .lean)
           sha256sum .lake/build/lib/lean/P2qJumps/Cert/Core.olean | tee ci-out/core-olean.sha256
-          sha256sum "$f" | tee ci-out/shard.sha256
-          start=$(date +%s)
-          lake env /usr/bin/time -v lean -o ".lake/build/lib/lean/P2qJumps/StripExt/$m.olean" "$f" 2>&1 | tee ci-out/shard.log
-          echo "elapsed seconds: $(( $(date +%s) - start ))" | tee -a ci-out/shard.log
-          if grep -q "error" ci-out/shard.log; then exit 1; fi
-          cp ".lake/build/lib/lean/P2qJumps/StripExt/$m.olean" ci-out/
+          for f in ${{ matrix.shard }}; do
+            m=$(basename "$f" .lean)
+            sha256sum "$f" | tee -a ci-out/shard.sha256
+            start=$(date +%s)
+            lake env /usr/bin/time -v lean -o ".lake/build/lib/lean/P2qJumps/StripExt/$m.olean" "$f" 2>&1 | tee "ci-out/$m.log"
+            echo "elapsed seconds: $(( $(date +%s) - start ))" | tee -a "ci-out/$m.log"
+            if grep -q "error" "ci-out/$m.log"; then exit 1; fi
+            cp ".lake/build/lib/lean/P2qJumps/StripExt/$m.olean" ci-out/
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -141,7 +130,7 @@ jobs:
             test "$(cut -d' ' -f1 "$s")" = "$core" || { echo "FAIL: Core.olean differs in $s"; exit 1; }
           done
           n=$(ls shard-artifacts/*/Chunk*.olean | wc -l)
-          test "$n" = "48" || { echo "FAIL: expected 48 shard oleans, got $n"; exit 1; }
+          test "$n" = "144" || { echo "FAIL: expected 144 shard oleans, got $n"; exit 1; }
           mkdir -p $LIB/P2qJumps/StripExt
           cp -f shard-artifacts/*/Chunk*.olean $LIB/P2qJumps/StripExt/
           lake env lean P2qJumps/StripExt/Main.lean 2>&1 | tee ci-out/main.log

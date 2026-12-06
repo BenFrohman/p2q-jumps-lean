@@ -40,8 +40,7 @@ theorem blockProd_eq (b : ℕ) : ∀ j : ℕ, blockProd b j = Nat.factorial (b *
   | j + 1 => by
     simp only [blockProd]
     rw [blockProd_eq b j, fact_mul_ascProd]
-    congr 1
-    ring
+    exact congrArg Nat.factorial (by ring)
 
 end P2qJumps.Cert
 

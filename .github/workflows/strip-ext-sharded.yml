@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0.
-# Sharded kernel check of the strip extension 10000 <= p <= 20000 (standard GitHub runners).
+# Sharded kernel check of the strip extension 10000 <= p <= 100000 (standard GitHub runners).
 # Each shard compiles one chunk (`decide +kernel`) against the lake-built P2qJumps.Cert.Core;
 # the assembly job imports the shard oleans and compiles P2qJumps/StripExt/Main.lean.
 name: Strip extension sharded kernel check
@@ -41,6 +41,38 @@ jobs:
           - P2qJumps/StripExt/Chunk13.lean
           - P2qJumps/StripExt/Chunk14.lean
           - P2qJumps/StripExt/Chunk15.lean
+          - P2qJumps/StripExt/Chunk16.lean
+          - P2qJumps/StripExt/Chunk17.lean
+          - P2qJumps/StripExt/Chunk18.lean
+          - P2qJumps/StripExt/Chunk19.lean
+          - P2qJumps/StripExt/Chunk20.lean
+          - P2qJumps/StripExt/Chunk21.lean
+          - P2qJumps/StripExt/Chunk22.lean
+          - P2qJumps/StripExt/Chunk23.lean
+          - P2qJumps/StripExt/Chunk24.lean
+          - P2qJumps/StripExt/Chunk25.lean
+          - P2qJumps/StripExt/Chunk26.lean
+          - P2qJumps/StripExt/Chunk27.lean
+          - P2qJumps/StripExt/Chunk28.lean
+          - P2qJumps/StripExt/Chunk29.lean
+          - P2qJumps/StripExt/Chunk30.lean
+          - P2qJumps/StripExt/Chunk31.lean
+          - P2qJumps/StripExt/Chunk32.lean
+          - P2qJumps/StripExt/Chunk33.lean
+          - P2qJumps/StripExt/Chunk34.lean
+          - P2qJumps/StripExt/Chunk35.lean
+          - P2qJumps/StripExt/Chunk36.lean
+          - P2qJumps/StripExt/Chunk37.lean
+          - P2qJumps/StripExt/Chunk38.lean
+          - P2qJumps/StripExt/Chunk39.lean
+          - P2qJumps/StripExt/Chunk40.lean
+          - P2qJumps/StripExt/Chunk41.lean
+          - P2qJumps/StripExt/Chunk42.lean
+          - P2qJumps/StripExt/Chunk43.lean
+          - P2qJumps/StripExt/Chunk44.lean
+          - P2qJumps/StripExt/Chunk45.lean
+          - P2qJumps/StripExt/Chunk46.lean
+          - P2qJumps/StripExt/Chunk47.lean
     steps:
       - uses: actions/checkout@v4
       - name: Install elan (toolchain from lean-toolchain)
@@ -109,7 +141,7 @@ jobs:
             test "$(cut -d' ' -f1 "$s")" = "$core" || { echo "FAIL: Core.olean differs in $s"; exit 1; }
           done
           n=$(ls shard-artifacts/*/Chunk*.olean | wc -l)
-          test "$n" = "16" || { echo "FAIL: expected 16 shard oleans, got $n"; exit 1; }
+          test "$n" = "48" || { echo "FAIL: expected 48 shard oleans, got $n"; exit 1; }
           mkdir -p $LIB/P2qJumps/StripExt
           cp -f shard-artifacts/*/Chunk*.olean $LIB/P2qJumps/StripExt/
           lake env lean P2qJumps/StripExt/Main.lean 2>&1 | tee ci-out/main.log
@@ -119,11 +151,12 @@ jobs:
           import re
           t = open("ci-out/main.log").read()
           assert "error" not in t, t
-          m = re.search(r"'P2qJumps\.Cert\.strip_10000_20000' depends on axioms: \[([^\]]*)\]", t)
-          assert m, t
-          used = {a.strip() for a in m.group(1).split(",") if a.strip()}
-          assert used <= {"propext", "Classical.choice", "Quot.sound"}, used
-          print("OK strip_10000_20000 axioms:", sorted(used))
+          for thm in ["strip_10000_20000", "strip_20000_100000"]:
+              m = re.search(r"'P2qJumps\.Cert\." + thm + r"' depends on axioms: \[([^\]]*)\]", t)
+              assert m, (thm, t)
+              used = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              assert used <= {"propext", "Classical.choice", "Quot.sound"}, used
+              print("OK", thm, "axioms:", sorted(used))
           PY
       - uses: actions/upload-artifact@v4
         if: always()

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0.
-"""Deterministic generator for the sharded strip extension 10000 <= p <= 20000.
+"""Deterministic generator for the sharded strip extension 10000 <= p <= 100000.
 
 Each chunk only states `gstripLoop len a (a!) = true` and proves it by `decide +kernel`
 (the checker and its soundness theorem are `P2qJumps.Cert.gstripLoop` / `gstripLoop_sound`).
@@ -10,15 +10,20 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HDR = open(os.path.join(ROOT, "P2qJumps/Cert/Strip.lean"), encoding="utf-8").read().split("\n")[:5]
 HDR = "\n".join(HDR) + "\n"
-START, STOP, LEN = 10000, 20000, 625
+SEGMENTS = [(10000, 20000, 625), (20000, 100000, 2500)]
+segs = []
 chunks = []
-a = START
 k = 0
-while a < STOP:
-    ln = LEN if a + LEN < STOP else STOP + 1 - a
-    chunks.append((k, a, ln))
-    a += ln
-    k += 1
+for START, STOP, LEN in SEGMENTS:
+    seg = []
+    a = START
+    while a < STOP:
+        ln = LEN if a + LEN < STOP else STOP + 1 - a
+        seg.append((k, a, ln))
+        chunks.append((k, a, ln))
+        a += ln
+        k += 1
+    segs.append((START, STOP, seg))
 out = os.path.join(ROOT, "P2qJumps/StripExt")
 os.makedirs(out, exist_ok=True)
 for k, a, ln in chunks:
@@ -39,38 +44,40 @@ theorem cert_strip_ext_{k:02d} : gstripLoop {ln} {a} (Nat.factorial {a}) = true 
 
 end P2qJumps.Cert
 """)
-cases = []
-for k, a, ln in chunks:
-    last = (k == len(chunks) - 1)
-    body = f"gstripLoop_sound {ln} {a} cert_strip_ext_{k:02d} p hp hp5 (by omega) (by omega)"
-    if last:
-        cases.append(f"  exact {body}")
-    else:
-        cases.append(f"  by_cases h{k:02d} : p < {a + ln}\n  · exact {body}")
+def theorem(START, STOP, seg):
+    cases = []
+    for i, (k, a, ln) in enumerate(seg):
+        body = f"gstripLoop_sound {ln} {a} cert_strip_ext_{k:02d} p hp hp5 (by omega) (by omega)"
+        if i == len(seg) - 1:
+            cases.append(f"  exact {body}")
+        else:
+            cases.append(f"  by_cases h{k:02d} : p < {a + ln}\n  · exact {body}")
+    return f"""/-- **Strip, `{START} ≤ p ≤ {STOP}`.** No prime `r > p` has `r^2 ∣ L(p)`. -/
+theorem strip_{START}_{STOP} {{p : ℕ}} (hp : p.Prime) (hp5 : 5 ≤ p) (hlo : {START} ≤ p)
+    (hle : p ≤ {STOP}) : ∀ r : ℕ, r.Prime → p < r → ¬ ((r : ℤ) ^ 2 ∣ Lpoly p) := by
+""" + "\n".join(cases) + "\n"
 imports = "\n".join(f"import P2qJumps.StripExt.Chunk{k:02d}" for k, _, _ in chunks)
+thms = "\n".join(theorem(*sg) for sg in segs)
+prints = "\n".join(f"#print axioms P2qJumps.Cert.strip_{a}_{b}" for a, b, _ in segs)
 with open(os.path.join(out, "Main.lean"), "w", encoding="utf-8") as f:
     f.write(HDR + f"""
 {imports}
 
 /-!
-# Strip extension: primes `10000 ≤ p ≤ 20000`
+# Strip extension: primes `10000 ≤ p ≤ 100000`
 
-For every prime `10000 ≤ p ≤ 20000`, no prime `r > p` has `r^2 ∣ L(p) = p^3 - p^2 - 12`.
+For every prime `10000 ≤ p ≤ 100000`, no prime `r > p` has `r^2 ∣ L(p) = p^3 - p^2 - 12`.
 Together with `P2qJumps.Cert.strip_le_10000` this gives the strip (and hence wide R2) for all
-primes `5 ≤ p ≤ 20000`. Assembled from the sharded chunks by
-`.github/workflows/strip-ext-sharded.yml`. It does not close wide R2 for `p > 20000`.
+primes `5 ≤ p ≤ 100000`. Assembled from the sharded chunks by
+`.github/workflows/strip-ext-sharded.yml`. It does not close wide R2 for `p > 100000`.
 -/
 
 namespace P2qJumps.Cert
 
-/-- **Strip, `10000 ≤ p ≤ 20000`.** -/
-theorem strip_10000_20000 {{p : ℕ}} (hp : p.Prime) (hp5 : 5 ≤ p) (hlo : 10000 ≤ p)
-    (hle : p ≤ 20000) : ∀ r : ℕ, r.Prime → p < r → ¬ ((r : ℤ) ^ 2 ∣ Lpoly p) := by
-{chr(10).join(cases)}
-
+{thms}
 end P2qJumps.Cert
 
-#print axioms P2qJumps.Cert.strip_10000_20000
+{prints}
 """)
 with open(os.path.join(out, "shards.txt"), "w", encoding="utf-8") as f:
     for k, _, _ in chunks:

@@ -83,6 +83,9 @@ jobs:
           set -eo pipefail
           mkdir -p ci-out .lake/build/lib/lean/P2qJumps/StripExt
           sha256sum .lake/build/lib/lean/P2qJumps/Cert/Core.olean | tee ci-out/core-olean.sha256
+          lake env lean -o .lake/build/lib/lean/P2qJumps/StripExt/Fact.olean P2qJumps/StripExt/Fact.lean 2>&1 | tee ci-out/fact.log
+          if grep -q "error" ci-out/fact.log; then exit 1; fi
+          sha256sum .lake/build/lib/lean/P2qJumps/StripExt/Fact.olean | tee ci-out/fact-olean.sha256
           for f in ${{ matrix.shard }}; do
             m=$(basename "$f" .lean)
             sha256sum "$f" | tee -a ci-out/shard.sha256
@@ -132,6 +135,11 @@ jobs:
           n=$(ls shard-artifacts/*/Chunk*.olean | wc -l)
           test "$n" = "144" || { echo "FAIL: expected 144 shard oleans, got $n"; exit 1; }
           mkdir -p $LIB/P2qJumps/StripExt
+          lake env lean -o $LIB/P2qJumps/StripExt/Fact.olean P2qJumps/StripExt/Fact.lean 2>&1 | tee ci-out/fact.log
+          fact=$(sha256sum $LIB/P2qJumps/StripExt/Fact.olean | cut -d' ' -f1)
+          for s in shard-artifacts/*/fact-olean.sha256; do
+            test "$(cut -d' ' -f1 "$s")" = "$fact" || { echo "FAIL: Fact.olean differs in $s"; exit 1; }
+          done
           cp -f shard-artifacts/*/Chunk*.olean $LIB/P2qJumps/StripExt/
           lake env lean P2qJumps/StripExt/Main.lean 2>&1 | tee ci-out/main.log
       - name: Axioms are standard only, theorem present
@@ -140,6 +148,14 @@ jobs:
           import re
           t = open("ci-out/main.log").read()
           assert "error" not in t, t
+          f = open("ci-out/fact.log").read()
+          assert "error" not in f, f
+          for thm in ["Cert.fact_mul_ascProd", "Cert.blockProd_eq"]:
+              m = re.search(r"'P2qJumps\." + thm.replace(".", "\\.") + r"' depends on axioms: \[([^\]]*)\]", f)
+              assert m, (thm, f)
+              used = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              assert used <= {"propext", "Classical.choice", "Quot.sound"}, used
+              print("OK", thm, "axioms:", sorted(used))
           for thm in ["strip_10000_20000", "strip_20000_100000"]:
               m = re.search(r"'P2qJumps\.Cert\." + thm + r"' depends on axioms: \[([^\]]*)\]", t)
               assert m, (thm, t)

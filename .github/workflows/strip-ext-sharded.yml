@@ -1,0 +1,132 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0.
+# Sharded kernel check of the strip extension 10000 <= p <= 20000 (standard GitHub runners).
+# Each shard compiles one chunk (`decide +kernel`) against the lake-built P2qJumps.Cert.Core;
+# the assembly job imports the shard oleans and compiles P2qJumps/StripExt/Main.lean.
+name: Strip extension sharded kernel check
+
+on:
+  push:
+    paths:
+      - 'P2qJumps/StripExt/**'
+      - 'scripts/strip_ext/**'
+      - '.github/workflows/strip-ext-sharded.yml'
+  pull_request:
+    paths:
+      - 'P2qJumps/StripExt/**'
+      - 'scripts/strip_ext/**'
+      - '.github/workflows/strip-ext-sharded.yml'
+  workflow_dispatch:
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard:
+          - P2qJumps/StripExt/Chunk00.lean
+          - P2qJumps/StripExt/Chunk01.lean
+          - P2qJumps/StripExt/Chunk02.lean
+          - P2qJumps/StripExt/Chunk03.lean
+          - P2qJumps/StripExt/Chunk04.lean
+          - P2qJumps/StripExt/Chunk05.lean
+          - P2qJumps/StripExt/Chunk06.lean
+          - P2qJumps/StripExt/Chunk07.lean
+          - P2qJumps/StripExt/Chunk08.lean
+          - P2qJumps/StripExt/Chunk09.lean
+          - P2qJumps/StripExt/Chunk10.lean
+          - P2qJumps/StripExt/Chunk11.lean
+          - P2qJumps/StripExt/Chunk12.lean
+          - P2qJumps/StripExt/Chunk13.lean
+          - P2qJumps/StripExt/Chunk14.lean
+          - P2qJumps/StripExt/Chunk15.lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Regenerate chunks and require byte-identical files
+        run: |
+          python3 scripts/strip_ext/gen.py
+          git diff --exit-code -- P2qJumps/StripExt
+      - name: Forbidden-token scan
+        run: |
+          ! grep -nE 'sorry|admit|native_decide|ofReduceBool|^axiom' P2qJumps/StripExt/*.lean
+      - name: Mathlib cache and P2qJumps.Cert.Core (repo lake-manifest)
+        run: |
+          lake exe cache get
+          lake build P2qJumps.Cert.Core
+      - name: Kernel-check ${{ matrix.shard }}
+        run: |
+          set -eo pipefail
+          mkdir -p ci-out .lake/build/lib/lean/P2qJumps/StripExt
+          f="${{ matrix.shard }}"
+          m=$(basename "$f" .lean)
+          sha256sum .lake/build/lib/lean/P2qJumps/Cert/Core.olean | tee ci-out/core-olean.sha256
+          sha256sum "$f" | tee ci-out/shard.sha256
+          start=$(date +%s)
+          lake env /usr/bin/time -v lean -o ".lake/build/lib/lean/P2qJumps/StripExt/$m.olean" "$f" 2>&1 | tee ci-out/shard.log
+          echo "elapsed seconds: $(( $(date +%s) - start ))" | tee -a ci-out/shard.log
+          if grep -q "error" ci-out/shard.log; then exit 1; fi
+          cp ".lake/build/lib/lean/P2qJumps/StripExt/$m.olean" ci-out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: strip-ext-${{ strategy.job-index }}
+          path: ci-out/
+
+  assemble:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Regenerate chunks and require byte-identical files
+        run: |
+          python3 scripts/strip_ext/gen.py
+          git diff --exit-code -- P2qJumps/StripExt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: strip-ext-*
+          path: shard-artifacts
+      - name: Mathlib cache and P2qJumps.Cert.Core
+        run: |
+          lake exe cache get
+          lake build P2qJumps.Cert.Core
+      - name: Compile P2qJumps/StripExt/Main.lean against the shard oleans
+        run: |
+          set -eo pipefail
+          mkdir -p ci-out
+          LIB=.lake/build/lib/lean
+          core=$(sha256sum $LIB/P2qJumps/Cert/Core.olean | cut -d' ' -f1)
+          for s in shard-artifacts/*/core-olean.sha256; do
+            test "$(cut -d' ' -f1 "$s")" = "$core" || { echo "FAIL: Core.olean differs in $s"; exit 1; }
+          done
+          n=$(ls shard-artifacts/*/Chunk*.olean | wc -l)
+          test "$n" = "16" || { echo "FAIL: expected 16 shard oleans, got $n"; exit 1; }
+          mkdir -p $LIB/P2qJumps/StripExt
+          cp -f shard-artifacts/*/Chunk*.olean $LIB/P2qJumps/StripExt/
+          lake env lean P2qJumps/StripExt/Main.lean 2>&1 | tee ci-out/main.log
+      - name: Axioms are standard only, theorem present
+        run: |
+          python3 - <<'PY'
+          import re
+          t = open("ci-out/main.log").read()
+          assert "error" not in t, t
+          m = re.search(r"'P2qJumps\.Cert\.strip_10000_20000' depends on axioms: \[([^\]]*)\]", t)
+          assert m, t
+          used = {a.strip() for a in m.group(1).split(",") if a.strip()}
+          assert used <= {"propext", "Classical.choice", "Quot.sound"}, used
+          print("OK strip_10000_20000 axioms:", sorted(used))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: strip-ext-assembly
+          path: ci-out/

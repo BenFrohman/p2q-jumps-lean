@@ -1,42 +1,61 @@
-# Trivial torsion of E : y^2 = x^3 - x^2 - 12 (3936.b1): plan and status
+# Trivial torsion of E : y^2 = x^3 - x^2 - 12 (LMFDB 3936.b1): inventory, route, status
 
-Status: UNFINISHED. Nothing in this note is a Lean theorem. Identities below were found with
-SymPy and are not yet checked by `ring`; they must be before anything relies on them.
+Copyright (c) 2026 Benjamin Stanley Frohman. Apache License 2.0 (code), CC BY 4.0 (this note).
+Updated 7 Dec 2026 (America/Chicago), branch `feat/curve3936b1-torsion`, starting from main `337d2e6`.
 
-Target (Mathlib's group law):
+Target, on Mathlib's group law (`WeierstrassCurve.Affine.Point`):
 
-    theorem torsion_trivial (P : E3936.toAffine.Point) (hP : IsOfFinOrder P) : P = 0
+    theorem torsion_trivial (P : E.toAffine.Point) (hP : IsOfFinAddOrder P) : P = 0
 
-## Proved on this branch (pending CI)
+Nagell–Lutz is not in Mathlib, and it is not used.
 
-`P2qJumps/Curve3936Finite.lean`: Bezout identity `(3x-164) f + (-x^2+55x-18) f' = 1968`,
-refutation of the forwarded identity with right side 3936, fixed `validYList` (with `y = 0`),
-proof that the forwarded claim "no integer point with `y = 0` or `y | 3936`" is false
-(`(4, 6)`, `6 | 3936`), and the correct finite step: no integer point with `y = 0` or `y^2 | 3936`.
+## Inventory: already proved on main (all CI-certified, standard axioms)
 
-## Route chosen: doubling plus naive height (no formal group, no general addition)
+* No rational 2-torsion: `Curve3936b1.cubic_no_rat_root`, `Curve3936Torsion.cubic_no_rat_root`
+  (`x ^ 3 - x ^ 2 - 12 ≠ 0` for every rational `x`).
+* Denominator form: `Curve3936b1.rat_den_square_cube` (`x.den = d ^ 2`, `y.den = d ^ 3`).
+* Integral points: `Curve3936.no_point_y_zero_or_sq_dvd_delta`, `Curve3936.integral_point_y_dvd_1968`
+  (only `(4, ±6)` have `y ∣ 1968`), `Curve3936.no_point_integral_doubling` (no integral point has
+  an integral double), `Curve3936.dup_bezout_n`, `dup_bezout_m`.
+* Height lower bound under doubling: `Curve3936Torsion.dup_height_core`,
+  `dup_height_of_num_den`, `mulHeight_two_nsmul_ge`, constant `2 ^ 38 * 1968 ^ 2` (about 1.06e18).
+* Corrected height box: `Curve3936b1.HeightBoxSquares.heightBox_squares` (`d ≤ 14`, `a ≤ 204`).
+* NOT proved before this branch: the torsion statement, the link between Mathlib's `Point`
+  addition and the duplication formula, and a constant small enough for a finite search.
 
-1. Height `H(x) = max(|num x|, den x)`. Height of a point: `H(0) = 0`, `H(x, y) = H(x)`.
-2. Doubling: for `y != 0`, `x(2P) = A/D` with, for `x = m/n` in lowest terms,
-   `A = m^4 + 96 m n^3 - 48 n^4`, `D = 4 n (m^3 - m^2 n - 12 n^3)`.
-3. Homogeneous Bezout (SymPy, unverified):
-   `F1 A + G1 D = 15744 n^7`, `F1 = 12 m^2 n - 8 m n^2 - 4 n^3`, `G1 = -3 m^3 - m^2 n - 324 n^3`;
-   `F2 A + G2 D = 82 m^7`, `F2 = 82 m^3 - 60 m^2 n + 12 m n^2 - 864 n^3`,
-   `G2 = 15 m^3 + 12 m^2 n - 1740 m n^2 + 864 n^3`.
-4. If `x(2P) = num/den` then `D = den k`, `A = num k`, and `k | 15744` (coprimality of m, n).
-   Bounding the cofactors gives `H(x(2P)) >= H(x)^4 / C` for an explicit `C`, so
-   `H(2P) <= H(P)` forces `H(P) <= B` (about 89 with the crude constants).
-5. If `P` is torsion and nonzero, take `Q` of maximal height in the finite orbit `{kP}`. Then
-   `2Q` is in the orbit, `2Q != 0` (no rational root of `x^3 - x^2 - 12`, so no 2-torsion), and
-   `H(2Q) <= H(Q)`, so `H(Q) <= B`.
-6. Kernel search over coprime `(m, n)` with `|m|, n <= B`: every candidate either is not on
-   the curve or has `H(x(2P)) > H(x)`. Contradiction, so `P = 0`.
+## Route (no Nagell–Lutz, no formal group, no valuations)
 
-This avoids Nagell-Lutz integrality (E_1(Q_p) torsion-free) entirely; only doubling is used.
+Let `f(x) = (x^4 + 96 x - 48) / (4 (x^3 - x^2 - 12))` be the `x`-coordinate of `2P`, and
+`H(x) = max |x.num| x.den`.
 
-## Remaining work
+1. Doubling in Mathlib: for `Q = some x y` on `E`, `y ≠ 0` (no rational root of the cubic, so
+   `y ≠ negY x y`), `Q + Q = some x' y'` with `x' = f(x)`
+   (`add_self_of_Y_ne`, `addX`, `slope_of_Y_ne`).
+2. Sharper constant: the same Sylvester argument as `dup_height_core` gives
+   `H(x)^4 ≤ 57450000 * H(f(x))`, from `3649 * 1291008 / 82 < 57450000` and
+   `352 * 1291008 / 15744 < 57450000` (module `P2qJumps.Curve3936DupHeight`).
+3. Orbit argument: if `P ≠ 0` has finite order, `T = zmultiples P \ {0}` is finite and closed under
+   doubling (`2Q ≠ 0` because `y ≠ 0`). Take `Q ∈ T` of maximal `H`. Then
+   `H(Q)^4 ≤ 57450000 * H(2Q) ≤ 57450000 * H(Q)`, so `H(Q)^3 ≤ 57450000`, so `H ≤ 385` on all of `T`.
+4. Finite check: with `x = a / d^2` in lowest terms (`rat_den_square_cube`), `H ≤ 385` gives
+   `d ≤ 19`, `a ≤ 385`, and `a^3 - a^2 d^2 - 12 d^6` must be a perfect square. Kernel table:
+   the only coprime solutions are `x = 4` (point `(4, ±6)`) and `x = 37/9` (point `(37/9, ±172/27)`).
+5. Contradiction: `f(4) = 37/9` and `f(37/9) = 4148641/1065024` with `H = 4148641 > 385`.
+   A point of `T` with `x = 4` has `2Q ∈ T` with `x = 37/9`, whose double `4Q ∈ T` has `H > 385`;
+   a point with `x = 37/9` has `2Q ∈ T` with `H > 385`. Both contradict step 3.
 
-- Lean statements of steps 2-6 against `WeierstrassCurve.Affine.Point` (names on Mathlib
-  `2df2f01`, the rev pinned by this repo's lake-manifest.json with Lean v4.26.0).
-- The finite search in step 6 (to be sized; run the search before choosing `B`).
-- Estimate: 1-3 focused days with a working local Lean build; the box build was unavailable.
+Why not Nagell–Lutz (a): it needs `E_1(Q_p)` torsion-freeness (formal group or division
+polynomials), which is far more work. Why not reduction mod primes (b): it needs injectivity of
+reduction on torsion, the same machinery.
+
+## Status (7 Dec 2026, America/Chicago)
+
+Everything below compiled with single-module builds (`lake build <Module>`), and `#print axioms` shows
+only `propext`, `Classical.choice`, `Quot.sound` locally. The certificate is the CI kernel run.
+
+* [x] `P2qJumps/Curve3936DupHeight.lean`: `mulHeight_two_nsmul_ge_sharp` (constant 57450000).
+* [x] `P2qJumps/Curve3936Box.lean`: `box_points` (kernel table, `d ≤ 19`, `a ≤ 385`).
+* [x] `P2qJumps/Curve3936TorsionTrivial.lean`: `double_step`, `double_facts`, `box_x`,
+  `height_dupX_box`, and `torsion_trivial (P : E.toAffine.Point) (hP : IsOfFinAddOrder P) : P = 0`.
+
+Open, not claimed: the rank of `E(ℚ)`; torsion over number fields; other curves.

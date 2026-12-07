@@ -19,7 +19,7 @@ Machine-checked Lean 4 module.
 namespace P2qJumps.Curve3936Height
 
 /-- Abstract packaging of the height comparison for this model.
-    The constant C is model-dependent; for y² = x³ - x² - 12 one may take C = 3. -/
+    The constant C is model-dependent; no value of C for y² = x³ - x² - 12 is asserted here. -/
 structure HeightComparison (Pt : Type*) where
   IsTorsion : Pt → Prop
   h : Pt → ℝ

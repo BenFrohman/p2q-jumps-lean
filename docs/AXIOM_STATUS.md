@@ -10,6 +10,6 @@ each depends only on a subset of `propext`, `Classical.choice`, `Quot.sound`.
 The official certificate is the CI kernel certificate, not this local run.
 
 The height-growth and totient-collapse steps that would complete the
-torsion argument are not present. No claim of E(ℚ)_tors = {O} is made.
+torsion argument are not present. `E(ℚ)_tors = {O}` is proved separately as `P2qJumps.Curve3936TorsionTrivial.torsion_trivial` (see `CURVE3936B1_STATUS.md`); its local `#print axioms` is `[propext, Classical.choice, Quot.sound]`. The official certificate is the CI kernel run.
 
 Copyright (c) 2026 Benjamin Stanley Frohman. Apache License 2.0.

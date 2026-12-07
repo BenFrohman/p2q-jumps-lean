@@ -31,7 +31,7 @@ Kernel-checked (lake build, axioms propext / Classical.choice / Quot.sound only)
 | `Curve3936b1/DenominatorGrowth.lean` | builds; statement requires the curve equation as a hypothesis |
 | `Curve3936b1/SexticJacobian.lean` | builds; `#print axioms` shows only propext, Classical.choice, Quot.sound |
 
-None of these modules proves E(ℚ)_tors = {O}. Nagell–Lutz is not in Mathlib and is not formalized here.
+None of these four modules proves E(ℚ)_tors = {O}; that is proved separately, see the next section. Nagell–Lutz is not in Mathlib and is not used.
 
 ## Height box: the original statement was false; corrected version proved
 
@@ -50,10 +50,30 @@ Disproofs, kernel-checked:
   x.den = 3², y.den = 3³, so "no rational point with 2 ≤ d ≤ 14" is false. The Bool
   `noRationalPointWithDenLe14` does not test points and does not encode that claim.
 
+## Trivial torsion: proved in Lean (branch `feat/curve3936b1-torsion`; the CI kernel run is the certificate)
+
+`P2qJumps.Curve3936TorsionTrivial.torsion_trivial` :
+`theorem torsion_trivial (P : E.toAffine.Point) (hP : IsOfFinAddOrder P) : P = 0`,
+on Mathlib's `WeierstrassCurve.Affine.Point` for `E : y² = x³ - x² - 12`
+(`P2qJumps.Curve3936Torsion.E`). The route does not use Nagell–Lutz, a formal group or valuations.
+Local `#print axioms`: `[propext, Classical.choice, Quot.sound]`.
+
+1. `double_step`: for `Q = (x, y)` on `E`, `Q + Q` has `x`-coordinate
+   `dupX x = (x⁴ + 96x - 48) / (4 (x³ - x² - 12))` (Mathlib's `Point.add_self_of_Y_ne`; `y ≠ 0`
+   because the cubic has no rational root).
+2. `P2qJumps.Curve3936DupHeight.mulHeight_two_nsmul_ge_sharp`: `H(x)⁴ ≤ 57450000 · H(dupX x)` with
+   `H(x) = max |x.num| x.den` (the constant of `mulHeight_two_nsmul_ge`, `2³⁸ · 1968²`, is replaced
+   by the one the same Sylvester-resultant argument gives).
+3. In `torsion_trivial`, `T` is the finite set of nonzero multiples of `P`, closed under doubling.
+   A point of `T` of maximal height has `H³ ≤ 57450000`, so `H ≤ 385` on `T`.
+4. `P2qJumps.Curve3936Box.box_points` (kernel table, `d ≤ 19`, `a ≤ 385`): the only coprime
+   `(a, d)` with `a³ - a²d² - 12d⁶` a square are `(4, 1)` and `(37, 3)`, i.e. `x = 4` and `x = 37/9`.
+5. `dupX 4 = 37/9` and `dupX (37/9) = 4148641/1065024` has height `4148641 > 385`, a contradiction.
+
+Not claimed: the rank of `E(ℚ)` and any statement about other curves. Mazur's theorem and Nagell–Lutz
+are not used.
+
 ## Open
 
-The argument that every torsion point satisfies max(|x.num|, x.den) ≤ 204
-(via the height-difference constant or via denominator growth under doubling)
-is not formalized. The statement E(ℚ)_tors = {O} remains open in this repository.
-
-Copyright (c) 2026 Benjamin Stanley Frohman. Apache License 2.0.
+The earlier approach through the canonical height constant (`max(|x.num|, x.den) ≤ 204`, `d ≤ 14`) is
+not what is formalized; it is superseded by the argument above.

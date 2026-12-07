@@ -211,9 +211,10 @@ theorem mulHeight_two_nsmul_ge {x y : ℚ} (hns : E.toAffine.Nonsingular x y) :
   simpa [Nat.cast_max, Int.natCast_natAbs] using h
 
 /-
-Open, not proved in this repository: trivial torsion `E(ℚ)_tors = {O}`. It would need, beyond
-`mulHeight_two_nsmul_ge`, a totient bound on odd-order torsion and a finite search. It is not
-recorded as a theorem, and in particular is not proved by `True`.
+Trivial torsion `E(ℚ)_tors = {O}` is not proved in this file. It is proved in
+`P2qJumps.Curve3936TorsionTrivial.torsion_trivial`, with a sharper doubling-height constant
+(`P2qJumps.Curve3936DupHeight`), not by this file's constant `2 ^ 38 * 1968 ^ 2` and not by a
+totient bound.
 -/
 
 end P2qJumps.Curve3936Torsion

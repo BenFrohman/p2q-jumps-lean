@@ -48,9 +48,14 @@ Why not Nagell–Lutz (a): it needs `E_1(Q_p)` torsion-freeness (formal group or
 polynomials), which is far more work. Why not reduction mod primes (b): it needs injectivity of
 reduction on torsion, the same machinery.
 
-## Status
+## Status (7 Dec 2026, America/Chicago)
 
-See the bottom of this file for what compiled; unfinished pieces are listed here, never as `sorry`.
+Everything below compiled with single-module builds (`lake build <Module>`), and `#print axioms` shows
+only `propext`, `Classical.choice`, `Quot.sound` locally. The certificate is the CI kernel run.
 
-* [x] Step 2 `P2qJumps/Curve3936DupHeight.lean` builds.
-* [ ] Step 4 box table, step 1 and steps 3, 5 assembled: in progress.
+* [x] `P2qJumps/Curve3936DupHeight.lean`: `mulHeight_two_nsmul_ge_sharp` (constant 57450000).
+* [x] `P2qJumps/Curve3936Box.lean`: `box_points` (kernel table, `d ≤ 19`, `a ≤ 385`).
+* [x] `P2qJumps/Curve3936TorsionTrivial.lean`: `double_step`, `double_facts`, `box_x`,
+  `height_dupX_box`, and `torsion_trivial (P : E.toAffine.Point) (hP : IsOfFinAddOrder P) : P = 0`.
+
+Open, not claimed: the rank of `E(ℚ)`; torsion over number fields; other curves.

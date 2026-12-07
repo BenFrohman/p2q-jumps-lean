@@ -17,6 +17,9 @@ import P2qJumps.SemanticsH2K
 import Curve3936b1.ArithmeticCore
 import Curve3936b1.FiniteExclusion
 import P2qJumps.Curve3936Torsion
+import P2qJumps.Curve3936DupHeight
+import P2qJumps.Curve3936Box
+import P2qJumps.Curve3936TorsionTrivial
 
 /-!
 # AxiomAudit
@@ -525,3 +528,19 @@ Machine-checked Lean 4 module.
 #print axioms Curve3936b1.cubic_no_rat_root
 #print axioms P2qJumps.Curve3936Torsion.cubic_no_rat_root
 #print axioms P2qJumps.Curve3936Torsion.mulHeight_two_nsmul_ge
+#print axioms P2qJumps.Curve3936DupHeight.dup_height_core_sharp
+#print axioms P2qJumps.Curve3936DupHeight.dup_height_of_num_den_sharp
+#print axioms P2qJumps.Curve3936DupHeight.mulHeight_two_nsmul_ge_sharp
+#print axioms P2qJumps.Curve3936Box.tableB_eq_true
+#print axioms P2qJumps.Curve3936Box.box_squares
+#print axioms P2qJumps.Curve3936Box.box_points
+#print axioms P2qJumps.Curve3936TorsionTrivial.curve_eq
+#print axioms P2qJumps.Curve3936TorsionTrivial.y_ne_zero
+#print axioms P2qJumps.Curve3936TorsionTrivial.double_step
+#print axioms P2qJumps.Curve3936TorsionTrivial.hq_pos
+#print axioms P2qJumps.Curve3936TorsionTrivial.double_facts
+#print axioms P2qJumps.Curve3936TorsionTrivial.box_x
+#print axioms P2qJumps.Curve3936TorsionTrivial.dupX_four
+#print axioms P2qJumps.Curve3936TorsionTrivial.dupX_box
+#print axioms P2qJumps.Curve3936TorsionTrivial.height_dupX_box
+#print axioms P2qJumps.Curve3936TorsionTrivial.torsion_trivial

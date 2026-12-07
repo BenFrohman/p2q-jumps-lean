@@ -8,7 +8,7 @@
 > The items below are therefore kept only as a historical record of what this branch moved out of
 > the sources on 2026-11-30; items 1 to 7 are not unfinished on the merged tree. Item 8 and the
 > doubling-step lemmas of `P2qJumps/Curve3936Finite.lean` are unchanged. E(ℚ)_tors = {O} remains
-> NOT proved (Nagell–Lutz is not in Mathlib).
+> NOT proved by that route (Nagell–Lutz is not in Mathlib); update 7 Dec 2026: it is now proved by a different route, `P2qJumps.Curve3936TorsionTrivial.torsion_trivial` (see `NOTES/curve3936-torsion-plan.md`), pending the CI kernel certificate.
 
 Status: **UNFINISHED. Nothing in this file is proved or machine-checked.** These are the
 statements that were committed on 2026-11-25 (America/Chicago) on branch

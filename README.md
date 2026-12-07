@@ -121,7 +121,7 @@ Status as in [`docs/CURVE3936B1_STATUS.md`](docs/CURVE3936B1_STATUS.md). Modules
 Proved: resultant identity `= 1968`, no rational root of the cubic (no 2-torsion), `rat_den_square_cube`,
 `no_integral_point_of_y_sq_dvd_disc`, and `doubling_x_formula` (valid only modulo the curve equation `y^2 = x^3 - x^2 - 12`;
 the cleared identity is not a polynomial identity in `x, y`). Corrected: the original height-box claim was false (counterexample `(d, a) = (1, 4)`).
-**Not proved:** `E(ℚ)_tors = {O}`; Nagell–Lutz is not in Mathlib and not formalized here.
+**Trivial torsion (Lean, pending the CI certificate):** `P2qJumps.Curve3936TorsionTrivial.torsion_trivial (P : E.toAffine.Point) (hP : IsOfFinAddOrder P) : P = 0`, i.e. `E(ℚ)_tors = {O}`, via the doubling height bound `H(x)^4 ≤ 57450000 · H(x(2P))`, a finite box (`Curve3936Box`) and the orbit of `x = 4`, `37/9`. Local `#print axioms`: `[propext, Classical.choice, Quot.sound]`. Nagell–Lutz is not used (not in Mathlib). The rank of `E(ℚ)` is not claimed.
 
 ## Residual status (1 Dec 2026, America/Chicago)
 

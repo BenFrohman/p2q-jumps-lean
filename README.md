@@ -2,7 +2,7 @@
 
 [![certify.yml](https://github.com/BenFrohman/p2q-jumps-lean/actions/workflows/certify.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-jumps-lean/actions/workflows/certify.yml)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22727814.svg)](https://doi.org/10.5281/zenodo.22727814) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011249.svg)](https://doi.org/10.5281/zenodo.25011249) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 Lean 4 formalization for **Frohman, *Further constraints on simultaneous totient and divisor-sum jumps of
 length 12: the form n = p^2 q*** (v1.4 paper: [`paper/p2q-jumps-v1.4.pdf`](paper/p2q-jumps-v1.4.pdf)).
@@ -151,7 +151,7 @@ Cite the paper as Frohman, *Further constraints on simultaneous totient and divi
 ---
 ## Archival DOI & Cryptographic Provenance
 
-- **Dedicated 1-to-1 Zenodo DOI:** [10.5281/zenodo.22727814](https://doi.org/10.5281/zenodo.22727814)
+- **Dedicated 1-to-1 Zenodo DOI:** [10.5281/zenodo.25011249](https://doi.org/10.5281/zenodo.25011249)
 - **Author:** Benjamin Stanley Frohman (ORCID: [0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718))
 - **License:** Apache License, Version 2.0 (`Copyright (c) 2026 Benjamin Stanley Frohman`)
 - **Earliest Commit Provenance:** `83def85f7812df25e4f503c8176942b725fa1bf3` (2026-06-21 02:11:16 PM CDT (UTC-5))
@@ -160,7 +160,7 @@ Cite the paper as Frohman, *Further constraints on simultaneous totient and divi
 
 ## Zenodo archive
 
-- [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23867497.svg)](https://doi.org/10.5281/zenodo.23867497) Formal Verification of 2-Adic Valuation Shifts and p^2 q Jump Dynamics in Generalized Collatz Extensions (Lean 4) — all versions: [10.5281/zenodo.23867497](https://doi.org/10.5281/zenodo.23867497); latest version: [10.5281/zenodo.23905258](https://doi.org/10.5281/zenodo.23905258)
+- [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23867497.svg)](https://doi.org/10.5281/zenodo.23867497) Formal Verification of 2-Adic Valuation Shifts and p^2 q Jump Dynamics in Generalized Collatz Extensions (Lean 4) — all versions: [10.5281/zenodo.23867497](https://doi.org/10.5281/zenodo.23867497); latest version: [10.5281/zenodo.25003181](https://doi.org/10.5281/zenodo.25003181)
 
 ## License and attribution
 
@@ -170,3 +170,20 @@ Copyright (c) 2026 Benjamin Stanley Frohman. Author ORCID: [0009-0006-7068-3718]
 - **Papers and docs** (`paper/`, `papers/`, `docs/`): Creative Commons Attribution 4.0 International (CC BY 4.0), <https://creativecommons.org/licenses/by/4.0/>.
 
 If you use this work in a publication, please cite it (see [CITATION.cff](CITATION.cff) / the Zenodo DOI).
+
+## Current official CI kernel certificate
+
+[certificates/kernel-certificate-run48317664974-8ba86d5c/](certificates/kernel-certificate-run48317664974-8ba86d5c/) holds the unmodified CI artifact from [run 48317664974](https://github.com/BenFrohman/p2q-jumps-lean/actions/runs/48317664974) on commit `8ba86d5c` (main), whose Lean sources match this branch. Quoted from its files:
+- `lean-toolchain: leanprover/lean4:v4.26.0`
+- `Build completed successfully (8568 jobs).`
+- `RESULT: 0 hits`
+- `AUDIT PASS: 5411 theorems in 814 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)`
+- `RESULT: 822 of 822 modules replayed through the kernel, 0 failures`
+
+The earlier certificate files in `certificates/` (run 43983732101, run 47636678971) are kept unchanged as history.
+
+## Zenodo records: current versions
+
+Zenodo records cited above or linking to this repository, with their concept DOI and the current version on Zenodo. Version DOIs cited elsewhere in this README for a specific earlier version are left as they were.
+
+- Frohman's p²q Theorem: Kernel-Verified Residual Classification under Simultaneous Jumps of Length 12: concept DOI (all versions) [10.5281/zenodo.24698338](https://doi.org/10.5281/zenodo.24698338); current version 1.0.1 (2026-11-30) [10.5281/zenodo.24698925](https://doi.org/10.5281/zenodo.24698925).

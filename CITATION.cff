@@ -6,7 +6,7 @@ authors:
     given-names: "Benjamin Stanley"
     alias: "B.S. Frohman"
     orcid: "https://orcid.org/0009-0006-7068-3718"
-doi: 10.5281/zenodo.22727814
+doi: 10.5281/zenodo.25011249
 url: "https://github.com/BenFrohman/p2q-jumps-lean"
 repository-code: "https://github.com/BenFrohman/p2q-jumps-lean"
 license: Apache-2.0
@@ -18,15 +18,18 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24699886
     description: "Reserved DOI of the v1.5 draft paper (not yet published)"
+  - type: doi
+    value: 10.5281/zenodo.25011249
+    description: "Zenodo current version v1.6.3 (2026-12-09) of the paper"
 preferred-citation:
   type: article
-  title: "Further constraints on totient and divisor-sum jumps of length 12, the form n=p²q (v1.5 draft)"
+  title: "Further constraints on simultaneous totient and divisor-sum jumps of length 12: the form n=p²q"
   authors:
     - family-names: "Frohman"
       given-names: "Benjamin Stanley"
       orcid: "https://orcid.org/0009-0006-7068-3718"
       affiliation: "Independent Researcher, Texas, United States"
-  doi: 10.5281/zenodo.24699886
+  doi: 10.5281/zenodo.25011249
   publisher:
     name: Zenodo
   year: 2026

@@ -544,3 +544,21 @@ Machine-checked Lean 4 module.
 #print axioms P2qJumps.Curve3936TorsionTrivial.dupX_box
 #print axioms P2qJumps.Curve3936TorsionTrivial.height_dupX_box
 #print axioms P2qJumps.Curve3936TorsionTrivial.torsion_trivial
+-- Sharp H3 2-adic, mod-4, mod-16, and cubic r^3 V obstructions.
+#print axioms P2qJumps.simpleCount_succ_le_omegaOdd
+#print axioms P2qJumps.H3_twoAdic_sharp
+#print axioms P2qJumps.H3_of_mod8_eq3
+#print axioms P2qJumps.H3_of_mod8_ne7
+#print axioms P2qJumps.two_pow_omegaOdd_succ_dvd_totient
+#print axioms P2qJumps.four_dvd_sigma_prime_pow
+#print axioms P2qJumps.two_pow_oddExpCount_succ_dvd_sigma
+#print axioms P2qJumps.H3_mod4_congruences
+#print axioms P2qJumps.H3_mod16_eq15_shape
+#print axioms P2qJumps.omega4_constraints_of_r_pow_V
+#print axioms P2qJumps.H3_mass_budget_r_pow
+#print axioms P2qJumps.H3_of_mod16_eq15
+#print axioms P2qJumps.H3_of_mod16_ne7
+#print axioms P2qJumps.H3_r3V_twoAdic_ge15_of_r_gt
+#print axioms P2qJumps.conjecture3_iff_tail8
+#print axioms P2qJumps.conjecture3_iff_tail16
+#print axioms P2qJumps.H3_r3V_twoAdic_ge15

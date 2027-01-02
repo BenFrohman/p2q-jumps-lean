@@ -43,38 +43,36 @@ lemma no_sq_dvd_of_small_diff (p r : ℕ) (hpr : p < r)
   have hd1 : 1 ≤ d := by omega
   have hpd : p + d = r := by omega
   -- integer versions
-  set D : ℤ := (d : ℤ) with hD
-  set R : ℤ := (r : ℤ) with hR
-  have hD1 : 1 ≤ D := by exact_mod_cast hd1
-  have hpD : (p : ℤ) = R - D := by
-    have : (p : ℤ) + D = R := by exact_mod_cast hpd
+  have hD1 : (1 : ℤ) ≤ (d : ℤ) := by exact_mod_cast hd1
+  have hpD : (p : ℤ) = (r : ℤ) - d := by
+    have : (p : ℤ) + d = r := by exact_mod_cast hpd
     linarith
-  have hsmall : 3 * D ^ 2 + 2 * D < R := by exact_mod_cast hd
-  have hR6 : 6 ≤ R := by nlinarith
+  have hsmall : 3 * (d : ℤ) ^ 2 + 2 * d < (r : ℤ) := by exact_mod_cast hd
+  have hR6 : 6 ≤ (r : ℤ) := by nlinarith
   -- r^2 divides A
-  have hmod := Lpoly_sub_mod_sq R D
+  have hmod := Lpoly_sub_mod_sq (r : ℤ) (d : ℤ)
   rw [← hpD] at hmod
-  have hdvd' : R ^ 2 ∣ Lpoly p := hdvd
-  have hA : R ^ 2 ∣ (3 * D ^ 2 + 2 * D) * R - (D ^ 3 + D ^ 2 + 12) :=
+  have hdvd' : (r : ℤ) ^ 2 ∣ Lpoly p := hdvd
+  have hA : (r : ℤ) ^ 2 ∣ (3 * (d : ℤ) ^ 2 + 2 * (d : ℤ)) * (r : ℤ) - ((d : ℤ) ^ 3 + (d : ℤ) ^ 2 + 12) :=
     Int.modEq_zero_iff_dvd.mp (hmod.symm.trans (Int.modEq_zero_iff_dvd.mpr hdvd'))
-  set A : ℤ := (3 * D ^ 2 + 2 * D) * R - (D ^ 3 + D ^ 2 + 12) with hAdef
+  set A : ℤ := (3 * (d : ℤ) ^ 2 + 2 * (d : ℤ)) * (r : ℤ) - ((d : ℤ) ^ 3 + (d : ℤ) ^ 2 + 12) with hAdef
   -- bounds on A
-  have hlin0 : 0 ≤ 3 * D ^ 2 + 2 * D := by positivity
-  have hlow : 0 ≤ (3 * D ^ 2 + 2 * D) * R := mul_nonneg hlin0 (by linarith)
-  have hupp : (3 * D ^ 2 + 2 * D) * R < R ^ 2 := by nlinarith
-  have hcube_pos : 0 < D ^ 3 + D ^ 2 + 12 := by positivity
-  have hD2 : 3 * D ^ 2 < R := by nlinarith
-  have hDp : D + 1 < R := by nlinarith
-  have hcube_lt : D ^ 3 + D ^ 2 + 12 < R ^ 2 := by
-    nlinarith [mul_lt_mul_of_pos_right hD2 (show (0 : ℤ) < D + 1 by linarith),
-      mul_lt_mul_of_pos_left hDp (show (0 : ℤ) < R by linarith)]
-  have hlo : -R ^ 2 < A := by rw [hAdef]; linarith
-  have hhi : A < R ^ 2 := by rw [hAdef]; linarith
+  have hlin0 : 0 ≤ 3 * (d : ℤ) ^ 2 + 2 * (d : ℤ) := by positivity
+  have hlow : 0 ≤ (3 * (d : ℤ) ^ 2 + 2 * (d : ℤ)) * (r : ℤ) := mul_nonneg hlin0 (by linarith)
+  have hupp : (3 * (d : ℤ) ^ 2 + 2 * (d : ℤ)) * (r : ℤ) < (r : ℤ) ^ 2 := by nlinarith
+  have hcube_pos : 0 < (d : ℤ) ^ 3 + (d : ℤ) ^ 2 + 12 := by positivity
+  have hD2 : 3 * (d : ℤ) ^ 2 < (r : ℤ) := by nlinarith
+  have hDp : (d : ℤ) + 1 < (r : ℤ) := by nlinarith
+  have hcube_lt : (d : ℤ) ^ 3 + (d : ℤ) ^ 2 + 12 < (r : ℤ) ^ 2 := by
+    nlinarith [mul_lt_mul_of_pos_right hD2 (show (0 : ℤ) < (d : ℤ) + 1 by linarith),
+      mul_lt_mul_of_pos_left hDp (show (0 : ℤ) < (r : ℤ) by linarith)]
+  have hlo : -(r : ℤ) ^ 2 < A := by rw [hAdef]; linarith
+  have hhi : A < (r : ℤ) ^ 2 := by rw [hAdef]; linarith
   have hA0 : A = 0 := Int.eq_zero_of_abs_lt_dvd hA (abs_lt.mpr ⟨hlo, hhi⟩)
   -- A = 0 gives the contradiction
-  have heq : D ^ 3 + D ^ 2 + 12 = (3 * D ^ 2 + 2 * D) * R := by
+  have heq : (d : ℤ) ^ 3 + (d : ℤ) ^ 2 + 12 = (3 * (d : ℤ) ^ 2 + 2 * (d : ℤ)) * (r : ℤ) := by
     rw [hAdef] at hA0; linarith
-  have hgt : (3 * D ^ 2 + 2 * D) ^ 2 < (3 * D ^ 2 + 2 * D) * R := by nlinarith
-  nlinarith [sq_nonneg (D ^ 2), sq_nonneg D]
+  have hgt : (3 * (d : ℤ) ^ 2 + 2 * (d : ℤ)) ^ 2 < (3 * (d : ℤ) ^ 2 + 2 * (d : ℤ)) * (r : ℤ) := by nlinarith
+  nlinarith [sq_nonneg ((d : ℤ) ^ 2), sq_nonneg (d : ℤ)]
 
 end P2qJumps

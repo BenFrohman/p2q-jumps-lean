@@ -544,3 +544,7 @@ Machine-checked Lean 4 module.
 #print axioms P2qJumps.Curve3936TorsionTrivial.dupX_box
 #print axioms P2qJumps.Curve3936TorsionTrivial.height_dupX_box
 #print axioms P2qJumps.Curve3936TorsionTrivial.torsion_trivial
+
+-- Linear Hensel case
+#print axioms P2qJumps.Lpoly_sub_mod_sq
+#print axioms P2qJumps.no_sq_dvd_of_small_diff

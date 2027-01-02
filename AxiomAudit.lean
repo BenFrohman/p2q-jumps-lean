@@ -544,3 +544,10 @@ Machine-checked Lean 4 module.
 #print axioms P2qJumps.Curve3936TorsionTrivial.dupX_box
 #print axioms P2qJumps.Curve3936TorsionTrivial.height_dupX_box
 #print axioms P2qJumps.Curve3936TorsionTrivial.torsion_trivial
+
+-- Runge strip of exponent 3/5
+#print axioms P2qJumps.runge_identity
+#print axioms P2qJumps.runge_gap
+#print axioms P2qJumps.no_sq_dvd_of_runge_strip_3_5
+#print axioms P2qJumps.R3VRungeStripRemainder
+#print axioms P2qJumps.r3VHenselStripWide_of_runge_remainder

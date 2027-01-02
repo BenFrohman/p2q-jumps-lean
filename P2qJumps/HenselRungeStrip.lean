@@ -31,6 +31,8 @@ grows faster than \`r^{1/2}\`. Both proved strips are kept. \`R3VHenselStripWide
 and it implies \`R3VHenselStripWide\`.
 -/
 
+set_option maxHeartbeats 4000000
+
 namespace P2qJumps
 
 /-- The Runge identity \`729 Δ_q(d) = A^2 - R\`. -/
@@ -118,95 +120,85 @@ theorem no_sq_dvd_of_runge_strip_3_5 (p r : ℕ) (hpr : p < r) (hr : 10 ^ 6 < r)
   set d : ℕ := r - p with hddef
   have hd1 : 1 ≤ d := by omega
   have hpd : p + d = r := by omega
-  set D : ℤ := (d : ℤ) with hD
-  set R : ℤ := (r : ℤ) with hR
-  have hD1 : 1 ≤ D := by exact_mod_cast hd1
-  have hR : (10 : ℤ) ^ 6 < R := by exact_mod_cast hr
-  have hpD : (p : ℤ) = R - D := by
-    have : (p : ℤ) + D = R := by exact_mod_cast hpd
+  have hD1 : (1 : ℤ) ≤ (d : ℤ) := by exact_mod_cast hd1
+  have hR6 : (10 : ℤ) ^ 6 < (r : ℤ) := by exact_mod_cast hr
+  have hpD : (p : ℤ) = (r : ℤ) - d := by
+    have : (p : ℤ) + d = r := by exact_mod_cast hpd
     linarith
-  have hstripZ : 12 * D ^ 5 ≤ R ^ 3 := by exact_mod_cast hstrip
-  have hdiv' : R ^ 2 ∣ Lpoly (R - D) := by rw [← hpD]; exact hdiv
-  have hL : Lpoly (R - D) = R ^ 2 * (R - 3 * D - 1) +
-      ((3 * D ^ 2 + 2 * D) * R - (D ^ 3 + D ^ 2 + 12)) := by
+  have hstripZ : 12 * (d : ℤ) ^ 5 ≤ (r : ℤ) ^ 3 := by exact_mod_cast hstrip
+  have hdiv' : (r : ℤ) ^ 2 ∣ Lpoly ((r : ℤ) - d) := by rw [← hpD]; exact hdiv
+  have hL : Lpoly ((r : ℤ) - d) = (r : ℤ) ^ 2 * ((r : ℤ) - 3 * d - 1) +
+      ((3 * (d : ℤ) ^ 2 + 2 * d) * r - ((d : ℤ) ^ 3 + d ^ 2 + 12)) := by
     unfold Lpoly; ring
-  obtain ⟨q, hq⟩ : R ^ 2 ∣ (3 * D ^ 2 + 2 * D) * R - (D ^ 3 + D ^ 2 + 12) := by
-    have := dvd_sub hdiv' (dvd_mul_right (R ^ 2) (R - 3 * D - 1))
+  obtain ⟨q, hq⟩ : (r : ℤ) ^ 2 ∣ (3 * (d : ℤ) ^ 2 + 2 * d) * r - ((d : ℤ) ^ 3 + d ^ 2 + 12) := by
+    have := dvd_sub hdiv' (dvd_mul_right ((r : ℤ) ^ 2) ((r : ℤ) - 3 * d - 1))
     rw [hL] at this
     simpa using this
-  -- remainder positive, so \`q ≥ 1\`
-  have hrem_pos : 0 < (3 * D ^ 2 + 2 * D) * R - (D ^ 3 + D ^ 2 + 12) := by
-    have hRbig : D + 1 ≤ R := by
-      have : d + 1 ≤ r := by omega
+  have hrem_pos : 0 < (3 * (d : ℤ) ^ 2 + 2 * d) * r - ((d : ℤ) ^ 3 + d ^ 2 + 12) := by
+    have hRbig : (d : ℤ) ≤ (r : ℤ) := by
+      have : d ≤ r := Nat.sub_le r p
       exact_mod_cast this
-    have hlow : (3 * D ^ 2 + 2 * D) * (D + 1) ≤ (3 * D ^ 2 + 2 * D) * R :=
+    have hlow : (3 * (d : ℤ) ^ 2 + 2 * d) * (d : ℤ) ≤ (3 * (d : ℤ) ^ 2 + 2 * d) * r :=
       mul_le_mul_of_nonneg_left hRbig (by positivity)
-    have hpoly : (3 * D ^ 2 + 2 * D) * (D + 1) - (D ^ 3 + D ^ 2 + 12) =
-        2 * D ^ 3 + 4 * D ^ 2 + 2 * D - 12 := by ring
-    have hDbig : 2 ≤ D ∨ D = 1 := by omega
-    rcases hDbig with h2 | h1
-    · nlinarith [hlow, hpoly, h2]
-    · -- D = 1, remainder = 5 R - 14 > 0
-      rw [h1] at hR ⊢
+    rcases Nat.eq_or_lt_of_le hd1 with h1 | h2
+    · have hd' : (d : ℤ) = 1 := by exact_mod_cast h1.symm
+      rw [hd']
       nlinarith
+    · have hd2 : (2 : ℤ) ≤ (d : ℤ) := by exact_mod_cast h2
+      nlinarith [hlow, hd2, mul_nonneg (show (0 : ℤ) ≤ (d : ℤ) by linarith)
+        (show (0 : ℤ) ≤ (d : ℤ) * d by positivity)]
+  have hq' : (3 * (d : ℤ) ^ 2 + 2 * d) * r - ((d : ℤ) ^ 3 + d ^ 2 + 12) = q * (r : ℤ) ^ 2 := by
+    rw [hq, mul_comm]
   have hq1 : 1 ≤ q := by
     by_contra h
     push_neg at h
-    have : q * R ^ 2 ≤ 0 := by
-      have : q ≤ 0 := by linarith
-      nlinarith [sq_nonneg R]
-    nlinarith [hq, hrem_pos]
-  have hqr : q * R ≤ 3 * D ^ 2 + 2 * D := by
-    have hRpos : 0 < R := by linarith
-    have : q * R * R ≤ (3 * D ^ 2 + 2 * D) * R := by
-      have : q * R ^ 2 ≤ (3 * D ^ 2 + 2 * D) * R := by
-        rw [hq]; nlinarith [show (0 : ℤ) ≤ D ^ 3 + D ^ 2 + 12 by positivity]
-      nlinarith [this]
-    exact le_of_mul_le_mul_right this hRpos
-  have hy : (2 * q * R - (3 * D ^ 2 + 2 * D)) ^ 2 =
-      (3 * D ^ 2 + 2 * D) ^ 2 - 4 * q * (D ^ 3 + D ^ 2 + 12) := by
-    linear_combination (-4 * q) * hq
-  have hbig : q * 10 ^ 6 < 3 * D ^ 2 + 2 * D := by
-    have hlt : q * 10 ^ 6 < q * R := by nlinarith [hq1, hR]
-    have hle : q * R ≤ 3 * D ^ 2 + 2 * D := hqr
-    -- q R ≤ 3d^2+2d, but equality possible? remainder = q R^2 = (3d^2+2d) R - positive < (3d^2+2d) R
-    have hstrict : q * R ^ 2 < (3 * D ^ 2 + 2 * D) * R := by
-      rw [hq]
-      nlinarith [show (0 : ℤ) < D ^ 3 + D ^ 2 + 12 by positivity]
-    have hRpos : 0 < R := by linarith
-    have : q * R < 3 * D ^ 2 + 2 * D := by
-      have : (q * R) * R < (3 * D ^ 2 + 2 * D) * R := by nlinarith [hstrict]
-      exact lt_of_mul_lt_mul_right this (le_of_lt hRpos)
+    have hq0 : q ≤ 0 := by linarith
+    have : q * (r : ℤ) ^ 2 ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hq0 (sq_nonneg _)
+    rw [← hq'] at this
+    linarith
+  have hrpos : (0 : ℤ) < r := by linarith
+  have hstrict : q * (r : ℤ) < 3 * (d : ℤ) ^ 2 + 2 * d := by
+    have h1 : q * (r : ℤ) ^ 2 < (3 * (d : ℤ) ^ 2 + 2 * d) * r := by
+      rw [← hq']
+      have : (0 : ℤ) < (d : ℤ) ^ 3 + d ^ 2 + 12 := by positivity
+      linarith
+    have h2 : (q * (r : ℤ)) * r < (3 * (d : ℤ) ^ 2 + 2 * d) * r := by nlinarith [h1]
+    exact lt_of_mul_lt_mul_right h2 (le_of_lt hrpos)
+  have hqr : q * (r : ℤ) ≤ 3 * (d : ℤ) ^ 2 + 2 * d := le_of_lt hstrict
+  have hy : (2 * q * (r : ℤ) - (3 * (d : ℤ) ^ 2 + 2 * d)) ^ 2 =
+      (3 * (d : ℤ) ^ 2 + 2 * d) ^ 2 - 4 * q * ((d : ℤ) ^ 3 + d ^ 2 + 12) := by
+    linear_combination (-4 * q) * hq'
+  have hbig : q * 10 ^ 6 < 3 * (d : ℤ) ^ 2 + 2 * d := by
+    have : q * 10 ^ 6 < q * (r : ℤ) := mul_lt_mul_of_pos_left hR6 (by linarith)
     linarith
   by_cases hq3 : q ≤ 3
   · have hqcases : q = 1 ∨ q = 2 ∨ q = 3 := by omega
     rcases hqcases with rfl | rfl | rfl
-    · exact HenselRunge.tail_1 D _ (by linarith) (by simpa using hbig) hy
-    · exact HenselRunge.tail_2 D _ (by linarith) (by simpa using hbig) hy
-    · exact HenselRunge.tail_3 D _ (by linarith) (by simpa using hbig) hy
+    · exact HenselRunge.tail_1 d _ (by linarith) (by simpa using hbig) hy
+    · exact HenselRunge.tail_2 d _ (by linarith) (by simpa using hbig) hy
+    · exact HenselRunge.tail_3 d _ (by linarith) (by simpa using hbig) hy
   · have hq4 : 4 ≤ q := by omega
-    obtain ⟨hgap, hA1⟩ := runge_gap hD1 hq4 hR hqr hstripZ
-    set y : ℤ := 2 * q * R - (3 * D ^ 2 + 2 * D) with hydef
-    set A : ℤ := 81 * D ^ 2 + (54 - 18 * q) * D - 2 * q * (q + 3) with hA
-    set Rc : ℤ := 4 * q * (q ^ 3 + 6 * q ^ 2 + 9 * q + 8748 + 18 * D * (q ^ 2 - 9)) with hRc
-    have hid := runge_identity D q
-    have h27 : (27 * y) ^ 2 = A ^ 2 - Rc := by
-      rw [hA, hRc, ← hid, hydef, hy]
-      ring
-    have hRpos : 0 < Rc := by
-      rw [hRc]
-      have hq0 : 0 < q := by linarith
-      have hinner : 0 < q ^ 3 + 6 * q ^ 2 + 9 * q + 8748 + 18 * D * (q ^ 2 - 9) := by
-        have : 0 ≤ 18 * D * (q ^ 2 - 9) := mul_nonneg (by nlinarith) (by nlinarith)
-        nlinarith [hq4, this]
-      positivity
-    have hA0 : 0 ≤ A - 1 := by linarith [hA1]
-    refine HenselRunge.no_sq_between (a := A - 1) (z := 27 * y) hA0 ?_ ?_
+    obtain ⟨hgap, hA1⟩ := runge_gap hD1 hq4 hR6 hqr hstripZ
+    have h27 : (27 * (2 * q * (r : ℤ) - (3 * (d : ℤ) ^ 2 + 2 * d))) ^ 2 =
+        (81 * (d : ℤ) ^ 2 + (54 - 18 * q) * d - 2 * q * (q + 3)) ^ 2 -
+          4 * q * (q ^ 3 + 6 * q ^ 2 + 9 * q + 8748 + 18 * (d : ℤ) * (q ^ 2 - 9)) := by
+      rw [show (27 * (2 * q * (r : ℤ) - (3 * (d : ℤ) ^ 2 + 2 * d))) ^ 2 =
+          729 * (2 * q * (r : ℤ) - (3 * (d : ℤ) ^ 2 + 2 * d)) ^ 2 by ring, hy]
+      linear_combination runge_identity (d : ℤ) q
+    have hRpos : 0 < 4 * q * (q ^ 3 + 6 * q ^ 2 + 9 * q + 8748 + 18 * (d : ℤ) * (q ^ 2 - 9)) := by
+      have hinner : 0 < q ^ 3 + 6 * q ^ 2 + 9 * q + 8748 + 18 * (d : ℤ) * (q ^ 2 - 9) := by
+        have hqd : 0 ≤ 18 * (d : ℤ) * (q ^ 2 - 9) :=
+          mul_nonneg (by positivity) (by nlinarith)
+        nlinarith [hq4, hqd, sq_nonneg q]
+      exact mul_pos (by linarith) hinner
+    refine HenselRunge.no_sq_between
+      (a := 81 * (d : ℤ) ^ 2 + (54 - 18 * q) * d - 2 * q * (q + 3) - 1)
+      (z := 27 * (2 * q * (r : ℤ) - (3 * (d : ℤ) ^ 2 + 2 * d))) (by linarith [hA1]) ?_ ?_
+    · rw [h27]; nlinarith [hgap]
     · rw [h27]
-      nlinarith [hgap, hA]
-    · rw [h27]
-      have : (A - 1 + 1) ^ 2 = A ^ 2 := by ring
-      rw [this]
+      have hsq : (81 * (d : ℤ) ^ 2 + (54 - 18 * q) * d - 2 * q * (q + 3) - 1 + 1) ^ 2 =
+          (81 * (d : ℤ) ^ 2 + (54 - 18 * q) * d - 2 * q * (q + 3)) ^ 2 := by ring
+      rw [hsq]
       linarith [hRpos]
 
 /-- **Remaining gap after the \`3/5\` Runge strip.** The part of the wide strip
@@ -222,7 +214,7 @@ theorem r3VHenselStripWide_of_runge_remainder (h : R3VRungeStripRemainder) :
     R3VHenselStripWide := by
   intro p r hp hr hp4 hpr hr6 hwide
   by_cases hs : 12 * (r - p) ^ 5 ≤ r ^ 3
-  · exact no_sq_dvd_of_runge_strip_3_5 hpr hr6 hs
+  · exact no_sq_dvd_of_runge_strip_3_5 p r hpr hr6 hs
   · exact h p r hp hr hp4 hpr hr6 hwide (lt_of_not_ge hs)
 
 end P2qJumps

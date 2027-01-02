@@ -88,6 +88,20 @@ All new declarations print axioms `[propext, Classical.choice, Quot.sound]` in a
   `Q = 10^6` range, no filters, 0 hits. Optional `scripts/omega4/search_omega4_1e6.py` (sha256 `ab59fc89…5046`),
   `Q = 10^6`: **did not finish** (3-hour timeout, exit 124, no output; the same range has 0 hits in the no-filter PARI run, computationally verified, not kernel-checked). Details and exact wording: `scripts/omega4/README.md`.
 
+## Unconditional forms of theorems that took `H1` or `Theorem28` as a hypothesis
+
+`H1` and `Theorem28` are proved (`H1_holds`, `theorem28_holds`). Two theorems still take one of
+them as a hypothesis. `P2qJumps/UnconditionalRelease.lean` records each with that hypothesis
+discharged by the existing proof; the original statements are unchanged.
+
+| Original (conditional) | Unconditional form | Status |
+|---|---|---|
+| `implies_corrected_of_H1 : H1 → (Conjecture3 ↔ H2 ∧ H3)` | `implies_corrected_unconditional : Conjecture3 ↔ H2 ∧ H3` | proved in source (same conclusion as the existing `conjecture_iff_H2_H3`); kernel certificate is the CI run on the PR commit |
+| `theorem28_from_paper : Theorem28 → … → p^2 q + 12 ≠ r s t` | `theorem28_from_paper_unconditional : … → p^2 q + 12 ≠ r s t` | proved in source; kernel certificate is the CI run on the PR commit |
+
+Still open: `H2`, `H3` and Conjecture 3. The equivalence only says that Conjecture 3 holds exactly
+when `H2` and `H3` hold; it does not prove Conjecture 3.
+
 ## What remains open
 
 - Conjecture 3 (no `n = p^2 q` satisfies both jumps).

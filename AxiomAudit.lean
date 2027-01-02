@@ -544,3 +544,7 @@ Machine-checked Lean 4 module.
 #print axioms P2qJumps.Curve3936TorsionTrivial.dupX_box
 #print axioms P2qJumps.Curve3936TorsionTrivial.height_dupX_box
 #print axioms P2qJumps.Curve3936TorsionTrivial.torsion_trivial
+
+-- Unconditional forms of theorems that took H1 or Theorem28 as a hypothesis
+#print axioms P2qJumps.implies_corrected_unconditional
+#print axioms P2qJumps.theorem28_from_paper_unconditional
